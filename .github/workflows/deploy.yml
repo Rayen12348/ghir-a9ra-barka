@@ -32,6 +32,13 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+      # "maintenance": true in site.config.json → publish only the "back soon" page.
+      - name: Maintenance page
+        run: |
+          if [ "$(node -p "require('./site.config.json').maintenance === true")" = true ]; then
+            rm -rf dist && cp -r maintenance dist && cp dist/index.html dist/404.html
+            echo "Maintenance mode: the site is replaced by the 'back soon' page."
+          fi
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
