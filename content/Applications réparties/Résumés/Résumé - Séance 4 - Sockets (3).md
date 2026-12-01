@@ -4,7 +4,7 @@ tags: [dar, sockets, udp, threads, java]
 ---
 # Résumé — Séance 4 : Les sockets (3)
 
-Support : [[Séance 4 - Chapitre 1 - Sockets (3).pdf]] · séance du 16/10/2026 · précédente : [[Résumé - Séance 3 - Sockets (2)]]
+Support : [[Séance 4 - Chapitre 1 - Sockets (3).pdf]] · séance du 16/10/2026 · précédente : [[Résumé - Séance 3 - Sockets (2)]] · suite : [[Résumé - Séance 5 - Architectures client-serveur]] · TP : [[Correction TP 4 - Sockets UDP]]
 
 ## 1. Serveur multithread : numéroter les clients
 
