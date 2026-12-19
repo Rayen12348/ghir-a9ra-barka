@@ -1,6 +1,6 @@
 # ghir-a9ra-barka
 
-A study site for the class: every matière with its cours, TD, TP, corrections and résumés. It works like Obsidian (graph view, canvas boards, wikilinks) and has a study room with a pomodoro timer, and a music player that works for everyone in the class. Anyone in the class can add notes and links to any page, live for everyone (see [Ajouts de la classe](#ajouts-de-la-classe-live)). The look borrows from riced Linux desktops (rofi/waybar style, Catppuccin and friends).
+A study site for the class: every matière with its cours, TD, TP, corrections and résumés. It works like Obsidian (graph view, canvas boards, wikilinks) and has a study room with a pomodoro timer, and a music player that works for everyone in the class. Anyone in the class can add notes and links to any page, live for everyone (see [Ajouts de la classe](#ajouts-de-la-classe-live)). The look is a study planner: a dashboard with your progress, a focus timer and a to-do list, matières shown as notebooks, notes on a sheet of paper with highlighted headings.
 
 **The `content/` folder is an Obsidian vault.** You write notes and drop PDFs in Obsidian, then rebuild, and the site shows them.
 
@@ -77,7 +77,7 @@ Each matière gets an auto-generated **carte** (canvas) laid out by type. Any `.
 ## Customising — `site.config.json`
 
 - `title`, `classe`, `description`: the texts on the home page
-- `theme` / `accent`: defaults for first-time visitors (`mocha`, `macchiato`, `latte`, `rose-pine`, `dawn`, `tokyo-night`, `gruvbox`, `nord`, `everforest`)
+- `theme` / `accent`: defaults for first-time visitors. Themes: `papier` (default), `bibliotheque`, `sauge` (light), `tableau-noir`, `nuit` (dark). Accent (the pen color): `blue` (default), `mauve`, `pink`, `red`, `peach`, `yellow`, `green`, `teal`, `sky`, `lavender`. Each student can change both in the palette button of the top bar.
 - `wallpaper`: a path inside `content/` (e.g. `_assets/wall.jpg`) or a URL
 - `pomodoro`: default durations in minutes
 - `music`: the **chansons** panel (headphones icon in the top bar, `c`; `m` plays / pauses), on by default; `"music": false` hides it. `"music": { "video": false }` (the current setting) plays music only, with no video.
@@ -155,8 +155,8 @@ The additions (and only them) live on the server in `worker/`. Everything else, 
 |---|---|
 | `Ctrl K` or `/` | launcher (search notes, matières, actions; `Tab` switches mode) |
 | `Alt 1…9` | jump to a matière |
-| `Ctrl B` | toggle the sidebar |
-| `g` / `e` / `h` | graph / study room / home |
+| `Ctrl B` | toggle the sidebar (the menu button in the top bar does the same) |
+| `g` / `e` / `h` | graph / study room / dashboard |
 | `p` | start or pause the pomodoro |
 | `c` / `m` | chansons panel / play or pause the song |
 | `Ctrl Enter` | send an addition (`Esc` cancels) |

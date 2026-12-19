@@ -5,7 +5,7 @@ tags: [virtualisation, cloud, resume, hyperviseur, isolateur, paravirtualisation
 ---
 # Résumé — Chapitre 1 : principes de la virtualisation
 
-Support : [[Chapitre 1 - Principes de la virtualisation.pdf]] (62 diapositives) · Dr. Ing. Wided Ben Daoud · Université de Monastir, ISIMa, 2026-2027 · suite : [[Résumé - Chapitre 2 - Principes de la virtualisation (suite)]] · TP lié : [[Correction TP 0 - Virtualisation avec VMware Workstation Pro|TP 0, VMware]]
+Support : [[Chapitre 1 - Principes de la virtualisation.pdf]] (62 diapositives) · Dr. Ing. Wided Ben Daoud · Université de Monastir, ISIMa, 2026-2027 · suite : [[Résumé - Chapitre 2 - Principes de la virtualisation (suite)]]
 
 Le module a deux objectifs généraux : comprendre **la virtualisation** (principes, techniques, formes), puis **le cloud computing** (modèles, services, acteurs). Ce premier chapitre pose la base : qu'est-ce que virtualiser, dans quels domaines, avec quelle architecture (**isolateur** ou **hyperviseur**), par quelle technique (**complète, para-virtualisation, assistée par le matériel, cloisonnement**), pour quels avantages, et comment une machine virtuelle accède au réseau (**Bridge, NAT, Host-Only, LAN Segment**).
 
@@ -208,7 +208,7 @@ Deux variantes d'architecture : l'**isolateur**, et l'**hyperviseur** (avec le p
 - **LAN Segment** : les VM d'un même segment communiquent entre elles ; celles de « LAN-2 » ne voient pas celles de « LAN-1 », et aucune ne voit l'hôte.
 
 > [!exemple] Dans le TP 0
-> VMware nomme ses réseaux virtuels : **VMnet0** = Bridged, **VMnet1** = Host-Only, **VMnet8** = NAT. Le serveur Ubuntu (Apache) et le client Windows 10 se voient dans les trois modes ; seul le mode Host-Only coupe Internet. Voir [[Correction TP 0 - Virtualisation avec VMware Workstation Pro]].
+> VMware nomme ses réseaux virtuels : **VMnet0** = Bridged, **VMnet1** = Host-Only, **VMnet8** = NAT. Le serveur Ubuntu (Apache) et le client Windows 10 se voient dans les trois modes ; seul le mode Host-Only coupe Internet.
 
 ## À retenir
 

@@ -10,7 +10,7 @@ import { mountThread } from '../contribs.js';
 
 export function docCard(it) {
   const corr = it.corrections.map((id) => items.get(id)).filter(Boolean);
-  return `<article class="doc ${progress.has(it.id) ? 'done' : ''}" style="--c:var(--${typeOf(it).color})">
+  return `<article class="doc spot ${progress.has(it.id) ? 'done' : ''}" style="--c:var(--${typeOf(it).color})">
     <a class="doc-link" href="#/n/${it.id}">
       <div class="doc-head">${badge(it)}${it.date ? `<span class="muted small">${fmtDate(it.date)}</span>` : ''}</div>
       <h3>${esc(it.title)}</h3>
@@ -44,7 +44,8 @@ export function renderMatiere(view, { params: [id], query }) {
       <span class="m-icon big">${matiereEmoji(m)}</span>
       <div class="m-head-main">
         <h1>${esc(m.name)}</h1>
-        <p class="muted">${esc(m.description)}${m.prof ? ` · ${esc(m.prof)}` : ''}</p>
+        ${m.prof && !/compl[ée]ter/i.test(m.prof) ? `<p class="m-prof hand">${esc(m.prof)}</p>` : ''}
+        ${m.description ? `<p class="muted">${esc(m.description)}</p>` : ''}
       </div>
       <div class="m-head-side">
         <div class="m-progress"><div class="progress"><span style="width:${list.length ? (done / list.length) * 100 : 0}%"></span></div><small>${done}/${list.length} vus${pomos ? ` · ${pomos} pomodoro${pomos > 1 ? 's' : ''}` : ''}</small></div>
@@ -83,7 +84,7 @@ export function renderMatiere(view, { params: [id], query }) {
     ${vault.types.map((t) => {
       const docs = list.filter((i) => i.type === t.id);
       if (!docs.length) return '';
-      return `<section><h2 class="section-h"><span class="prompt">❯</span> ${esc(t.plural.toLowerCase())} <span class="count">${docs.length}</span></h2>
+      return `<section><h2 class="section-h" style="--c:var(--${t.color})"><span class="section-dot"></span>${esc(t.plural)} <span class="count">${docs.length}</span></h2>
         <div class="doc-grid">${docs.map(docCard).join('')}</div></section>`;
     }).join('') || '<p class="empty">Rien ici pour le moment.</p>'}
     <section class="thread-host"></section>

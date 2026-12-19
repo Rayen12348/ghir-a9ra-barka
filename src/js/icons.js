@@ -52,6 +52,13 @@ const P = {
   trash: '<path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>',
   cloudoff: '<path d="m2 2 20 20M5.8 5.8A7 7 0 0 0 7 19h10.5M21.5 15.5A4.5 4.5 0 0 0 18 8h-1.3a7 7 0 0 0-6.4-4.9"/>',
   shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
+  calendar: '<rect x="3" y="4.5" width="18" height="17" rx="2.5"/><path d="M8 2.5v4M16 2.5v4M3 10h18"/>',
+  notebook: '<path d="M6 2.5h12a2 2 0 0 1 2 2v15a2 2 0 0 1-2 2H6z"/><path d="M6 2.5v19M3.5 7H6M3.5 12H6M3.5 17H6M10 8h6M10 12h4"/>',
+  flame: '<path d="M12 22c4 0 7-2.8 7-7 0-4.5-3.5-7-4.5-11-2 1.5-3.5 4-3.5 6.5-1-.8-1.8-2-2-3.5C6.8 9 5 11.6 5 15c0 4.2 3 7 7 7z"/>',
+  target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/>',
+  chart: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  logo: '<path d="M12 2.5l2.6 6.9 6.9 2.6-6.9 2.6L12 21.5l-2.6-6.9L2.5 12l6.9-2.6z"/>',
+  pen: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
 };
 
 export function icon(name, cls = '') {

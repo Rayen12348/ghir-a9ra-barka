@@ -5,7 +5,7 @@ tags: [react-native, expo, cheat-sheet, fiche, jsx, props, state, flatlist, styl
 ---
 # Cheat sheet — React Native et Expo
 
-Tout ce qui sert dans les TP sur une page. Cours : [[Résumé - Chapitre 2 - Composants de base]] · corrections : [[Correction TP 2 - Projet Expo et écran des produits|TP 2]], [[Correction TP 4 - Écran de détails du produit|TP 4]], [[Correction TP 5 - Panier (ShoppingCart)|TP 5]], [[Correction TP 6 - Totaux du panier et navigation|TP 6]]
+Tout ce qui sert dans les TP sur une page. Cours : [[Résumé - Chapitre 2 - Composants de base]]
 
 ## 1. Commandes
 

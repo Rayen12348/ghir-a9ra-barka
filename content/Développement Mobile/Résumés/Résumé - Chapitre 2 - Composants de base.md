@@ -5,7 +5,7 @@ tags: [react-native, resume, composants, jsx, props, state, usestate, flatlist, 
 ---
 # Résumé — Chapitre 2 : composants de base (View, Text, Button, Image)
 
-Support : [[Chapitre 2 - Composants de base (View, Text, Button, Image).pdf]] (25 diapositives) · Mme Waderni Sajida · ISIMa · fiche : [[Cheat sheet - React Native]] · TP liés : [[TP 2 - Projet Expo et écran des produits.pdf|TP 2]], [[TP 4 - Écran de détails du produit.pdf|TP 4]], [[TP 5 - Panier (ShoppingCart).pdf|TP 5]]
+Support : [[Chapitre 2 - Composants de base (View, Text, Button, Image).pdf]] (25 diapositives) · Mme Waderni Sajida · ISIMa · fiche : [[Cheat sheet - React Native]]
 
 React Native permet d'écrire une application Android et iOS **en JavaScript, avec React**. On décrit l'interface avec des **composants** ; au moment de l'exécution, React Native les traduit en **vraies vues natives** de chaque plateforme. Ce chapitre présente les composants de base, puis les quatre idées de React qu'on retrouve dans tous les TP : **composants, JSX, props et state**. Il finit par les trois façons d'afficher du contenu qui défile : `ScrollView`, `FlatList` et `SectionList`.
 
@@ -271,7 +271,7 @@ D'autres usages : valider le texte pendant la frappe (voir les *composants contr
 > [!definition] ScrollView
 > Conteneur de défilement générique qui peut contenir **plusieurs composants et vues, éventuellement hétérogènes**. Il défile verticalement par défaut, horizontalement avec la prop `horizontal`.
 
-- `pagingEnabled` : défilement **page par page** par balayage (Android peut aussi utiliser `ViewPager`) ; c'est ce que fait la galerie d'images du [[TP 4 - Écran de détails du produit.pdf|TP 4]] ;
+- `pagingEnabled` : défilement **page par page** par balayage (Android peut aussi utiliser `ViewPager`) ; c'est ce que fait la galerie d'images du TP 4 ;
 - iOS : avec un seul enfant, `maximumZoomScale` et `minimumZoomScale` permettent le **zoom** par pincement ;
 - un `ScrollView` **rend tous ses enfants d'un coup**, même ceux qui ne sont pas à l'écran.
 
@@ -326,13 +326,13 @@ Un usage très courant des listes : afficher des **données récupérées sur un
 
 | Notion du chapitre | Où on la retrouve |
 |---|---|
-| `Image` + `source={{ uri }}` + `style` | [[TP 2 - Projet Expo et écran des produits.pdf|TP 2]] : première image de chaussure |
+| `Image` + `source={{ uri }}` + `style` | TP 2 : première image de chaussure |
 | `FlatList` avec `numColumns={2}` | TP 2 : grille des produits |
-| `FlatList` `horizontal` + `pagingEnabled` dans un `ScrollView` | [[TP 4 - Écran de détails du produit.pdf|TP 4]] : galerie du produit |
+| `FlatList` `horizontal` + `pagingEnabled` dans un `ScrollView` | TP 4 : galerie du produit |
 | Hook (`useWindowDimensions`) | TP 4 : images à la largeur de l'écran |
-| `Pressable` + `onPress` | TP 4 et [[TP 5 - Panier (ShoppingCart).pdf|TP 5]] : « Add to cart » |
+| `Pressable` + `onPress` | TP 4 et TP 5 : « Add to cart » |
 | composant réutilisable + props (`cartItem`) | TP 5 : `CartListItem` |
-| `FlatList` + `ListFooterComponent`, fragments `<>` | [[TP 6 - Totaux du panier et navigation.pdf|TP 6]] : totaux du panier |
+| `FlatList` + `ListFooterComponent`, fragments `<>` | TP 6 : totaux du panier |
 
 ## À retenir
 

@@ -5,7 +5,7 @@ tags: [soa, resume, xml, prologue, elements, attributs, entites, bien-forme, val
 ---
 # Résumé — Chapitre 2 : le langage XML
 
-Support : [[Chapitre 2 - Le langage XML.pdf]] (37 diapositives) · Hamdi Aloulou · ISIMa · précédent : [[Résumé - Chapitre 1 - Introduction aux architectures orientées services]] · suite : [[Résumé - Chapitre 3 - Schéma XML]] · TP lié : [[Correction TP 1 - Technologies XML]]
+Support : [[Chapitre 2 - Le langage XML.pdf]] (37 diapositives) · Hamdi Aloulou · ISIMa · précédent : [[Résumé - Chapitre 1 - Introduction aux architectures orientées services]] · suite : [[Résumé - Chapitre 3 - Schéma XML]]
 
 **XML** (*eXtensible Markup Language*) est le format d'échange de données des services web SOAP et un format possible pour REST. Le chapitre explique pourquoi HTML ne suffit pas, décrit la **structure d'un document XML** (prologue, éléments, attributs, entités), donne les règles d'un document **bien formé**, puis distingue **bien formé** et **valide** (conforme à une **DTD** ou à un **schéma XML**).
 

@@ -31,7 +31,16 @@ export function itemIcon(item) {
 }
 
 export const badge = (item) => `<span class="badge t-${item.type}">${typeOf(item).label}${item.kind === 'pdf' ? ' · PDF' : ''}</span>`;
-export const matiereEmoji = (m) => m.icon ?? m.name.charAt(0).toUpperCase();
+// A short code for a matière: its icon property, else an acronym (SOA, IoT) or the initials (ML, BD, A5).
+const SMALL_WORDS = new Set(['de', 'des', 'du', 'et', 'avec', 'la', 'le', 'les', 'en', 'au', 'aux', 'à', 'd', 'l']);
+export const matiereEmoji = (m) => {
+  if (m.icon) return m.icon;
+  const words = m.name.split(/[\s'’-]+/).filter((w) => w && !SMALL_WORDS.has(w.toLowerCase()));
+  if (!words.length) return '?';
+  if (/^[A-Z][A-Za-z]{1,3}$/.test(words[0]) && /[A-Z].*[A-Z]/.test(words[0])) return words[0];
+  if (words.length === 1) return words[0].slice(0, 2).replace(/^./, (c) => c.toUpperCase());
+  return (words[0][0] + words[1][0]).toUpperCase();
+};
 
 const htmlCache = new Map();
 export function noteHtml(id) {

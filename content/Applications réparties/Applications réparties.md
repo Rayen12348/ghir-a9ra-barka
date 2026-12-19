@@ -20,19 +20,6 @@ ordre: 1
 
 Chaque séance a son support (PDF) dans **Cours** et sa fiche détaillée dans **Résumés** : séance 1 (introduction), séances 2 à 4 (chapitre I), séances 5 et 7 (chapitre II) et séances 8 à 10 (chapitre III). Le support de la séance 6 (début de RMI, diapositives 24 à 36) n'a pas été reçu. Le code des diapositives a été compilé : les erreurs trouvées (séances 7 et 10) sont signalées dans les fiches. Pour tout revoir vite : [[Fiche simple - DAR, tout le cours]].
 
-## Travaux pratiques
-
-| TP | Sujet | Correction |
-|---|---|---|
-| TP 1 — Sockets TCP | première connexion client/serveur, puis x × 5 avec `read()` / `write()` | [[Correction TP 1 - Sockets TCP]] |
-| TP 2 — Chaînes et objets | calculatrice : texte (`PrintWriter`, `BufferedReader`) puis objet sérialisé | [[Correction TP 2 - Sockets TCP, chaînes et objets]] |
-| TP 3 — Serveur multithread | numéroter les clients, calculatrice multithread (énoncé non transmis) | [[Correction TP 3 - Serveur multithread]] |
-| TP 4 — Sockets UDP | bonjour, majuscules, « Quelle heure est-il ? » | [[Correction TP 4 - Sockets UDP]] |
-| TP 5 — Java RMI | service calculatrice, service banque | [[Correction TP 5 - Java RMI]] |
-| TP 6 — CORBA | service banque avec IDL, `idlj`, POA, JNDI et `tnameserv` | [[Correction TP 6 - CORBA]] |
-
-Les énoncés (PDF) sont dans **TP**, les corrections dans **Corrections**. Chaque correction commence par **comment travailler le TP** (PC du labo ou votre PC), puis donne le code, les consoles et les erreurs, tous vérifiés avec le JDK 8.
-
 ## Préparer l'examen (QCM)
 
 L'examen est un **QCM**. Commencer par [[Comment réviser DAR pour le QCM]], puis :

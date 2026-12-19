@@ -5,7 +5,7 @@ tags: [soa, resume, spring, spring-boot, framework, starters, autoconfiguration,
 ---
 # Résumé — Chapitre 4 : développement de services web avec Spring Boot
 
-Support : [[Chapitre 4 - Développement de services web avec Spring Boot.pdf]] (43 diapositives) · Hamdi Aloulou · ISIMa · précédent : [[Résumé - Chapitre 3 - Schéma XML]] · suite : [[Résumé - Chapitre 5 - Les services web REST]] · TP lié : [[Correction TP 0 - Créer une application avec Spring Boot]]
+Support : [[Chapitre 4 - Développement de services web avec Spring Boot.pdf]] (43 diapositives) · Hamdi Aloulou · ISIMa · précédent : [[Résumé - Chapitre 3 - Schéma XML]] · suite : [[Résumé - Chapitre 5 - Les services web REST]]
 
 Le chapitre explique **pourquoi** découper une application en services web (scalabilité, robustesse, résilience, autonomie des équipes), rappelle l'**architecture 3 tiers** et ses serveurs, puis présente l'outil des TP : **Spring** et surtout **Spring Boot**, avec ses deux idées clés, l'**autoconfiguration** et les **starters**, son **Tomcat embarqué** et la structure d'un projet (`@SpringBootApplication`, `application.properties`, `pom.xml` et Maven).
 

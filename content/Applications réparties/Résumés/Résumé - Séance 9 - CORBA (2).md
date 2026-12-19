@@ -4,7 +4,7 @@ tags: [dar, corba, idl, idlj, orb, iiop, poa, jndi, naming]
 ---
 # Résumé — Séance 9 : CORBA (2)
 
-Support : [[Séance 9 - Chapitre 3 - CORBA (2).pdf]] · séance du 20/11/2026 · chapitre 3, diapositives 11 à 28 · précédente : [[Résumé - Séance 8 - CORBA (1)]] · suite : [[Résumé - Séance 10 - CORBA (3)]] · TP : [[Correction TP 6 - CORBA]]
+Support : [[Séance 9 - Chapitre 3 - CORBA (2).pdf]] · séance du 20/11/2026 · chapitre 3, diapositives 11 à 28 · précédente : [[Résumé - Séance 8 - CORBA (1)]] · suite : [[Résumé - Séance 10 - CORBA (3)]]
 
 > [!abstract] L'idée de la séance
 > On termine l'**IDL** (règles, paramètres `in` / `out` / `inout`, compilation avec `idlj`, correspondance des types), puis on détaille l'**architecture** : **stub**, **skeleton**, **ORB**, **IIOP**, **adaptateur d'objets (POA)** et l'**annuaire** CORBA, auquel on accède en Java par **JNDI**. La séance se termine par la **démarche en 6 étapes** d'un projet CORBA et le début de l'exemple de la banque.

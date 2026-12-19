@@ -97,7 +97,7 @@ async function route() {
   const matiere = path.startsWith('/m/') ? params[0] : path.startsWith('/n/') ? items.get(params[0])?.matiere : path.startsWith('/c/') ? canvases.get(`c/${params[0]}`)?.matiere : path.startsWith('/a/') ? collab.nodes.get(params[0])?.matiere : null;
   pomodoro.context = () => matiere ?? null;
   collab.here(matiere);
-  setWorkspace(matiere);
+  setWorkspace(matiere, path === '/' ? null : title ?? 'Introuvable');
   setActive(path);
 
   view.classList.add('enter');
@@ -114,7 +114,24 @@ async function route() {
     return;
   }
   cleanup = typeof result === 'function' ? result : null;
-  setTimeout(() => view.classList.remove('enter'), 400);
+  stagger(view);
+  setTimeout(() => view.classList.remove('enter'), 1100);
+}
+
+// Grid items come in one after the other (the delay is read by the CSS).
+function stagger(root) {
+  for (const grid of root.querySelectorAll('.m-grid, .doc-grid, .stats-row, .bento, .home-cols')) {
+    [...grid.children].forEach((el, i) => el.style.setProperty('--i', Math.min(i, 14)));
+  }
+}
+
+// Cards with .spot carry a soft light that follows the pointer.
+function spotlight(e) {
+  const el = e.target.closest?.('.spot');
+  if (!el) return;
+  const r = el.getBoundingClientRect();
+  el.style.setProperty('--mx', `${e.clientX - r.left}px`);
+  el.style.setProperty('--my', `${e.clientY - r.top}px`);
 }
 
 function toggleSidebar() {
@@ -201,8 +218,8 @@ async function boot() {
   pomodoro.init(vault.site.pomodoro);
   if (vault.site.wallpaper) {
     const wp = $('.wallpaper');
-    wp.classList.add('image');
-    wp.style.backgroundImage = `url("${vault.site.wallpaper}")`;
+    wp?.classList.add('image');
+    if (wp) wp.style.backgroundImage = `url("${vault.site.wallpaper}")`;
   }
   if (store.get('sidebar.collapsed', false) && !isMobile()) sidebar.classList.add('collapsed');
 
@@ -213,6 +230,7 @@ async function boot() {
 
   $('.scrim').addEventListener('click', () => document.body.classList.remove('side-open'));
   document.addEventListener('keydown', shortcuts);
+  document.addEventListener('pointermove', spotlight, { passive: true });
   document.addEventListener('click', (e) => {
     if (e.target.closest('[data-launch]')) openLauncher();
   });

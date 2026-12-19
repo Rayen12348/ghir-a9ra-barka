@@ -5,7 +5,7 @@ tags: [soa, resume, xml, xsd, schema, simpletype, complextype, sequence, choice,
 ---
 # Résumé — Chapitre 3 : schéma XML
 
-Support : [[Chapitre 3 - Schéma XML.pdf]] (27 diapositives) · Hamdi Aloulou · ISIMa · précédent : [[Résumé - Chapitre 2 - Le langage XML]] · suite : [[Résumé - Chapitre 4 - Développement de services web avec Spring Boot]] · TP lié : [[Correction TP 2 - Schéma XML (XSD)]]
+Support : [[Chapitre 3 - Schéma XML.pdf]] (27 diapositives) · Hamdi Aloulou · ISIMa · précédent : [[Résumé - Chapitre 2 - Le langage XML]] · suite : [[Résumé - Chapitre 4 - Développement de services web avec Spring Boot]]
 
 Un **schéma XML** (fichier `.xsd`) décrit la **structure** qu'un document XML doit respecter : quels éléments, dans quel ordre, combien de fois, avec quels attributs et quels **types** de valeurs. Un document conforme est **valide**. Le chapitre présente la racine `xsd:schema`, la déclaration des **éléments** (types prédéfinis, **simples**, **complexes**, **anonymes**), les opérateurs **`sequence`** et **`choice`**, les **occurrences** et les **attributs**, avec trois exercices.
 

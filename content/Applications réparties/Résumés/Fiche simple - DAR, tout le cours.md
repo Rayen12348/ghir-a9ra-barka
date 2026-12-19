@@ -202,9 +202,9 @@ CORBA en Java demande le **JDK 8** (retiré à partir de Java 11).
 
 | TP | Ce qu'on fait | La chose à retenir |
 |---|---|---|
-| [[Correction TP 1 - Sockets TCP\|TP 1]] | premier client/serveur TCP, puis x × 5 | un seul octet : 60 × 5 arrive comme 44 |
-| [[Correction TP 2 - Sockets TCP, chaînes et objets\|TP 2]] | calculatrice en texte, puis avec un objet `Operation` | `PrintWriter` / `BufferedReader` ; `Serializable` + cast |
-| [[Correction TP 3 - Serveur multithread\|TP 3]] | serveur multithread qui numérote les clients | un thread par client, `start()` |
-| [[Correction TP 4 - Sockets UDP\|TP 4]] | bonjour, majuscules, heure en UDP | pas de connexion ; sans serveur, le client attend pour toujours |
-| [[Correction TP 5 - Java RMI\|TP 5]] | calculatrice et banque en RMI | interface seule dans un JAR ; `extends UnicastRemoteObject` ou `exportObject` |
-| [[Correction TP 6 - CORBA\|TP 6]] | banque en CORBA | IDL → `idlj` → servant → serveur → client ; annuaire d'abord |
+| TP 1 | premier client/serveur TCP, puis x × 5 | un seul octet : 60 × 5 arrive comme 44 |
+| TP 2 | calculatrice en texte, puis avec un objet `Operation` | `PrintWriter` / `BufferedReader` ; `Serializable` + cast |
+| TP 3 | serveur multithread qui numérote les clients | un thread par client, `start()` |
+| TP 4 | bonjour, majuscules, heure en UDP | pas de connexion ; sans serveur, le client attend pour toujours |
+| TP 5 | calculatrice et banque en RMI | interface seule dans un JAR ; `extends UnicastRemoteObject` ou `exportObject` |
+| TP 6 | banque en CORBA | IDL → `idlj` → servant → serveur → client ; annuaire d'abord |

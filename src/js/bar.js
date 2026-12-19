@@ -1,5 +1,5 @@
-import { vault, matiereEmoji, cssColor } from './data.js';
-import { THEMES, ACCENTS, applyTheme, current, themeEvents } from './themes.js';
+import { matieres, matiereEmoji, cssColor } from './data.js';
+import { THEMES, ACCENTS, PAIR, applyTheme, current, themeEvents } from './themes.js';
 import { mountPill, mountTimer } from './pomodoro.js';
 import { icon } from './icons.js';
 import { collab } from './collab.js';
@@ -8,9 +8,9 @@ import { mountPresence, presencePanel } from './contribs.js';
 import { esc, store, clamp } from './util.js';
 
 const FONTS = [
-  { id: 'sans', label: 'Nunito', css: "'Nunito', ui-rounded, system-ui, sans-serif" },
+  { id: 'sans', label: 'Geist', css: "'Geist', system-ui, sans-serif" },
   { id: 'serif', label: 'Literata', css: "'Literata', Georgia, serif" },
-  { id: 'mono', label: 'Mono', css: "'JetBrains Mono', ui-monospace, monospace" },
+  { id: 'mono', label: 'Mono', css: "'Geist Mono', ui-monospace, monospace" },
 ];
 const reading = { font: 'sans', size: 17, ...store.get('reading', {}) };
 
@@ -84,11 +84,11 @@ function themePanel(el, keep) {
     el.innerHTML = `
       <div class="pop-title">${icon('palette')} thème</div>
       <div class="theme-list">${Object.entries(THEMES).map(([id, t]) => `
-        <button class="theme-opt ${id === current.theme ? 'on' : ''}" data-theme="${id}" style="--bg:${t.c.base};--fg:${t.c.text};--bd:${t.c.surface1}">
-          <span class="theme-sw">${['red', 'peach', 'yellow', 'green', 'blue', 'mauve'].map((c) => `<i style="background:${t.c[c]}"></i>`).join('')}</span>
-          <span>${esc(t.label)}</span>
+        <button class="theme-opt ${id === current.theme ? 'on' : ''}" data-theme="${id}" style="--bg:${t.c.base};--desk:${t.c.mantle};--fg:${t.c.text};--rule:${t.dark ? t.c.surface1 : t.c.surface2};--ink:${t.c[current.accent] ?? t.c.mauve};--ink2:${t.c[PAIR[current.accent] ?? 'blue']}">
+          <span class="theme-prev"><i></i><i></i><i></i><i></i></span>
+          <span class="theme-name">${esc(t.label)}<small>${t.dark ? 'sombre' : 'clair'}</small></span>
         </button>`).join('')}</div>
-      <div class="pop-title">accent</div>
+      <div class="pop-title">couleur d’accent</div>
       <div class="accent-list">${ACCENTS.map((c) => `<button class="accent-opt ${c === current.accent ? 'on' : ''}" data-accent="${c}" style="--c:var(--${c})" title="${c}"></button>`).join('')}</div>
       <div class="pop-title">${icon('book')} lecture</div>
       <div class="chips seg">${FONTS.map((f) => `<button class="chip ${f.id === reading.font ? 'on' : ''}" data-font="${f.id}" style="font-family:${f.css}">${f.label}</button>`).join('')}</div>
@@ -117,34 +117,19 @@ function themePanel(el, keep) {
 
 export function mountBar(el, { onMenu, onSearch }) {
   el.innerHTML = `
-    <div class="bar-group">
-      <button class="mod icon-mod show-sm" data-menu title="Menu">${icon('menu')}</button>
-      <a class="mod mod-logo" href="#/">${icon('terminal')}<span>${esc(vault.site.title)}</span></a>
-      <nav class="mod ws-list hide-sm" aria-label="Matières">${vault.matieres.map((m) => `
-        <a class="ws" href="#/m/${m.id}" data-m="${m.id}" style="--c:${cssColor(m.color)}" title="${esc(m.name)}${m.index < 9 ? ` (alt ${m.index + 1})` : ''}">
-          <span class="ws-icon">${matiereEmoji(m)}</span><span class="ws-name">${esc(m.name)}</span>
-        </a>`).join('')}</nav>
-    </div>
-    <div class="bar-group bar-center hide-md"><div class="mod mod-clock"></div></div>
-    <div class="bar-group bar-right">
-      <button class="mod" data-search title="Rechercher (Ctrl K)">${icon('search')}<span class="hide-sm">lancer</span><kbd class="hide-sm">ctrl k</kbd></button>
+    <button class="tb-btn" data-menu title="Afficher / masquer le menu (Ctrl B)">${icon('menu')}</button>
+    <nav class="tb-crumb" aria-label="Où je suis"></nav>
+    <button class="tb-search" data-search title="Rechercher (Ctrl K)">${icon('search')}<span class="tb-search-text">Rechercher un cours, une fiche, une action…</span><kbd class="hide-sm">Ctrl K</kbd></button>
+    <div class="tb-tools">
       ${collab.enabled ? '<button class="mod live-pill" data-pop="live"></button>' : ''}
       <button class="mod pomo-pill" data-pop="pomo"></button>
       ${songs.enabled() ? '<button class="mod icon-mod songs-btn" data-pop="songs" title="Chansons : cherche et joue ce que tu veux, ici (c)"></button>' : ''}
-      <button class="mod icon-mod" data-pop="theme" title="Thème">${icon('palette')}</button>
+      <button class="mod icon-mod" data-pop="theme" title="Thème et lecture">${icon('palette')}</button>
     </div>`;
 
   mountPill(el.querySelector('.pomo-pill'));
   if (collab.enabled) mountPresence(el.querySelector('.live-pill'));
   if (songs.enabled()) mountSongsButton(el.querySelector('.songs-btn'));
-
-  const clock = el.querySelector('.mod-clock');
-  const tick = () => {
-    const d = new Date();
-    clock.innerHTML = `${icon('clock')}<span>${d.toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short' })}</span><b>${d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}</b>`;
-  };
-  tick();
-  setInterval(tick, 10000);
 
   const panels = { pomo: [pomoPanel, 'pop-pomo'], live: [presencePanel, 'pop-live'], songs: [songsPanel, 'pop-songs'], theme: [themePanel, 'pop-theme'] };
   el.addEventListener('click', (e) => {
@@ -156,6 +141,13 @@ export function mountBar(el, { onMenu, onSearch }) {
   });
 }
 
-export function setWorkspace(id) {
-  document.querySelectorAll('.ws').forEach((w) => w.classList.toggle('active', w.dataset.m === id));
+// The top bar says where you are: the matière (with its color), then the page.
+export function setWorkspace(id, title) {
+  const crumb = document.querySelector('#bar .tb-crumb');
+  const m = id && matieres.get(id);
+  if (!crumb) return;
+  const page = title && title !== m?.name ? `<span class="tb-sep">/</span><span class="tb-page">${esc(title)}</span>` : '';
+  crumb.innerHTML = m
+    ? `<a class="tb-m" href="#/m/${m.id}" style="--c:${cssColor(m.color)}"><span class="tb-dot">${matiereEmoji(m)}</span><span>${esc(m.name)}</span></a>${page}`
+    : `<span class="tb-page">${esc(title || 'Tableau de bord')}</span>`;
 }

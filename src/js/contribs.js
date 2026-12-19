@@ -268,7 +268,7 @@ export function mountThread(host, { parent, matiere, heading = true, label = nul
   host.id = 'ajouts';
   const state = { reply: null, edit: null, newOpen: false, forms: new Map() };
   host.innerHTML = `
-    ${heading ? `<div class="thread-head"><h2 class="section-h"><span class="prompt">❯</span> ajouts de la classe <span class="count"></span></h2><span class="thread-here muted small"></span></div>` : ''}
+    ${heading ? `<div class="thread-head"><h2 class="section-h">${icon('users')} Ajouts de la classe <span class="count"></span></h2><span class="thread-here muted small"></span></div>` : ''}
     <p class="thread-intro muted small">${label ? `Ajoute une note ou un lien à « ${esc(label)} » : ` : ''}tout le monde le voit tout de suite.</p>
     <div class="thread-new"><button class="btn sm" data-new>${icon('plus')} ajouter une note ou un lien</button></div>
     <div class="thread-list"></div>

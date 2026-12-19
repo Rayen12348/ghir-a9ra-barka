@@ -4,7 +4,7 @@ tags: [dar, rmi, stub, skeleton, rmiregistry, unicastremoteobject, java]
 ---
 # Résumé — Séance 7 : Java RMI
 
-Support : [[Séance 7 - Chapitre 2 - Architectures client-serveur (3) - RMI.pdf]] · séance du 06/11/2026 · chapitre 2, diapositives 37 à 49 · précédente : [[Résumé - Séance 5 - Architectures client-serveur]] · suite : [[Résumé - Séance 8 - CORBA (1)]] · TP : [[Correction TP 5 - Java RMI]]
+Support : [[Séance 7 - Chapitre 2 - Architectures client-serveur (3) - RMI.pdf]] · séance du 06/11/2026 · chapitre 2, diapositives 37 à 49 · précédente : [[Résumé - Séance 5 - Architectures client-serveur]] · suite : [[Résumé - Séance 8 - CORBA (1)]]
 
 > [!remarque] La séance 6 manque
 > Le support de la séance 6 (30/10, diapositives 24 à 36, le début de RMI) n'a pas été reçu : cette fiche couvre seulement la séance 7. Le TP 5 renvoie aux deux séances.

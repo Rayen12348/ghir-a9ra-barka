@@ -30,15 +30,15 @@ function scene(canvas) {
   const ro = new ResizeObserver(resize);
   ro.observe(canvas);
   resize();
-  for (let i = 0; i < 40; i++) dust.push({ x: Math.random(), y: Math.random(), r: 0.6 + Math.random() * 1.6, s: 0.02 + Math.random() * 0.05, p: Math.random() * 6 });
+  for (let i = 0; i < 40; i++) dust.push({ x: Math.random(), y: Math.random(), r: 0.6 + Math.random() * 1.8, s: 0.02 + Math.random() * 0.05, p: Math.random() * 6, c: ['accent', 'text', 'sky', 'pink'][i % 4] });
 
   const frame = (time) => {
     ctx.clearRect(0, 0, w, h);
-    ctx.fillStyle = color('text');
     for (const d of dust) {
+      ctx.fillStyle = color(d.c);
       d.y -= d.s / h * 4;
       if (d.y < -0.02) d.y = 1.02;
-      ctx.globalAlpha = 0.08 + Math.sin(time / 1500 + d.p) * 0.06;
+      ctx.globalAlpha = 0.16 + Math.sin(time / 1500 + d.p) * 0.12;
       ctx.beginPath();
       ctx.arc(d.x * w + Math.sin(time / 4000 + d.p) * 12, d.y * h, d.r, 0, Math.PI * 2);
       ctx.fill();
@@ -53,12 +53,14 @@ function scene(canvas) {
   };
 }
 
-function mountTodos(el) {
+// The to-do list (kept in this browser), shared by the study room and the dashboard.
+export function mountTodos(el) {
   let todos = store.get('todos', []);
   const save = () => store.set('todos', todos);
   const render = () => {
     el.innerHTML = `
-      <form class="todo-add"><input class="field" placeholder="ajouter une tâche… (entrée)" maxlength="120"></form>
+      <form class="todo-add"><input class="field" placeholder="ajouter une tâche… (entrée)" maxlength="120" aria-label="Nouvelle tâche"></form>
+      ${todos.length ? '' : '<p class="todo-empty">Rien à faire ? Note ce que tu veux réviser aujourd’hui.</p>'}
       <ul class="todos">${todos.map((t, i) => `<li class="${t.done ? 'done' : ''}"><button class="todo-check" data-i="${i}">${t.done ? icon('tick') : ''}</button><span>${esc(t.text)}</span><button class="icon-btn sm" data-del="${i}" title="Supprimer">${icon('x')}</button></li>`).join('')}</ul>
       ${todos.some((t) => t.done) ? '<button class="btn sm ghost" data-clear>effacer les tâches faites</button>' : ''}`;
   };
@@ -85,7 +87,7 @@ function mountTodos(el) {
   render();
 }
 
-function mountStats(el) {
+export function mountStats(el) {
   const render = () => {
     const all = stats.all();
     const days = Array.from({ length: 7 }, (_, i) => {
@@ -110,13 +112,18 @@ function mountStats(el) {
 export function renderStudy(view) {
   view.innerHTML = `<div class="study">
     <canvas class="study-bg" aria-hidden="true"></canvas>
+    <header class="study-head">
+      <p class="hand">${new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })}</p>
+      <h1>Salle d'<span class="hand">étude</span></h1>
+      <p class="muted">Un minuteur, de la musique et ta liste : ferme le reste et concentre-toi.</p>
+    </header>
     <section class="card study-timer">
       <div class="timer-host"></div>
       <p class="quote muted">${QUOTES[Math.floor(Math.random() * QUOTES.length)]}</p>
     </section>
     ${songs.enabled() ? `<section class="card"><div class="panel-title">${icon('headphones')} chansons</div><div class="songs-host"></div></section>` : ''}
     <section class="card"><div class="panel-title">${icon('list')} pour cette session</div><div class="todo-host"></div></section>
-    <section class="card"><div class="panel-title">${icon('sparkles')} statistiques</div><div class="stats-host"></div></section>
+    <section class="card"><div class="panel-title">${icon('chart')} ma semaine</div><div class="stats-host"></div></section>
     <details class="card study-settings"><summary class="panel-title">${icon('timer')} réglages du pomodoro ${icon('chevron', 'chev')}</summary><div class="settings-host"></div></details>
   </div>`;
   const offs = [

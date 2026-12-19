@@ -5,7 +5,7 @@ tags: [r, cheat-sheet, fiche, vecteurs, matrices, data-frame, apply, graphiques,
 ---
 # Cheat sheet — R
 
-Toute la syntaxe des TP 1 à 3 sur une page. Énoncés : [[TP 1 - Introduction au langage R.pdf|TP 1]], [[TP 2 - Matrices, tableaux et listes.pdf|TP 2]], [[TP 3 - Fonctions, graphes et fichiers.pdf|TP 3]] · corrections : [[Correction TP 1 - Introduction au langage R.pdf|TP 1]], [[Correction TP 2 - Matrices, tableaux et listes|TP 2]], [[Correction TP 3 - Fonctions, graphes et fichiers|TP 3]]
+Toute la syntaxe des TP 1 à 3 sur une page.
 
 ## 1. Bases et vecteurs
 

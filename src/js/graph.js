@@ -553,7 +553,7 @@ export class ForceGraph {
       if ((lit && !lit.has(n)) || (this.highlight && !this.highlight.has(n.id))) alpha *= 0.15;
       if (alpha < 0.02) continue;
       const size = (hub ? 13 : n.kind === 'contrib' ? 10 : 11) / Math.max(k, 0.8) * (this.compact ? 0.9 : 1);
-      ctx.font = `${hub ? 700 : 500} ${size}px "JetBrains Mono", monospace`;
+      ctx.font = `${hub ? 700 : 500} ${size}px "Geist", system-ui, sans-serif`;
       ctx.globalAlpha = alpha;
       const label = n.label.length > 30 ? `${n.label.slice(0, 29)}…` : n.label;
       ctx.lineWidth = 3 / k;

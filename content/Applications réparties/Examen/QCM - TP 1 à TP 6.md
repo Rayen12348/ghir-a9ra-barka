@@ -5,7 +5,7 @@ tags: [dar, qcm, examen, tp, sockets, rmi, corba, java]
 ---
 # QCM — Les TP 1 à 6 : lire du code et prévoir l'affichage
 
-Corrections : [[Correction TP 1 - Sockets TCP]], [[Correction TP 2 - Sockets TCP, chaînes et objets]], [[Correction TP 3 - Serveur multithread]], [[Correction TP 4 - Sockets UDP]], [[Correction TP 5 - Java RMI]], [[Correction TP 6 - CORBA]] · précédent : [[QCM - Chapitre 3 - CORBA]] · suite : [[Examen blanc QCM]]
+Précédent : [[QCM - Chapitre 3 - CORBA]] · suite : [[Examen blanc QCM]]
 
 > [!info] Mode d'emploi
 > Ces questions portent sur le **code** et sur ce qui **s'affiche**. Toutes les sorties citées ont été obtenues en exécutant les programmes (JDK 8). Une seule bonne réponse, sauf mention « plusieurs réponses ».

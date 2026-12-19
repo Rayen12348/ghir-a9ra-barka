@@ -4,7 +4,7 @@ tags: [dar, corba, idl, idlj, poa, servant, jndi, tnameserv, java]
 ---
 # Résumé — Séance 10 : CORBA (3)
 
-Support : [[Séance 10 - Chapitre 3 - CORBA (3).pdf]] · séance du 27/11/2026 · chapitre 3, diapositives 29 à 45 · précédente : [[Résumé - Séance 9 - CORBA (2)]] · TP : [[Correction TP 6 - CORBA]]
+Support : [[Séance 10 - Chapitre 3 - CORBA (3).pdf]] · séance du 27/11/2026 · chapitre 3, diapositives 29 à 45 · précédente : [[Résumé - Séance 9 - CORBA (2)]]
 
 > [!abstract] L'idée de la séance
 > On construit l'exemple de la **banque** de bout en bout : l'IDL avec des **structures**, les fichiers générés par **`idlj`**, le **servant** (`BanqueImpl extends IBanqueRemotePOA`), le **serveur en 5 étapes** (ORB, POA, JNDI, servant, `orb.run()`), le **client en 4 étapes**, puis le lancement avec l'annuaire **`tnameserv`**.
@@ -235,7 +235,7 @@ nomProjetServeur/bin> start tnameserv
 Ordre complet : **`tnameserv`**, puis **serveur**, puis **client**.
 
 > [!warning] JDK 8 obligatoire, port 900 sous Linux
-> `idlj`, `tnameserv` et les packages `org.omg.*` ont été **retirés du JDK à partir de Java 11** : il faut un **JDK 8** (l'énoncé du TP 6 demande « JDK ≤ 1.8 »). Sous Linux ou macOS, un port inférieur à 1024 (comme 900) demande les droits administrateur : on lance `tnameserv -ORBInitialPort 1050` et on met `iiop://localhost:1050` dans `jndi.properties` (détails dans [[Correction TP 6 - CORBA#0. Comment travailler ce TP|la correction du TP 6]]).
+> `idlj`, `tnameserv` et les packages `org.omg.*` ont été **retirés du JDK à partir de Java 11** : il faut un **JDK 8** (l'énoncé du TP 6 demande « JDK ≤ 1.8 »). Sous Linux ou macOS, un port inférieur à 1024 (comme 900) demande les droits administrateur : on lance `tnameserv -ORBInitialPort 1050` et on met `iiop://localhost:1050` dans `jndi.properties`.
 
 ## À retenir pour le QCM
 

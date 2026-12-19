@@ -85,7 +85,7 @@ async function renderMermaid(root) {
     mermaid.initialize({
       startOnLoad: false,
       theme: 'base',
-      fontFamily: '"JetBrains Mono", monospace',
+      fontFamily: '"Geist", system-ui, sans-serif',
       themeVariables: {
         background: color('base'),
         primaryColor: color('surface0'),
