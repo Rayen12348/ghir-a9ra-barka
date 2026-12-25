@@ -1,7 +1,8 @@
 ---
 icone: VC
 couleur: sky
-prof: À compléter
+prof: Dr. Ing. Wided Ben Daoud
+description: "De la machine virtuelle au cloud : hyperviseurs, migration, conteneurs, stockage, puis les modèles de service, les types de cloud, la sécurité et DevOps."
 ordre: 6
 ---
 **Virtualisation et Cloud** · code `573103512` · Semestre 5
@@ -9,5 +10,22 @@ ordre: 6
 | UE | Coef | Crédits | Régime | Cours | TD | TP | Total |
 |---|---|---|---|---|---|---|---|
 | Cloud & Big Data (`573103510`) | 1,5 | 3 | Mixte | 21 h | — | 21 h | 42 h |
+
+## Le guide complet
+
+[[Virtualisation et Cloud - Guide complet.pdf]] (43 pages) reprend les quatre chapitres en mots simples, avec des croquis et des astuces pour retenir. Puis une méthode pour chaque type de question (p. 22), trois QCM de 20 questions (p. 24), trois examens blancs (p. 30, corrigés p. 36) et une synthèse à relire la veille (p. 42).
+
+Ce sont des sujets d'entraînement : la forme de l'épreuve n'est pas connue.
+
+## Plan du cours
+
+| Chapitre | Résumé | Dans le guide |
+|---|---|---|
+| 1. Principes de la virtualisation : hyperviseurs, techniques, réseau | [[Résumé - Chapitre 1 - Principes de la virtualisation]] | p. 4 |
+| 2. Migration, snapshot et clone, conteneurs, stockage | [[Résumé - Chapitre 2 - Principes de la virtualisation (suite)]] | p. 9 |
+| 3. Cloud : 5 caractéristiques, 3 modèles de service, 4 types | [[Résumé - Chapitre 3 - Introduction au Cloud Computing]] | p. 14 |
+| 4. Sécurité, DevOps, services réels, OpenStack | [[Résumé - Chapitre 4 - Cloud Computing (sécurité, DevOps et services)]] | p. 18 |
+
+Les supports sont dans **Cours**. Pour s'entraîner : le [[TD - Cloud Computing.pdf]] et sa [[Correction - TD Cloud Computing]], rédigée d'après le cours (ce n'est pas un corrigé officiel).
 
 Même UE que Big Data.
