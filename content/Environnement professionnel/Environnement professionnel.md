@@ -26,3 +26,9 @@ Même UE que Entreprenariat et Anglais 5.
 10. Éthique et comportement professionnel
 
 Le support est dans **Cours**, le résumé détaillé dans **Résumés** et un examen corrigé dans **Examen**.
+
+## Le guide complet
+
+[[Environnement professionnel - Guide complet.pdf]] (38 pages) reprend tout le cours en mots simples, avec des croquis et des modèles à adapter (CV, lettre, e-mails). On y trouve aussi deux QCM de 20 questions (p. 27) et deux examens blancs corrigés (p. 32). Ce sont des sujets d'entraînement, pas des sujets officiels.
+
+Le **chapitre 10** (éthique) est incomplet dans tous les documents reçus.
