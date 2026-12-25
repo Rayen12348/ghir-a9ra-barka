@@ -5,7 +5,7 @@ tags: [virtualisation, cloud, resume, migration, pre-copy, post-copy, sandpiper,
 ---
 # Résumé — Chapitre 2 : principes de la virtualisation (suite)
 
-Support : [[Chapitre 2 - Principes de la virtualisation (suite).pdf]] (30 diapositives) · Dr. Ing. Wided Ben Daoud · Université de Monastir, 2026-2027 · précédent : [[Résumé - Chapitre 1 - Principes de la virtualisation]]
+Support : [[Chapitre 2 - Principes de la virtualisation (suite).pdf]] (30 diapositives) · Dr. Ing. Wided Ben Daoud · Université de Monastir, 2026-2027 · précédent : [[Résumé - Chapitre 1 - Principes de la virtualisation]] · suite : [[Résumé - Chapitre 3 - Introduction au Cloud Computing]]
 
 Une fois les VM créées, il faut les **déplacer** (migration à froid ou à chaud), **décider où les placer** (gestionnaires comme Sandpiper), les **sauvegarder et dupliquer** (snapshot, clone, template). Le chapitre compare ensuite les VM aux **conteneurs**, qui partagent le noyau de l'hôte grâce aux **namespaces** et aux **cgroups**, et termine par le **stockage** des VM : **DAS, SAN, NAS**.
 
