@@ -13,6 +13,8 @@ ordre: 7
 
 Le cours complet s'intitule **Big Data avec Python** : données à grande échelle avec Hadoop, MapReduce et Spark, NoSQL et Python, avec évaluation des compétences et TP.
 
+Pour commencer : [[Vidéo - Big Data, tout le cours en 7 minutes]].
+
 ## Plan du cours
 
 1. **Chapitre 1 — Introduction au Big Data** : de la donnée à la décision, le cas M42, dimensionner avec des unités (débit, stockage, latence p95), les 5 V, qualité de la donnée, scale-up et scale-out, partitionner et répliquer, batch et streaming, la carte de décision

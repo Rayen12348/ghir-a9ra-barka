@@ -16,7 +16,7 @@ const MIME = {
   css: 'text/css; charset=utf-8', json: 'application/json; charset=utf-8', svg: 'image/svg+xml', png: 'image/png',
   jpg: 'image/jpeg', jpeg: 'image/jpeg', gif: 'image/gif', webp: 'image/webp', avif: 'image/avif', ico: 'image/x-icon',
   woff2: 'font/woff2', pdf: 'application/pdf', mp3: 'audio/mpeg', ogg: 'audio/ogg', wav: 'audio/wav', m4a: 'audio/mp4',
-  mp4: 'video/mp4', webm: 'video/webm', txt: 'text/plain; charset=utf-8',
+  mp4: 'video/mp4', webm: 'video/webm', vtt: 'text/vtt; charset=utf-8', txt: 'text/plain; charset=utf-8',
 };
 const RELOAD = "<script>new EventSource('/__reload').onmessage = () => location.reload();</script>";
 const clients = new Set();

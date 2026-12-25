@@ -1,0 +1,334 @@
+WEBVTT
+
+00:01.600 --> 00:06.275
+Deux heures dix-sept du matin. Une usine. Dix mille capteurs qui parlent en même
+
+00:06.275 --> 00:06.626
+temps.
+
+00:06.946 --> 00:12.582
+Soudain, une machine s’emballe. M42. Quatre-vingt-sept degrés. Vibration en hausse de
+
+00:12.582 --> 00:13.842
+dix-huit pour cent.
+
+00:14.162 --> 00:16.977
+Vous avez cinq secondes pour décider. Pas une de plus.
+
+00:17.297 --> 00:21.739
+Avoir la donnée ne suffit pas. Il faut qu’elle arrive à temps, et qu’elle soit juste.
+
+00:21.739 --> 00:23.464
+C’est exactement ça, le Big Data.
+
+00:26.567 --> 00:28.042
+Bienvenue dans le monde du Big Data.
+
+00:30.250 --> 00:35.093
+Première règle : on ne devine pas, on mesure. Dix mille capteurs, dix messages par
+
+00:35.093 --> 00:37.102
+seconde, cinq cents octets chacun.
+
+00:37.422 --> 00:39.763
+Résultat : cinquante mégaoctets, chaque seconde.
+
+00:40.083 --> 00:44.406
+Sur trente jours, avec trois copies et une marge de vingt-cinq pour cent, il faut
+
+00:44.406 --> 00:46.542
+quatre cent quatre-vingt-six téraoctets.
+
+00:46.862 --> 00:51.727
+Et notre serveur ? Vingt téraoctets. Il est minuscule. Une seule contrainte critique
+
+00:51.727 --> 00:54.160
+qui échoue, et l’architecture est rejetée.
+
+00:55.867 --> 00:58.653
+Les fameux cinq V ne sont que les noms de ces difficultés.
+
+00:58.973 --> 01:00.256
+Volume : la quantité à garder.
+
+01:00.576 --> 01:02.700
+Vélocité : la vitesse à laquelle ça arrive.
+
+01:03.020 --> 01:05.759
+Variété : mesures, journaux, images, ordres.
+
+01:06.079 --> 01:07.407
+Véracité : peut-on y croire ?
+
+01:07.727 --> 01:12.559
+Et Valeur : la décision que tout cela améliore. Sans elle, le reste ne sert à rien.
+
+01:14.267 --> 01:16.118
+Comment encaisser tout ça ? Deux chemins.
+
+01:16.438 --> 01:21.450
+Scale-up : on renforce la même machine. C’est simple. Mais il y a un plafond, et si
+
+01:21.450 --> 01:22.839
+elle tombe, tout tombe.
+
+01:23.159 --> 01:28.168
+Scale-out : on ajoute des machines, encore et encore. La capacité explose, mais il
+
+01:28.168 --> 01:32.078
+faut gérer le réseau, la coordination, et les pannes partielles.
+
+01:32.398 --> 01:37.154
+Le Big Data choisit le second chemin. Reste une question : comment faire travailler
+
+01:37.154 --> 01:38.988
+mille machines comme une seule ?
+
+01:40.683 --> 01:46.271
+C’est la mission de Hadoop. Il a trois organes. HDFS stocke. YARN arbitre. MapReduce
+
+01:46.271 --> 01:46.803
+calcule.
+
+01:47.123 --> 01:52.069
+Commençons par HDFS. Un fichier de trois cents mégaoctets arrive. On le tranche en
+
+01:52.069 --> 01:53.577
+blocs de cent vingt-huit.
+
+01:53.897 --> 01:58.074
+Cent vingt-huit, cent vingt-huit, et quarante-quatre. Le dernier bloc n’occupe que ce
+
+01:58.074 --> 01:58.909
+dont il a besoin.
+
+01:59.229 --> 02:03.035
+Ensuite, chaque bloc est copié trois fois, sur trois machines différentes.
+
+02:03.355 --> 02:07.932
+Attention à l’examen : distribuer, c’est répartir des blocs différents, pour la
+
+02:07.932 --> 02:11.523
+capacité. Répliquer, c’est copier le même bloc, pour survivre.
+
+02:13.217 --> 02:17.580
+Qui sait où tout se trouve ? Le NameNode. C’est le chef d’orchestre : il garde la
+
+02:17.580 --> 02:18.980
+carte, jamais les données.
+
+02:19.300 --> 02:22.733
+Un client veut lire. Il demande au NameNode : où sont mes blocs ?
+
+02:23.053 --> 02:27.736
+Le NameNode répond avec les adresses. Et le client va chercher les blocs directement
+
+02:27.736 --> 02:28.795
+chez les DataNodes.
+
+02:29.115 --> 02:33.289
+Pourquoi ce détour ? Parce que si tout passait par le NameNode, il deviendrait un
+
+02:33.289 --> 02:34.422
+goulot d’étranglement.
+
+02:36.117 --> 02:39.091
+Et maintenant, le moment de vérité. Une machine meurt.
+
+02:39.411 --> 02:43.902
+Toutes les trois secondes, chaque DataNode envoie un battement de cœur : je suis là.
+
+02:44.222 --> 02:47.957
+Un jour, le silence. Le NameNode attend, puis déclare le nœud mort.
+
+02:48.277 --> 02:52.638
+Il regarde sa carte, trouve les blocs qui n’ont plus que deux copies, et ordonne d’en
+
+02:52.638 --> 02:54.228
+refaire une troisième ailleurs.
+
+02:54.548 --> 02:58.940
+Personne n’a rien perdu. La panne n’est plus un drame, c’est un événement géré par le
+
+02:58.940 --> 02:59.405
+logiciel.
+
+03:01.100 --> 03:05.851
+À vous. Un fichier de trois cents mégaoctets, répliqué trois fois. Combien de blocs,
+
+03:05.851 --> 03:07.435
+et combien d’espace disque ?
+
+03:11.635 --> 03:16.101
+Trois blocs, neuf cents mégaoctets. Le dernier bloc n’est jamais rempli avec du vide.
+
+03:17.800 --> 03:22.205
+Les données sont en place. Il faut maintenant calculer. Le bloc pèse quatre
+
+03:22.205 --> 03:25.083
+gigaoctets. Le programme, deux cents kilo-octets.
+
+03:25.403 --> 03:30.052
+Lequel des deux doit voyager ? Le programme, bien sûr. Il est vingt mille fois plus
+
+03:30.052 --> 03:30.388
+petit.
+
+03:30.708 --> 03:35.053
+C’est la data locality : on déplace le calcul vers les données, jamais l’inverse.
+
+03:36.750 --> 03:39.978
+Voici MapReduce, sur l’exemple classique : compter les mots.
+
+03:40.298 --> 03:45.123
+Étape un, Map. Chaque machine lit sa ligne, et pour chaque mot, elle crie : ce mot,
+
+03:45.123 --> 03:45.646
+une fois.
+
+03:45.966 --> 03:50.389
+Étape deux, Shuffle. Les mots identiques traversent le réseau et se retrouvent au
+
+03:50.389 --> 03:52.900
+même endroit. C’est la phase la plus coûteuse.
+
+03:53.220 --> 03:58.107
+Étape trois, Reduce. On additionne. Notre : quatre. Jour : deux. Terminé.
+
+03:58.427 --> 04:03.197
+Votre travail, c’est Map et Reduce. Hadoop fait tout le reste : le placement, le tri,
+
+04:03.197 --> 04:05.723
+les échanges, et les relances en cas d’échec.
+
+04:07.417 --> 04:12.095
+Pour alléger le réseau, il y a le Combiner : une pré-addition locale, avant le
+
+04:12.095 --> 04:14.674
+Shuffle. Quatre couples deviennent un seul.
+
+04:14.994 --> 04:17.925
+Mais attention au piège préféré des examens : la moyenne.
+
+04:18.245 --> 04:23.827
+Machine A : dix trajets, quatre kilomètres de moyenne. Machine B : cent trajets, dix
+
+04:23.827 --> 04:24.558
+kilomètres.
+
+04:24.878 --> 04:29.883
+La moyenne des moyennes donne sept. C’est faux ! La vraie réponse est neuf virgule
+
+04:29.883 --> 04:30.737
+quarante-cinq.
+
+04:31.057 --> 04:35.087
+La solution : transporter la somme et le nombre, et ne diviser qu’à la toute fin.
+
+04:36.783 --> 04:40.110
+Mais qui décide quelle machine travaille ? YARN, l’arbitre des ressources.
+
+04:40.430 --> 04:43.699
+Le ResourceManager voit tout le cluster : c’est l’arbitre global.
+
+04:44.019 --> 04:46.484
+Sur chaque machine, un NodeManager lance et surveille.
+
+04:46.804 --> 04:51.354
+Et chaque application a son propre chef de projet, l’ApplicationMaster, qui négocie
+
+04:51.354 --> 04:53.218
+ses containers et suit ses tâches.
+
+04:53.538 --> 04:58.504
+Un dernier danger : la clé trop chaude. Si une zone concentre soixante-cinq pour cent
+
+04:58.504 --> 05:02.301
+des trajets, un seul Reducer s’épuise, et tout le monde l’attend.
+
+05:04.000 --> 05:09.083
+Dernier monde : NoSQL. Pas un produit, une famille. Et une règle : partir de la
+
+05:09.083 --> 05:10.884
+question, jamais de la mode.
+
+05:11.204 --> 05:15.758
+Clé-valeur, avec Redis. Vous connaissez l’identifiant, vous obtenez la valeur.
+
+05:15.758 --> 05:17.451
+Parfait pour une session web.
+
+05:17.771 --> 05:22.792
+Document, avec MongoDB. Un objet complet, avec des champs variables. Parfait pour un
+
+05:22.792 --> 05:23.390
+catalogue.
+
+05:23.710 --> 05:28.486
+Colonnes larges, avec Cassandra. Des mesures rangées par machine et par jour. Parfait
+
+05:28.486 --> 05:29.497
+pour les capteurs.
+
+05:29.817 --> 05:34.934
+Graphe, avec Neo4j. Des nœuds et des relations. Parfait pour recommander un film à
+
+05:34.934 --> 05:35.496
+des amis.
+
+05:37.200 --> 05:42.019
+Enfin, le célèbre théorème CAP. Deux copies d’un même stock : six articles. Et
+
+05:42.019 --> 05:43.811
+soudain, le réseau est coupé.
+
+05:44.131 --> 05:48.791
+Un client achète sur A : il reste cinq. Mais B ne le sait pas. Un autre client
+
+05:48.791 --> 05:49.508
+interroge B.
+
+05:49.828 --> 05:54.370
+Soit B répond six : on choisit la disponibilité, avec une donnée périmée.
+
+05:54.690 --> 05:57.355
+Soit B refuse ou attend : on choisit la cohérence.
+
+05:57.675 --> 06:02.583
+Un panier peut diverger un moment. Le dernier article en stock, non. Le choix se fait
+
+06:02.583 --> 06:05.873
+opération par opération, et seulement pendant la coupure.
+
+06:07.567 --> 06:10.854
+Dernière question. Combien de fois Hadoop appelle-t-il le Combiner ?
+
+06:15.054 --> 06:19.892
+Zéro, une ou plusieurs fois. On ne peut jamais compter dessus. Le résultat doit
+
+06:19.892 --> 06:21.607
+rester juste, même sans lui.
+
+06:23.300 --> 06:24.972
+En une minute, ce que vous devez retenir.
+
+06:25.292 --> 06:26.588
+On mesure avant de choisir.
+
+06:26.908 --> 06:29.406
+HDFS découpe en blocs, et garde trois copies.
+
+06:29.726 --> 06:31.907
+Une panne déclenche une nouvelle copie, sans perte.
+
+06:32.227 --> 06:34.938
+Map transforme, Shuffle regroupe, Reduce additionne.
+
+06:35.258 --> 06:36.684
+YARN distribue les ressources.
+
+06:37.004 --> 06:39.506
+Et en NoSQL, c’est la question qui choisit la base.
+
+06:39.826 --> 06:43.709
+Vous savez maintenant dompter des montagnes de données. Bonne révision.

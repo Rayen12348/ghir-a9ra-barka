@@ -420,7 +420,15 @@ export async function build({ quiet = false, dev = false } = {}) {
         + `<a href="${url}" target="_blank" rel="noopener">Ouvrir</a><a href="${url}" download>Télécharger</a></div></div>`;
     }
     if (AUDIO_EXT.has(ext)) return `<audio controls preload="none" src="${url}"></audio>`;
-    if (VIDEO_EXT.has(ext)) return `<video controls preload="metadata" src="${url}"></video>`;
+    if (VIDEO_EXT.has(ext)) {
+      // Same name next to the video: film.vtt = subtitles, film.jpg = cover picture.
+      const base = stripExt(entry.item?.rel ?? entry.rel);
+      const beside = (e) => assets.find((a) => a.rel === `${base}.${e}`)?.url;
+      const poster = beside('jpg');
+      const subs = beside('vtt');
+      return `<video controls playsinline preload="${poster ? 'none' : 'metadata'}"${poster ? ` poster="${poster}"` : ''} src="${url}">`
+        + `${subs ? `<track kind="subtitles" srclang="fr" label="Français" src="${subs}">` : ''}</video>`;
+    }
     if (entry.kind === 'item' && entry.item.kind === 'note') {
       const it = entry.item;
       return `<div class="embed-note" data-embed="${it.id}"${heading ? ` data-heading="${slugify(heading)}"` : ''}>`

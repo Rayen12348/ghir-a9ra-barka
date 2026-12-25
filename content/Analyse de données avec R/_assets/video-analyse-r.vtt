@@ -1,0 +1,271 @@
+WEBVTT
+
+00:01.400 --> 00:05.707
+Regardez bien ce nuage. Des milliers de points. Aucun ordre. Aucun message.
+
+00:06.027 --> 00:08.541
+Maintenant, ne touchez à rien. Changez juste d’angle.
+
+00:08.861 --> 00:12.408
+Voilà. Les données n’ont pas bougé. C’est votre regard qui a changé.
+
+00:12.728 --> 00:16.289
+Toute l’analyse de données tient là-dedans : trouver le bon point de vue.
+
+00:19.383 --> 00:21.111
+Analyse de données, avec le langage R.
+
+00:23.317 --> 00:27.644
+D’abord, le vocabulaire. La population, c’est tout le monde. L’échantillon, une
+
+00:27.644 --> 00:28.904
+partie tirée au hasard.
+
+00:29.224 --> 00:32.673
+Un individu, c’est une ligne du tableau. Une variable, c’est une colonne.
+
+00:32.993 --> 00:37.757
+Pour connaître le type d’une variable, regardez ses modalités. Des mots ? Elle est
+
+00:37.757 --> 00:40.081
+qualitative. Des nombres ? Quantitative.
+
+00:40.401 --> 00:44.495
+Qualitative : ordinale si ça s’ordonne, comme les mentions. Nominale sinon.
+
+00:44.815 --> 00:49.737
+Quantitative : continue si toutes les valeurs d’un intervalle sont possibles, comme
+
+00:49.737 --> 00:52.523
+le poids. Discrète si les valeurs sont isolées.
+
+00:54.217 --> 00:57.566
+Résumer mille valeurs par une seule : la moyenne. Mais laquelle ?
+
+00:57.886 --> 01:02.594
+Vous roulez cent kilomètres à soixante à l’heure, puis cent kilomètres à cent vingt.
+
+01:02.594 --> 01:05.285
+Votre vitesse moyenne ? Quatre-vingt-dix ? Non !
+
+01:05.605 --> 01:10.262
+C’est quatre-vingts. Vous avez passé deux fois plus de temps à rouler lentement. Pour
+
+01:10.262 --> 01:12.563
+des vitesses, c’est la moyenne harmonique.
+
+01:12.883 --> 01:17.133
+Arithmétique, quand on additionne. Pondérée, quand il y a des coefficients.
+
+01:17.133 --> 01:21.383
+Géométrique, pour des taux qui s’enchaînent. Harmonique, pour des vitesses.
+
+01:21.703 --> 01:25.281
+Et toujours dans cet ordre : harmonique, géométrique, arithmétique.
+
+01:26.983 --> 01:31.884
+Cinq salaires. Mille à mille quatre cents dinars. La moyenne : mille deux cents. Tout
+
+01:31.884 --> 01:32.345
+va bien.
+
+01:32.665 --> 01:35.050
+Arrive un sixième salaire : dix mille dinars.
+
+01:35.370 --> 01:40.265
+La moyenne explose : deux mille six cent soixante-six. Alors que personne ne gagne ça
+
+01:40.265 --> 01:40.322
+!
+
+01:40.642 --> 01:46.114
+La médiane, elle, coupe la série ordonnée en deux moitiés. Elle bouge à peine : mille
+
+01:46.114 --> 01:49.655
+deux cent cinquante. Elle résiste aux valeurs extrêmes.
+
+01:49.975 --> 01:54.226
+Et le mode ? C’est la valeur la plus fréquente. Le seul qui marche aussi avec des
+
+01:54.226 --> 01:54.489
+mots.
+
+01:56.183 --> 02:00.647
+Deux classes peuvent avoir la même moyenne, et n’avoir rien à voir. Il faut mesurer
+
+02:00.647 --> 02:01.400
+la dispersion.
+
+02:01.720 --> 02:04.947
+Prenons la série du cours. Neuf valeurs, qu’on range dans l’ordre.
+
+02:05.267 --> 02:09.965
+Le premier quartile est la plus petite valeur qui couvre au moins vingt-cinq pour
+
+02:09.965 --> 02:12.517
+cent des données : la troisième. C’est huit.
+
+02:12.837 --> 02:15.413
+La médiane : dix. Le troisième quartile : treize.
+
+02:15.733 --> 02:20.467
+L’écart interquartile, treize moins huit, fait cinq : c’est la largeur de la moitié
+
+02:20.467 --> 02:23.261
+centrale. Et voilà la fameuse boîte à moustaches.
+
+02:24.967 --> 02:28.950
+Piège classique. En R, que renvoie la fonction mode, sur un vecteur de notes ?
+
+02:33.150 --> 02:37.939
+Le mot numeric ! C’est le type de stockage. Pour le vrai mode, on passe par la
+
+02:37.939 --> 02:38.860
+fonction table.
+
+02:40.567 --> 02:45.020
+Passons à plusieurs variables. Chaque individu devient un point. Ensemble, ils
+
+02:45.020 --> 02:45.990
+forment un nuage.
+
+02:46.310 --> 02:50.340
+Son centre de gravité, G : c’est simplement la moyenne de chaque variable.
+
+02:50.660 --> 02:55.266
+Reliez chaque point à G. La moyenne des distances au carré, c’est l’inertie totale :
+
+02:55.266 --> 02:57.514
+elle dit à quel point le nuage est étalé.
+
+02:57.834 --> 03:02.104
+Centrer, c’est glisser le nuage pour que G tombe sur l’origine. Le nuage se déplace,
+
+03:02.104 --> 03:03.680
+mais son inertie ne change pas.
+
+03:05.383 --> 03:10.492
+Voici le moment clé. Ce nuage a trois dimensions. Votre écran, deux. Quelle direction
+
+03:10.492 --> 03:10.973
+garder ?
+
+03:11.293 --> 03:16.514
+Essayons au hasard. On projette les points sur un axe : presque tout s’écrase. On
+
+03:16.514 --> 03:17.739
+perd l’information.
+
+03:18.059 --> 03:22.610
+Tournons l’axe, et regardons la variance captée. Elle monte... elle monte...
+
+03:22.930 --> 03:27.606
+Là ! C’est l’axe principal. La direction où le nuage s’étale le plus. C’est le
+
+03:27.606 --> 03:30.663
+premier vecteur propre de la matrice de covariance.
+
+03:30.983 --> 03:34.111
+Et sa valeur propre, c’est exactement la quantité d’inertie qu’il porte.
+
+03:35.817 --> 03:40.460
+Un deuxième axe, perpendiculaire au premier, prend ce qui reste. Puis un troisième.
+
+03:40.780 --> 03:45.419
+Maintenant, la magie. On couche tous les points sur le plan des deux premiers axes.
+
+03:45.739 --> 03:50.067
+De trois dimensions, on est passé à deux. Et on a gardé presque toute l’information.
+
+03:50.387 --> 03:55.217
+Voilà l’ACP : l’analyse en composantes principales. Moins de dimensions, le même
+
+03:55.217 --> 03:55.700
+message.
+
+03:57.400 --> 04:02.931
+À l’examen, on vous demandera le calcul. Sept étapes, toujours les mêmes. Un : le
+
+04:02.931 --> 04:05.935
+tableau X, trois individus, trois variables.
+
+04:06.255 --> 04:11.371
+Deux : centrer et réduire. On retire la moyenne, on divise par l’écart-type. Ainsi,
+
+04:11.371 --> 04:13.096
+chaque variable pèse autant.
+
+04:13.416 --> 04:17.817
+Trois : la matrice des corrélations, R. Sa diagonale vaut toujours un.
+
+04:18.137 --> 04:23.488
+Quatre : les valeurs propres. Ici, deux virgule trois cent soixante-six, zéro virgule
+
+04:23.488 --> 04:25.503
+six cent trente-quatre, et zéro.
+
+04:25.823 --> 04:31.398
+Cinq et six : les vecteurs propres, puis on les normalise. Sept : les composantes, Y
+
+04:31.398 --> 04:32.393
+égale Z fois U.
+
+04:32.713 --> 04:37.735
+Vérification express : la somme des valeurs propres doit égaler le nombre de
+
+04:37.735 --> 04:39.783
+variables. Ici, trois. Parfait.
+
+04:41.483 --> 04:45.831
+Et en R ? Tout cela tient en une ligne : prcomp, avec scale égal TRUE.
+
+04:46.151 --> 04:50.538
+La fonction summary vous donne la proportion de variance de chaque axe :
+
+04:50.538 --> 04:53.341
+soixante-dix-neuf pour cent, puis vingt et un.
+
+04:53.661 --> 04:58.789
+Deux pièges. R divise par N moins un, alors que le cours divise par N. Et le signe
+
+04:58.789 --> 05:04.042
+d’un vecteur propre est arbitraire : R peut vous le donner à l’envers, c’est le même
+
+05:04.042 --> 05:04.292
+axe.
+
+05:06.000 --> 05:10.488
+Dernière question. Une A C P normée sur trois variables. Que vaut la somme des
+
+05:10.488 --> 05:11.467
+valeurs propres ?
+
+05:15.667 --> 05:20.890
+Trois ! Chaque variable réduite apporte une variance de un. L’inertie totale vaut
+
+05:20.890 --> 05:22.695
+donc le nombre de variables.
+
+05:24.400 --> 05:25.214
+On récapitule.
+
+05:25.534 --> 05:27.625
+Une variable se reconnaît à ses modalités.
+
+05:27.945 --> 05:31.147
+Il y a quatre moyennes. Choisissez selon la nature des données.
+
+05:31.467 --> 05:33.467
+La médiane résiste aux valeurs extrêmes.
+
+05:33.787 --> 05:35.387
+Les quartiles mesurent la dispersion.
+
+05:35.707 --> 05:37.949
+L’inertie mesure l’étalement du nuage autour de G.
+
+05:38.269 --> 05:40.801
+Et l’ACP trouve les meilleurs axes pour le regarder.
+
+05:41.121 --> 05:44.207
+Vous avez maintenant le bon point de vue. Bonne révision.

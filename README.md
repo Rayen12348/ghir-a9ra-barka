@@ -68,7 +68,7 @@ If there's no type folder, the first word of the filename is used ("TP1 - Tri.pd
 
 ### Supported Obsidian syntax
 
-`[[wikilinks]]`, `[[note#section|alias]]`, embeds (`![[image.png|300]]`, `![[cours.pdf]]`, `![[other note]]`, `![[note#section]]`), callouts (`> [!tip]`, foldable `> [!note]-`, plus French ones: `definition`, `theoreme`, `propriete`, `remarque`, `methode`, `exemple`), math `$…$` / `$$…$$`, highlighted code, mermaid diagrams, `==highlights==`, `#tags`, task lists (students can tick them), `%%comments%%`.
+`[[wikilinks]]`, `[[note#section|alias]]`, embeds (`![[image.png|300]]`, `![[cours.pdf]]`, `![[film.mp4]]` with optional `film.vtt` subtitles and `film.jpg` cover beside it, `![[other note]]`, `![[note#section]]`), callouts (`> [!tip]`, foldable `> [!note]-`, plus French ones: `definition`, `theoreme`, `propriete`, `remarque`, `methode`, `exemple`), math `$…$` / `$$…$$`, highlighted code, mermaid diagrams, `==highlights==`, `#tags`, task lists (students can tick them), `%%comments%%`.
 
 **Each matière stands alone.** The graph never links two matières: a `[[link]]` to a note of another matière is shown as plain text, without an edge or a backlink, and `npm run build` lists every such link so you can reword it.
 

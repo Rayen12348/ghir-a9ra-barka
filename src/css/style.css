@@ -865,6 +865,7 @@ input[type='range'] { accent-color: var(--accent); width: 100%; cursor: pointer;
 .prose .katex-display { overflow-x: auto; overflow-y: hidden; padding: .4em 0; }
 .prose .tag, .note-meta .tag { font: 500 .74em var(--font-mono); padding: .15em .65em; border-radius: 99px; background: color-mix(in srgb, var(--accent) 13%, transparent); color: var(--accent); }
 .prose audio, .prose video { width: 100%; border-radius: 14px; }
+.prose video { display: block; height: auto; aspect-ratio: 16 / 9; background: #000; border: 1px solid var(--stroke); }
 
 .callout {
   --c: var(--blue);

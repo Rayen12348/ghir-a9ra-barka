@@ -12,6 +12,8 @@ ordre: 12
 
 Même UE que IoT.
 
+Pour commencer : [[Vidéo - Analyse de données avec R, tout le cours en 6 minutes]].
+
 ## Plan du cours
 
 1. **Chapitre I — Notions de base** : population, individu, échantillon, types de variables ; moyennes arithmétique, pondérée, géométrique et harmonique ; mode, médiane, quantiles ; étendue, distance interquartile et boîte à moustaches
