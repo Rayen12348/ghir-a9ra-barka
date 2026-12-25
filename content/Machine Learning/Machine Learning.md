@@ -11,14 +11,22 @@ ordre: 3
 |---|---|---|---|---|---|---|---|
 | Machine Learning et sécurité (`573103530`) | 1 | 2 | Mixte | 21 h | — | 21 h | 42 h |
 
+## Le guide complet
+
+[[Machine Learning - Guide complet.pdf]] (48 pages) reprend les cinq supports en mots simples, avec des croquis, des calculs refaits pas à pas et des astuces pour retenir. Puis une méthode pour chaque type de question (p. 29), trois QCM de 20 questions (p. 31, corrigés p. 34), trois examens blancs (p. 37, corrigés p. 42) et une synthèse à relire la veille (p. 47).
+
+Ce sont des sujets d'entraînement : la forme de l'épreuve n'est pas connue.
+
 ## Plan du cours
 
-1. **Chapitre 1 — Introduction au Machine Learning et démarche expérimentale** : instances, features et labels ; supervisé, non supervisé, renforcement ; classification (seuil, un contre tous, un contre un) et régression ; train / validation / test ; généralisation, underfitting et overfitting
-2. **Chapitre 2 — k-Nearest Neighbors (k-NN)** : distances euclidienne et Manhattan, choix de k, vote pondéré, normalisation Min-Max et Z-score, régression, coût et index spatiaux
-3. **Chapitre 3 — Support Vector Machine (SVM)** : hyperplan et marge, vecteurs de support, marge dure et souple, paramètre C, noyaux linéaire, polynomial et RBF, paramètre gamma
-4. **Chapitre 4 — Arbres de décision, ensemble learning et forêts aléatoires** : CART, Gini, entropie et gain, hyperparamètres et sur-apprentissage, bagging, boosting et stacking, bootstrap et OOB, Random Forest
-5. **Reconnaissance de forme — descripteurs HOG et LBP** : pourquoi pas les pixels bruts, gradients, cellules et histogrammes d'orientations, blocs normalisés, Local Binary Pattern et histogrammes de textures
+| Chapitre | Résumé | Dans le guide |
+|---|---|---|
+| 1. Introduction et démarche expérimentale : types d'apprentissage, train / validation / test, underfitting et overfitting | [[Résumé - Chapitre 1 - Introduction et démarche expérimentale]] | p. 4 |
+| 2. k-NN : distances, choix de k, vote pondéré, normalisation, coût | [[Résumé - Chapitre 2 - k-NN]] | p. 9 |
+| 3. SVM : marge, vecteurs de support, paramètre C, noyaux, gamma | [[Résumé - Chapitre 3 - SVM]] | p. 13 |
+| 4. Arbres et forêts : CART, Gini, entropie et gain, bagging, boosting, stacking, bootstrap et OOB | [[Résumé - Chapitre 4 - Arbres de décision et forêts aléatoires]] | p. 17 |
+| 5. Images : descripteurs HOG et LBP | [[Résumé - Descripteurs d'images - HOG et LBP]] | p. 23 |
 
-Chaque chapitre a son support (PDF) dans **Cours** et sa fiche détaillée dans **Résumés**, avec des exemples scikit-learn exécutés. Les chapitres 4 et 5 ont aussi un examen corrigé dans **Examen**.
+Les supports sont dans **Cours**. Les résumés contiennent en plus des exemples scikit-learn exécutés. Pour s'entraîner encore, deux examens corrigés : [[Examen - Chapitre 4 - Arbres de décision et forêts aléatoires]] et [[Examen - Descripteurs d'images - HOG et LBP]].
 
 Même UE que Sécurité informatique.
