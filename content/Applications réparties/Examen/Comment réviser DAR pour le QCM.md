@@ -10,6 +10,9 @@ tags: [dar, revision, methode, qcm, examen]
 > [!abstract] En une phrase
 > L'examen est **entièrement en QCM** : il ne demande pas d'écrire du code, mais de **reconnaître** la bonne définition, la bonne classe, la bonne méthode, le bon ordre d'étapes, et de **prévoir ce que fait un bout de code**. On révise donc par **définitions exactes**, **tableaux de correspondance** et **lecture de code**, puis on s'entraîne sur des QCM.
 
+> [!remarque] Et si l'examen est écrit ?
+> Celui de janvier 2025 l'était entièrement : code CORBA à compléter et à commenter (11 points), puis schéma JMS, définitions et tableau RMI / CORBA (9 points). Il est corrigé dans [[DAR - Guide complet de révision.pdf]], avec quatre sujets du même type.
+
 ## 1. Ce que le cours contient
 
 | Partie | Séances | Ce qui tombe le plus en QCM |
