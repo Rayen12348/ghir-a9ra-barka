@@ -1,0 +1,1582 @@
+WEBVTT
+
+00:00.550 --> 00:01.137
+Bonjour.
+
+00:01.397 --> 00:04.753
+On révise tout le cours d’architecture SOA et services Web.
+
+00:05.013 --> 00:09.015
+À la fin, on corrige ensemble l’examen de janvier 2026.
+
+00:09.515 --> 00:11.226
+Cet examen avait deux exercices.
+
+00:11.486 --> 00:15.883
+Huit points sur XML : compléter un schéma, et corriger un document.
+
+00:16.143 --> 00:19.833
+Douze points sur REST : compléter un contrôleur Spring Boot.
+
+00:20.093 --> 00:23.220
+Gardez ces deux exercices en tête, tout ce qu’on va voir y mène.
+
+00:24.833 --> 00:25.487
+Chapitre un.
+
+00:25.747 --> 00:28.314
+D’où viennent les services, et comment ils communiquent.
+
+00:29.550 --> 00:32.941
+Prenons une banque, et regardons comment son informatique a évolué.
+
+00:33.201 --> 00:34.655
+Au départ, le client-serveur.
+
+00:34.915 --> 00:37.183
+Le poste du guichet demande, le serveur répond.
+
+00:37.443 --> 00:41.979
+Mais la logique de la banque est installée sur chaque poste : pour changer un
+
+00:41.979 --> 00:43.805
+calcul, il faut passer partout.
+
+00:44.305 --> 00:46.066
+Ensuite, l’architecture trois tiers.
+
+00:46.326 --> 00:48.173
+La présentation, dans le navigateur.
+
+00:48.433 --> 00:50.769
+La logique métier, sur un serveur d’application.
+
+00:51.029 --> 00:53.534
+Et les données, sur un serveur de base de données.
+
+00:53.794 --> 00:56.130
+On change le calcul une fois, à un seul endroit.
+
+00:56.630 --> 00:59.889
+Puis les composants : des briques toutes faites, qu’on assemble.
+
+01:00.149 --> 01:01.983
+On les utilise sans connaître leur code.
+
+01:02.483 --> 01:06.902
+Et enfin les services : chaque fonction de la banque devient un service
+
+01:06.902 --> 01:11.446
+indépendant, que n’importe quelle application peut appeler par le réseau.
+
+01:12.783 --> 01:15.365
+SOA veut dire architecture orientée services.
+
+01:15.625 --> 01:20.071
+Elle décompose une fonctionnalité en un ensemble de fonctions simples, les
+
+01:20.071 --> 01:23.135
+services, et elle décrit comment ils interagissent.
+
+01:23.635 --> 01:28.949
+Premier principe, diviser pour régner : des petits morceaux, plus faciles à faire
+
+01:28.949 --> 01:29.474
+évoluer.
+
+01:29.734 --> 01:33.701
+Deuxième, l’alignement métier : on découpe selon le métier de l’entreprise.
+
+01:33.961 --> 01:38.660
+Un service prêt, un service compte, pas un service base de données numéro 3.
+
+01:39.160 --> 01:40.943
+Troisième, la neutralité technologique.
+
+01:41.203 --> 01:44.022
+L’interface est totalement indépendante de l’implémentation.
+
+01:44.282 --> 01:48.483
+Celui qui appelle ne sait pas si c’est du Java ou du Python derrière, ni sur quelle
+
+01:48.483 --> 01:48.887
+machine.
+
+01:49.147 --> 01:53.633
+Quatrième, la réutilisation : un même service sert plusieurs applications.
+
+01:54.133 --> 01:58.624
+Et la définition d’un service : une fonctionnalité réutilisable, dont le
+
+01:58.624 --> 02:03.053
+comportement est défini par un contrat, et qui expose peu d’opérations.
+
+02:04.417 --> 02:06.094
+Voici la raison d’être de la SOA.
+
+02:06.354 --> 02:07.640
+À gauche, le couplage fort.
+
+02:07.900 --> 02:10.683
+Chaque application est reliée directement aux autres.
+
+02:10.943 --> 02:15.554
+L’agent appelle l’accord de prêt, qui appelle le compte, qui appelle la passerelle
+
+02:15.554 --> 02:15.779
+SMS.
+
+02:16.039 --> 02:18.752
+Changez un élément, et tout ce qui le touche peut casser.
+
+02:19.252 --> 02:24.561
+On appelle cela une architecture en spaghetti : coûteuse à développer, difficile à
+
+02:24.561 --> 02:26.827
+maintenir, impossible à réutiliser.
+
+02:27.327 --> 02:28.624
+À droite, le couplage faible.
+
+02:28.884 --> 02:31.067
+Les services ne se connaissent pas entre eux.
+
+02:31.327 --> 02:35.701
+C’est un processus métier, le processus de prêt, qui les appelle dans le bon ordre.
+
+02:35.961 --> 02:37.080
+On dit qu’il les orchestre.
+
+02:37.580 --> 02:40.848
+On remplace le service SMS par un service e-mail ?
+
+02:41.108 --> 02:42.096
+On change un seul lien.
+
+02:42.356 --> 02:44.107
+Les autres ne s’en rendent même pas compte.
+
+02:44.367 --> 02:45.990
+C’est une architecture urbanisée.
+
+02:47.350 --> 02:51.629
+Un service web, c’est un composant logiciel accessible sur le Web, avec les
+
+02:51.629 --> 02:53.455
+protocoles standards d’Internet.
+
+02:53.715 --> 02:57.255
+Il est utilisé par des applications, sans intervention humaine.
+
+02:57.515 --> 02:59.026
+Un programme parle à un programme.
+
+02:59.526 --> 03:03.712
+Trois acteurs interviennent, et l’ordre des échanges est une question classique.
+
+03:03.972 --> 03:05.676
+Le fournisseur possède le service.
+
+03:05.936 --> 03:07.703
+Il commence par le publier dans l’annuaire.
+
+03:07.963 --> 03:12.348
+L’annuaire ne contient pas le service, seulement sa description, et l’adresse du
+
+03:12.348 --> 03:13.005
+fournisseur.
+
+03:13.505 --> 03:17.460
+Le consommateur interroge l’annuaire : qui sait calculer un taux de change ?
+
+03:17.720 --> 03:19.345
+L’annuaire répond avec la description.
+
+03:19.605 --> 03:23.489
+Et alors seulement, le consommateur appelle directement le fournisseur.
+
+03:23.989 --> 03:25.972
+Retenez : publier, chercher, invoquer.
+
+03:26.232 --> 03:28.068
+Et l’appel final ne passe pas par l’annuaire.
+
+03:29.417 --> 03:31.417
+Il existe deux familles de services web.
+
+03:31.677 --> 03:34.210
+SOAP, qu’on appelle aussi les big web services.
+
+03:34.470 --> 03:39.176
+Les messages sont en XML, dans une enveloppe, avec un en-tête et un corps.
+
+03:39.436 --> 03:41.764
+Le contrat est décrit en WSDL.
+
+03:42.024 --> 03:44.021
+Et REST, qu’on appelle aussi les Web API.
+
+03:44.281 --> 03:49.897
+On manipule des ressources, avec les méthodes de HTTP, et le plus souvent du JSON.
+
+03:50.397 --> 03:51.681
+À chaque besoin, son standard.
+
+03:51.941 --> 03:55.610
+Pour décrire les données : XML et XML Schema.
+
+03:55.870 --> 03:57.552
+Pour transporter : HTTP.
+
+03:57.812 --> 04:00.428
+Pour décrire le service : WSDL.
+
+04:00.688 --> 04:02.679
+Pour le publier et le trouver : UDDI.
+
+04:02.939 --> 04:05.473
+Et pour composer plusieurs services : BPEL.
+
+04:05.973 --> 04:09.611
+Astuce : dans WSDL, le D veut dire description.
+
+04:09.871 --> 04:12.284
+Dans UDDI, un des D veut dire découverte.
+
+04:13.650 --> 04:15.304
+Tout cela voyage avec HTTP.
+
+04:15.564 --> 04:16.849
+Regardons un échange réel.
+
+04:17.109 --> 04:21.881
+La première ligne de la requête contient trois choses : la méthode, le chemin, et
+
+04:21.881 --> 04:22.529
+la version.
+
+04:22.789 --> 04:25.496
+Ensuite, les en-têtes : l’hôte, et le format qu’on accepte.
+
+04:25.756 --> 04:26.526
+Puis une ligne vide.
+
+04:26.786 --> 04:29.987
+Elle est obligatoire : elle sépare les en-têtes du corps.
+
+04:30.247 --> 04:31.667
+Pour un GET, le corps est vide.
+
+04:32.167 --> 04:33.511
+La réponse a la même forme.
+
+04:33.771 --> 04:38.161
+La première ligne est la ligne de statut : la version, le code, et le message.
+
+04:38.421 --> 04:40.688
+Les en-têtes : ici, le format du contenu.
+
+04:40.948 --> 04:41.645
+Une ligne vide.
+
+04:41.905 --> 04:43.627
+Et le corps : le document demandé.
+
+04:44.127 --> 04:47.414
+Dernier point, très important : HTTP est sans état.
+
+04:47.674 --> 04:50.367
+Le serveur ne se souvient pas de la requête précédente.
+
+04:50.627 --> 04:51.849
+Chacune est indépendante.
+
+04:53.183 --> 04:54.046
+L’adresse, d’abord.
+
+04:54.306 --> 04:55.003
+Le protocole.
+
+04:55.263 --> 04:56.559
+L’hôte, c’est-à-dire la machine.
+
+04:56.819 --> 04:57.348
+Le port.
+
+04:57.608 --> 05:03.504
+S’il n’est pas écrit, c’est 80 pour HTTP, et 443 pour HTTPS.
+
+05:03.764 --> 05:05.651
+Et le chemin, qui désigne la ressource.
+
+05:06.151 --> 05:06.824
+Les méthodes.
+
+05:07.084 --> 05:08.085
+GET pour récupérer.
+
+05:08.345 --> 05:09.315
+POST pour envoyer.
+
+05:09.575 --> 05:10.499
+PUT pour modifier.
+
+05:10.759 --> 05:11.890
+DELETE pour supprimer.
+
+05:12.150 --> 05:16.474
+Et HEAD, qui demande seulement les informations sur le document, sans le document.
+
+05:16.974 --> 05:18.051
+Les codes de réponse.
+
+05:18.311 --> 05:19.379
+Le premier chiffre dit tout.
+
+05:19.639 --> 05:21.758
+2, c’est un succès : 200, OK.
+
+05:22.018 --> 05:22.948
+201, créé.
+
+05:23.208 --> 05:24.311
+3, une redirection.
+
+05:24.571 --> 05:27.697
+4, l’erreur vient du client : 404, introuvable.
+
+05:27.957 --> 05:29.807
+405, méthode non autorisée.
+
+05:30.067 --> 05:32.080
+5, l’erreur vient du serveur : 500.
+
+05:32.580 --> 05:35.761
+Le piège : une exception dans votre code Java, c’est 500.
+
+05:36.021 --> 05:39.138
+Une mauvaise adresse tapée par le client, c’est 404.
+
+05:40.483 --> 05:40.999
+Question.
+
+05:41.259 --> 05:42.658
+Que contient l’annuaire de services ?
+
+05:48.308 --> 05:51.045
+Réponse C : des descriptions, et des références.
+
+05:51.305 --> 05:52.554
+Jamais le service lui-même.
+
+05:54.167 --> 05:55.342
+Chapitre deux, XML.
+
+05:55.602 --> 05:58.197
+Un langage très simple, avec quelques règles strictes.
+
+05:58.457 --> 06:00.357
+L’examen vérifie que vous voyez chaque faute.
+
+06:01.617 --> 06:03.607
+La même information, écrite deux fois.
+
+06:03.867 --> 06:06.880
+En HTML : un titre, une liste, de l’italique.
+
+06:07.140 --> 06:08.810
+Le navigateur sait comment l’afficher.
+
+06:09.070 --> 06:15.564
+Mais un programme ne sait pas que Michard est un auteur, ni que 1998 est une date.
+
+06:16.064 --> 06:18.449
+En XML : les balises disent ce que c’est.
+
+06:18.709 --> 06:19.729
+Auteur, titre, date.
+
+06:19.989 --> 06:22.810
+Un programme peut chercher tous les livres de cet auteur.
+
+06:23.310 --> 06:26.374
+HTML répond à la question : comment présenter ?
+
+06:26.634 --> 06:28.017
+Ses balises sont prédéfinies.
+
+06:28.277 --> 06:31.052
+XML répond à la question : comment structurer ?
+
+06:31.312 --> 06:33.178
+Ses balises, c’est vous qui les inventez.
+
+06:33.678 --> 06:36.762
+Attention, XML ne remplace pas HTML.
+
+06:37.022 --> 06:40.851
+Les deux sont complémentaires : le fond d’un côté, la forme de l’autre.
+
+06:42.217 --> 06:43.500
+Voici un document complet.
+
+06:43.760 --> 06:45.408
+La première ligne, c’est le prologue.
+
+06:45.668 --> 06:50.971
+Trois attributs possibles, toujours dans cet ordre : version, encoding, standalone.
+
+06:51.231 --> 06:52.954
+L’encodage permet d’écrire les accents.
+
+06:53.214 --> 06:56.743
+Standalone vaut no, si le document dépend d’un fichier extérieur.
+
+06:57.243 --> 06:58.813
+Ensuite, un seul élément racine.
+
+06:59.073 --> 07:00.225
+Il contient tous les autres.
+
+07:00.485 --> 07:04.344
+Un élément, c’est une balise ouvrante, un contenu, une balise fermante.
+
+07:04.604 --> 07:06.823
+Un attribut se place dans la balise ouvrante.
+
+07:07.083 --> 07:08.898
+Sa valeur est toujours entre guillemets.
+
+07:09.398 --> 07:11.500
+Et une entité remplace un caractère réservé.
+
+07:11.760 --> 07:15.665
+Pour écrire inférieur, on écrit esperluette, l t, point-virgule.
+
+07:15.925 --> 07:16.676
+Il y en a cinq.
+
+07:16.936 --> 07:19.840
+Les deux obligatoires sont inférieur et esperluette.
+
+07:20.340 --> 07:25.222
+Ce document est en fait un arbre : la racine, puis ses enfants, puis leurs enfants.
+
+07:26.583 --> 07:29.005
+Un document est bien formé s’il respecte la syntaxe.
+
+07:29.265 --> 07:30.130
+Il y a sept règles.
+
+07:30.390 --> 07:31.238
+Une seule racine.
+
+07:31.498 --> 07:32.956
+Toute balise ouverte est fermée.
+
+07:33.216 --> 07:37.017
+Pas d’entrelacement : on ferme dans l’ordre inverse de l’ouverture, comme des
+
+07:37.017 --> 07:37.363
+boîtes.
+
+07:37.623 --> 07:42.717
+La casse compte : to en minuscules, et To avec une majuscule, ce sont deux balises
+
+07:42.717 --> 07:43.462
+différentes.
+
+07:43.962 --> 07:46.305
+Les valeurs des attributs sont entre guillemets.
+
+07:46.565 --> 07:49.618
+Pas de caractère inférieur, ni d’esperluette, dans le texte.
+
+07:49.878 --> 07:52.025
+Et pas d’espace juste après le chevron ouvrant.
+
+07:52.525 --> 07:55.282
+Regardez la colonne de gauche comme une liste de contrôle.
+
+07:55.542 --> 07:58.598
+À l’examen, on la fait passer ligne par ligne sur le document.
+
+07:59.950 --> 08:01.557
+Appliquons la méthode au vrai sujet.
+
+08:01.817 --> 08:02.763
+Trois points à gagner.
+
+08:03.023 --> 08:05.217
+Mettez en pause si vous voulez chercher d’abord.
+
+08:05.717 --> 08:06.307
+Ligne 1.
+
+08:06.567 --> 08:09.728
+Le nom version est entre guillemets, et la valeur ne l’est pas.
+
+08:09.988 --> 08:12.827
+C’est l’inverse : les guillemets vont autour de la valeur.
+
+08:13.087 --> 08:14.180
+Même faute pour encoding.
+
+08:14.680 --> 08:15.222
+Ligne 2.
+
+08:15.482 --> 08:16.935
+OrderID : même faute.
+
+08:17.195 --> 08:18.998
+Le nom sans guillemets, la valeur avec.
+
+08:19.258 --> 08:19.929
+Ligne 4.
+
+08:20.189 --> 08:23.444
+Status s’ouvre avec une majuscule, et se ferme en minuscules.
+
+08:23.704 --> 08:24.932
+La casse n’est pas respectée.
+
+08:25.192 --> 08:25.914
+Ligne 5.
+
+08:26.174 --> 08:28.281
+Encore les guillemets, sur CustomerID.
+
+08:28.541 --> 08:30.394
+Et la même chose sur la deuxième commande.
+
+08:30.894 --> 08:32.164
+Voilà le document corrigé.
+
+08:32.424 --> 08:33.297
+Il est bien formé.
+
+08:33.557 --> 08:38.026
+Mais regardez encore : dans le schéma, la balise s’appelle Order, avec une
+
+08:38.026 --> 08:38.630
+majuscule.
+
+08:38.890 --> 08:41.950
+Et la date doit s’écrire avec des tirets, pas des barres.
+
+08:42.210 --> 08:44.313
+Il manque aussi un téléphone, et une quantité.
+
+08:44.573 --> 08:48.957
+Ces fautes-là ne concernent pas la forme : elles rendent le document non valide.
+
+08:49.457 --> 08:54.498
+Sur la copie, séparez bien les deux : les fautes de forme d’abord, puis les fautes
+
+08:54.498 --> 08:55.851
+par rapport au schéma.
+
+08:57.217 --> 08:58.479
+Deux mots, deux niveaux.
+
+08:58.739 --> 09:00.550
+Bien formé : la syntaxe est correcte.
+
+09:00.810 --> 09:02.286
+Un programme peut lire le document.
+
+09:02.546 --> 09:06.190
+Valide : il est bien formé, et en plus il respecte un schéma.
+
+09:06.450 --> 09:10.831
+Les bonnes balises, dans le bon ordre, le bon nombre de fois, avec le bon type.
+
+09:11.331 --> 09:13.592
+Donc un document valide est toujours bien formé.
+
+09:13.852 --> 09:16.480
+Mais un document bien formé n’est pas forcément valide.
+
+09:16.980 --> 09:18.686
+Le schéma peut s’écrire de deux façons.
+
+09:18.946 --> 09:23.472
+La DTD, plus ancienne, avec sa propre syntaxe, et presque pas de types.
+
+09:23.732 --> 09:29.769
+Ou XML Schema, le fichier XSD : il est lui-même écrit en XML, et les données sont
+
+09:29.769 --> 09:31.036
+fortement typées.
+
+09:31.296 --> 09:32.266
+C’est lui qu’on utilise.
+
+09:33.617 --> 09:34.132
+Question.
+
+09:34.392 --> 09:35.648
+Que peut-on dire de ce document ?
+
+09:41.298 --> 09:42.001
+Réponse B.
+
+09:42.261 --> 09:43.134
+Il est bien formé.
+
+09:43.394 --> 09:45.041
+Le prologue est seulement recommandé.
+
+09:45.301 --> 09:47.873
+Mais valide, on ne peut pas le savoir sans schéma.
+
+09:49.467 --> 09:51.151
+Chapitre trois, XML Schema.
+
+09:51.411 --> 09:56.746
+Cinq points à l’examen 2026, et presque toujours les mêmes mots à remettre au bon
+
+09:56.746 --> 09:57.273
+endroit.
+
+09:58.517 --> 10:00.658
+Pour chaque balise, on se pose une seule question.
+
+10:00.918 --> 10:03.513
+Est-ce qu’elle contient d’autres balises, ou des attributs ?
+
+10:03.773 --> 10:06.946
+Si non, elle ne contient que du texte : c’est un type simple.
+
+10:07.206 --> 10:09.179
+Une ligne suffit : son nom, et son type.
+
+10:09.439 --> 10:10.795
+Si oui, c’est un type complexe.
+
+10:11.055 --> 10:14.292
+Il faut ouvrir un complexType, et décrire ce qu’il y a dedans.
+
+10:14.792 --> 10:19.909
+Les types prédéfinis à connaître : string pour le texte, integer pour un entier,
+
+10:19.909 --> 10:23.170
+decimal pour un nombre à virgule, date, et boolean.
+
+10:23.670 --> 10:25.521
+On peut aussi restreindre un type simple.
+
+10:25.781 --> 10:27.564
+Ici, un choix qui n’accepte que oui, ou non.
+
+10:27.824 --> 10:30.561
+On écrit une restriction, et on énumère les valeurs.
+
+10:31.917 --> 10:35.185
+Dans un type complexe, on dit comment les enfants se présentent.
+
+10:35.445 --> 10:38.578
+sequence : tous les éléments, exactement dans cet ordre.
+
+10:38.838 --> 10:41.033
+Choice : un seul, parmi ceux proposés.
+
+10:41.293 --> 10:44.420
+Une publication est un livre, ou un article, pas les deux.
+
+10:44.920 --> 10:45.976
+Ensuite, combien de fois ?
+
+10:46.236 --> 10:47.812
+Avec minOccurs et maxOccurs.
+
+10:48.072 --> 10:51.636
+Le point à ne jamais oublier : par défaut, les deux valent 1.
+
+10:51.896 --> 10:54.981
+Un élément sans rien d’écrit est donc obligatoire, et unique.
+
+10:55.481 --> 10:57.969
+minOccurs égale 0, il devient optionnel.
+
+10:58.229 --> 11:01.980
+maxOccurs égale unbounded, il peut se répéter sans limite.
+
+11:02.240 --> 11:05.089
+Et les deux ensemble : zéro, un, ou plusieurs.
+
+11:05.589 --> 11:07.109
+Traduisez les phrases de l’énoncé.
+
+11:07.369 --> 11:12.253
+Au moins un auteur : maxOccurs unbounded, et on laisse le minimum à 1.
+
+11:12.513 --> 11:14.764
+Éventuellement un résumé : minOccurs 0.
+
+11:16.117 --> 11:17.886
+Un attribut a toujours un type simple.
+
+11:18.146 --> 11:22.626
+Et il a une place précise : dans le complexType, mais après la sequence.
+
+11:22.886 --> 11:23.795
+Pas à l’intérieur.
+
+11:24.055 --> 11:25.467
+C’est la faute la plus fréquente.
+
+11:25.967 --> 11:27.603
+Par défaut, un attribut est optionnel.
+
+11:27.863 --> 11:29.068
+C’est l’inverse d’un élément !
+
+11:29.328 --> 11:32.584
+Pour le rendre obligatoire, on écrit use égale required.
+
+11:32.844 --> 11:35.015
+Avec default, on donne une valeur s’il est absent.
+
+11:35.275 --> 11:39.873
+Mais required et default ensemble, c’est interdit : un attribut obligatoire n’est
+
+11:39.873 --> 11:40.668
+jamais absent.
+
+11:41.168 --> 11:42.620
+Dernière notion : le type nommé.
+
+11:42.880 --> 11:47.758
+On écrit le complexType à part, avec un nom, et on l’utilise dans un ou plusieurs
+
+11:47.758 --> 11:48.300
+éléments.
+
+11:48.560 --> 11:52.694
+S’il est écrit à l’intérieur de l’élément, sans nom, il est anonyme, et il ne sert
+
+11:52.694 --> 11:53.299
+qu’une fois.
+
+11:54.650 --> 11:57.416
+Le sujet donne le schéma des commandes, avec des trous.
+
+11:57.676 --> 11:58.964
+Il n’y a que trois sortes de trous.
+
+11:59.224 --> 12:00.542
+Voici comment les reconnaître.
+
+12:01.042 --> 12:02.614
+S’il y a un nom et un type, c’est element.
+
+12:02.874 --> 12:06.084
+Si ça emballe autre chose, c’est complexType, puis sequence.
+
+12:06.344 --> 12:10.033
+Toujours dans cet ordre : complexType dehors, sequence dedans.
+
+12:10.293 --> 12:14.574
+Et s’il y a zéro, un, ou unbounded, c’est minOccurs, puis maxOccurs.
+
+12:15.074 --> 12:15.668
+On remplit.
+
+12:15.928 --> 12:20.512
+Le premier trou a un nom, Orders, et il n’est pas à l’intérieur d’autre chose :
+
+12:20.512 --> 12:20.976
+element.
+
+12:21.236 --> 12:21.986
+C’est la racine.
+
+12:22.246 --> 12:26.408
+Il emballe des enfants, sans nom : complexType anonyme, puis sequence.
+
+12:26.668 --> 12:29.099
+Dedans, Order, avec le type OrderType.
+
+12:29.359 --> 12:33.906
+Un nom et un type : element. minOccurs 0, maxOccurs unbounded.
+
+12:34.406 --> 12:39.428
+Plus bas, un nom, OrderType, mais pas de type, et il contient une sequence : c’est
+
+12:39.428 --> 12:41.020
+donc un complexType nommé.
+
+12:41.280 --> 12:42.629
+Ses enfants sont des element.
+
+12:42.889 --> 12:46.301
+Et l’attribut OrderID vient après la fermeture de la sequence.
+
+12:46.801 --> 12:49.224
+Pour finir, refermez chaque balise avec le même mot.
+
+12:49.484 --> 12:52.048
+La moitié des trous, ce sont des balises fermantes.
+
+12:53.383 --> 12:53.899
+Question.
+
+12:54.159 --> 12:58.214
+Un élément sans minOccurs, ni maxOccurs, combien de fois apparaît-il ?
+
+13:03.864 --> 13:05.710
+Réponse B : exactement une fois.
+
+13:05.970 --> 13:07.213
+Les deux valent 1 par défaut.
+
+13:08.800 --> 13:10.234
+Chapitre quatre, Spring Boot.
+
+13:10.494 --> 13:11.501
+Des notions, surtout.
+
+13:11.761 --> 13:14.412
+Mais il faut savoir les expliquer avec les bons mots.
+
+13:15.650 --> 13:17.925
+La différence tient en une question : qui appelle qui ?
+
+13:18.185 --> 13:20.027
+Une bibliothèque, c’est votre code qui l’appelle.
+
+13:20.287 --> 13:23.175
+Vous avez besoin d’une racine carrée, vous appelez Math.
+
+13:23.435 --> 13:28.270
+Un framework, c’est l’inverse : il fournit la structure de l’application, et c’est
+
+13:28.270 --> 13:29.862
+lui qui appelle votre code.
+
+13:30.122 --> 13:33.787
+Vous écrivez une méthode, et Spring l’exécute quand une requête arrive.
+
+13:34.287 --> 13:35.238
+Spring, justement.
+
+13:35.498 --> 13:36.860
+On l’appelle un conteneur léger.
+
+13:37.120 --> 13:41.292
+Avant, on déposait son application dans un gros serveur d’application, qui
+
+13:41.292 --> 13:42.138
+contenait tout.
+
+13:42.398 --> 13:46.507
+Avec Spring, l’application embarque elle-même les services dont elle a besoin, et
+
+13:46.507 --> 13:47.167
+rien d’autre.
+
+13:47.667 --> 13:48.626
+Il est fait de modules.
+
+13:48.886 --> 13:49.996
+Spring Core, la base.
+
+13:50.256 --> 13:52.048
+Spring Data, pour les bases de données.
+
+13:52.308 --> 13:55.427
+Spring Security, pour l’authentification et l’autorisation.
+
+13:55.687 --> 13:57.757
+Spring Cloud, pour les microservices.
+
+13:58.017 --> 14:00.152
+Et Spring Boot, qui simplifie tout le reste.
+
+14:01.517 --> 14:02.919
+Quatre apports, à savoir citer.
+
+14:03.179 --> 14:04.430
+Un : l’autoconfiguration.
+
+14:04.690 --> 14:09.201
+L’annotation SpringBootApplication, sur la classe principale, déclenche la
+
+14:09.201 --> 14:12.920
+configuration automatique, d’après les dépendances présentes.
+
+14:13.180 --> 14:14.622
+Plus de longs fichiers XML.
+
+14:15.122 --> 14:16.037
+Deux : les starters.
+
+14:16.297 --> 14:20.473
+Un starter, c’est un ensemble de dépendances pour un besoin, en une seule
+
+14:20.473 --> 14:21.159
+déclaration.
+
+14:21.419 --> 14:23.032
+Et les versions sont gérées pour vous.
+
+14:23.292 --> 14:25.214
+Regardez : il n’y a pas de balise version.
+
+14:25.474 --> 14:27.392
+Le starter web, pour les API REST.
+
+14:27.652 --> 14:29.695
+Le starter data JPA, pour la base.
+
+14:30.195 --> 14:31.664
+Trois : Tomcat est embarqué.
+
+14:31.924 --> 14:33.145
+Pas de serveur à installer.
+
+14:33.405 --> 14:36.926
+Quatre : le résultat est un simple fichier JAR, autonome.
+
+14:37.186 --> 14:38.858
+Une JRE suffit pour l’exécuter.
+
+14:40.217 --> 14:45.362
+Vous générez le projet sur start.spring.io, et vous obtenez toujours la même
+
+14:45.362 --> 14:46.242
+arborescence.
+
+14:46.502 --> 14:49.266
+Le fichier pom.xml : la liste des dépendances.
+
+14:49.526 --> 14:50.583
+C’est Maven qui le lit.
+
+14:50.843 --> 14:53.832
+Il cherche dans le dépôt local, et télécharge ce qui manque.
+
+14:54.332 --> 14:55.891
+Dans java, la classe principale.
+
+14:56.151 --> 14:59.320
+Vos classes doivent être dans le même package, ou en dessous.
+
+14:59.580 --> 15:03.685
+Sinon, Spring ne les trouve pas, parce qu’il scanne seulement à partir de là.
+
+15:03.945 --> 15:08.949
+Dans resources : static, pour le HTML, le CSS et les images.
+
+15:09.209 --> 15:10.687
+Templates, pour les vues Thymeleaf.
+
+15:10.947 --> 15:13.499
+Et application.properties, la configuration.
+
+15:13.999 --> 15:15.217
+Les propriétés à connaître.
+
+15:15.477 --> 15:18.296
+Le port du serveur, 8080 par défaut.
+
+15:18.556 --> 15:19.613
+L’adresse de la base.
+
+15:19.873 --> 15:24.438
+Et ddl-auto, qui dit si les tables sont créées ou mises à jour au démarrage.
+
+15:24.938 --> 15:28.074
+Un piège bête : un commentaire se met seul sur sa ligne.
+
+15:28.334 --> 15:32.959
+Écrit après une valeur, il fait partie de la valeur, et l’application ne démarre
+
+15:32.959 --> 15:33.190
+pas.
+
+15:34.800 --> 15:35.694
+Chapitre cinq.
+
+15:35.954 --> 15:38.192
+Le plus important pour l’exercice à douze points.
+
+15:39.450 --> 15:40.706
+REST n’est pas un protocole.
+
+15:40.966 --> 15:43.598
+C’est un style d’architecture, basé sur HTTP.
+
+15:43.858 --> 15:44.515
+Deux idées.
+
+15:44.775 --> 15:48.043
+D’abord, tout est ressource, et chaque ressource a son adresse.
+
+15:48.303 --> 15:49.729
+Slash comptes, c’est la collection.
+
+15:49.989 --> 15:52.201
+Slash comptes, slash C1, c’est un seul compte.
+
+15:52.701 --> 15:55.697
+Ensuite, l’action est donnée par la méthode, pas par l’adresse.
+
+15:55.957 --> 15:57.494
+Créer, c’est POST sur la collection.
+
+15:57.754 --> 15:58.924
+Réponse : 201.
+
+15:59.184 --> 16:00.004
+Lire, c’est GET.
+
+16:00.264 --> 16:00.800
+200.
+
+16:01.060 --> 16:03.047
+Modifier, c’est PUT, sur un compte précis.
+
+16:03.307 --> 16:04.293
+Supprimer, DELETE.
+
+16:04.793 --> 16:05.853
+REST est sans état.
+
+16:06.113 --> 16:07.720
+Chaque requête contient tout ce qu’il faut.
+
+16:07.980 --> 16:09.505
+Le serveur ne garde pas de session.
+
+16:09.765 --> 16:12.613
+Avantage : n’importe quelle copie du serveur peut répondre.
+
+16:13.113 --> 16:13.825
+Et RESTful ?
+
+16:14.085 --> 16:17.406
+On le dit d’une API qui utilise chaque méthode pour son vrai sens.
+
+16:17.666 --> 16:21.979
+Supprimer avec un GET, techniquement cela marche, mais ce n’est pas RESTful.
+
+16:23.317 --> 16:24.670
+JSON n’a que deux structures.
+
+16:24.930 --> 16:27.525
+L’objet, entre accolades : des paires clé, valeur.
+
+16:27.785 --> 16:30.688
+Et le tableau, entre crochets : une liste ordonnée.
+
+16:30.948 --> 16:35.634
+Une valeur peut être une chaîne, un nombre, un booléen, un objet, un tableau, ou
+
+16:35.634 --> 16:35.927
+null.
+
+16:36.427 --> 16:39.113
+Maintenant, l’exercice du cours : trouver les fautes.
+
+16:39.373 --> 16:40.951
+La clé prénom n’a pas de guillemets.
+
+16:41.211 --> 16:42.989
+En JSON, une clé en a toujours.
+
+16:43.249 --> 16:44.574
+Le nom est entre apostrophes.
+
+16:44.834 --> 16:46.001
+Il faut des guillemets doubles.
+
+16:46.261 --> 16:48.532
+Il manque une virgule entre les deux acteurs.
+
+16:48.792 --> 16:51.403
+Et une virgule en trop, juste avant l’accolade fermante.
+
+16:51.903 --> 16:57.037
+Vérifiez dans cet ordre : les guillemets, les virgules, puis les paires d’accolades
+
+16:57.037 --> 16:57.965
+et de crochets.
+
+16:59.317 --> 17:00.576
+Voici un contrôleur complet.
+
+17:00.836 --> 17:04.299
+Regardez surtout les annotations, ce sont elles qu’on efface à l’examen.
+
+17:04.799 --> 17:10.224
+RestController, sur la classe : elle répond à des requêtes REST, et ses résultats
+
+17:10.224 --> 17:11.296
+partent en JSON.
+
+17:11.556 --> 17:16.351
+RequestMapping, sur la classe aussi : le début commun de toutes les adresses.
+
+17:16.851 --> 17:20.640
+GetMapping, sur une méthode : cette méthode répond à un GET.
+
+17:20.900 --> 17:23.665
+Dans l’adresse, un nom entre accolades est une variable.
+
+17:23.925 --> 17:27.224
+Et PathVariable la récupère, dans le paramètre du même nom.
+
+17:27.724 --> 17:28.942
+PostMapping, pour créer.
+
+17:29.202 --> 17:32.842
+Ici, les données ne sont pas dans l’adresse, elles sont dans le corps de la
+
+17:32.842 --> 17:33.230
+requête.
+
+17:33.490 --> 17:36.331
+RequestBody convertit ce JSON en objet Java.
+
+17:36.831 --> 17:41.043
+La règle à retenir : c’est entre accolades dans l’adresse, PathVariable.
+
+17:41.303 --> 17:43.255
+C’est un objet entier, RequestBody.
+
+17:44.617 --> 17:46.571
+Deux paramètres qui reviennent en QCM.
+
+17:46.831 --> 17:49.086
+Produces : le format que la méthode renvoie.
+
+17:49.346 --> 17:51.574
+Consumes : le format qu’elle accepte en entrée.
+
+17:51.834 --> 17:55.179
+Donc produces va avec GET, et consumes avec POST et PUT.
+
+17:55.439 --> 18:00.508
+Attention à la virgule entre les paramètres : dans les diapositives, elle a été
+
+18:00.508 --> 18:02.754
+oubliée, et le code ne compile pas.
+
+18:03.254 --> 18:05.710
+Ils correspondent à deux en-têtes HTTP.
+
+18:05.970 --> 18:08.232
+Content-Type dit le format du corps qu’on envoie.
+
+18:08.492 --> 18:10.331
+Accept dit le format qu’on attend en retour.
+
+18:10.831 --> 18:14.996
+Un complément utile : pour choisir le code de retour, on renvoie une
+
+18:14.996 --> 18:15.915
+ResponseEntity.
+
+18:16.175 --> 18:19.634
+Sans elle, Spring répond 200, même pour une création.
+
+18:20.983 --> 18:21.499
+Question.
+
+18:21.759 --> 18:24.674
+Le compte arrive en JSON, dans le corps de la requête.
+
+18:24.934 --> 18:26.495
+Quelle annotation sur le paramètre ?
+
+18:32.145 --> 18:33.683
+Réponse C, RequestBody.
+
+18:33.943 --> 18:36.294
+Les données sont dans le corps, pas dans l’adresse.
+
+18:37.900 --> 18:39.868
+Dernier chapitre, Spring Data JPA.
+
+18:40.128 --> 18:44.495
+L’idée est étonnante : vous écrivez le nom de la méthode, et Spring écrit la
+
+18:44.495 --> 18:44.954
+requête.
+
+18:46.217 --> 18:51.518
+D’habitude, pour accéder à une base, on suit le patron DAO : une classe pour la
+
+18:51.518 --> 18:56.552
+donnée, une interface pour les opérations, et une classe qui implémente ces
+
+18:56.552 --> 18:57.290
+opérations.
+
+18:57.550 --> 18:58.957
+Cette dernière est la plus longue.
+
+18:59.217 --> 19:01.214
+Avec Spring Data JPA, on ne l’écrit pas.
+
+19:01.474 --> 19:02.191
+Il la génère.
+
+19:02.691 --> 19:03.881
+Il reste trois morceaux.
+
+19:04.141 --> 19:06.446
+L’entité : une classe avec l’annotation Entity.
+
+19:06.706 --> 19:07.862
+Elle correspond à une table.
+
+19:08.122 --> 19:09.441
+Et Id marque la clé primaire.
+
+19:09.701 --> 19:13.381
+Le repository : une interface, qui hérite de JpaRepository.
+
+19:13.641 --> 19:17.732
+Entre chevrons, deux choses : l’entité, puis le type de son identifiant.
+
+19:17.992 --> 19:21.492
+Et le contrôleur, qui reçoit les requêtes, et appelle le repository.
+
+19:21.992 --> 19:26.277
+Le chemin d’une requête : le client, le contrôleur, le repository, la base.
+
+19:26.537 --> 19:27.143
+Et retour.
+
+19:28.483 --> 19:32.320
+Votre interface est vide, et pourtant elle a déjà toutes ces méthodes.
+
+19:32.580 --> 19:33.881
+Save, pour enregistrer.
+
+19:34.141 --> 19:35.442
+findAll, pour tout lire.
+
+19:35.702 --> 19:37.391
+findById, pour en lire un.
+
+19:37.651 --> 19:39.368
+deleteById, pour supprimer.
+
+19:39.868 --> 19:42.612
+Première subtilité : il n’y a pas de méthode update.
+
+19:42.872 --> 19:43.866
+Save fait les deux.
+
+19:44.126 --> 19:46.510
+Si l’identifiant existe déjà, c’est une mise à jour.
+
+19:46.770 --> 19:47.898
+Sinon, c’est une insertion.
+
+19:48.398 --> 19:53.884
+Deuxième subtilité : findById ne renvoie pas un Compte, il renvoie un Optional.
+
+19:54.144 --> 19:57.577
+Une boîte, qui peut être vide, parce que ce compte n’existe peut-être pas.
+
+19:57.837 --> 20:00.021
+Pour l’ouvrir sans risque, on écrit orElse null.
+
+20:00.281 --> 20:02.882
+Avec get, si la boîte est vide, on a une exception.
+
+20:03.382 --> 20:08.378
+Modifier un solde se fait donc en trois temps : chercher, changer, enregistrer.
+
+20:09.717 --> 20:11.342
+Voici la partie que l’examen adore.
+
+20:11.602 --> 20:13.954
+On construit le nom de la méthode comme une phrase.
+
+20:14.214 --> 20:15.830
+findBy : c’est un select.
+
+20:16.090 --> 20:18.954
+Ensuite, le nom d’un attribut de l’entité, avec une majuscule.
+
+20:19.214 --> 20:20.455
+Puis un mot-clé, la condition.
+
+20:20.715 --> 20:22.249
+Et la valeur arrive en paramètre.
+
+20:22.509 --> 20:24.338
+Spring lit ce nom, et écrit la requête.
+
+20:24.838 --> 20:25.946
+Les mots-clés à connaître.
+
+20:26.206 --> 20:27.196
+Sans mot-clé : égal.
+
+20:27.456 --> 20:28.836
+GreaterThan : plus grand.
+
+20:29.096 --> 20:31.515
+GreaterThanEqual : plus grand ou égal.
+
+20:31.775 --> 20:36.264
+Between : entre deux valeurs, bornes comprises, donc deux paramètres.
+
+20:36.524 --> 20:37.863
+Containing : contient ce mot.
+
+20:38.123 --> 20:39.209
+Before, pour une date.
+
+20:39.709 --> 20:40.536
+On combine avec And.
+
+20:40.796 --> 20:43.894
+Et on trie avec OrderBy, l’attribut, puis Asc ou Desc.
+
+20:44.394 --> 20:48.173
+Attention : on écrit le nom de l’attribut de la classe, exactement.
+
+20:48.433 --> 20:52.119
+S’il s’appelle solde, findBySomme empêche l’application de démarrer.
+
+20:53.483 --> 20:57.819
+Quand le nom deviendrait trop compliqué, on écrit la requête, avec l’annotation
+
+20:57.819 --> 20:58.148
+Query.
+
+20:58.408 --> 20:59.342
+Il y a deux langages.
+
+20:59.602 --> 21:03.309
+JPQL : on interroge des entités, et leurs attributs.
+
+21:03.569 --> 21:07.153
+Le nom après from, c’est le nom de la classe, avec sa majuscule.
+
+21:07.413 --> 21:11.042
+Et le SQL natif : on interroge la table, et ses colonnes.
+
+21:11.302 --> 21:13.742
+Il faut alors ajouter nativeQuery égale true.
+
+21:14.242 --> 21:18.336
+Les paramètres : numérotés, point d’interrogation 1, à partir de 1.
+
+21:18.596 --> 21:20.474
+Ou nommés, avec deux-points et le nom.
+
+21:20.734 --> 21:21.596
+C’est plus lisible.
+
+21:22.096 --> 21:27.254
+Et si la requête modifie les données, un update ou un delete, il faut deux
+
+21:27.254 --> 21:30.739
+annotations de plus : Modifying, et Transactional.
+
+21:30.999 --> 21:33.326
+Sans elles, vous aurez une erreur à l’exécution.
+
+21:34.683 --> 21:35.989
+Exercice 2, douze points.
+
+21:36.249 --> 21:38.285
+Le contrôleur des comptes, avec des trous.
+
+21:38.545 --> 21:43.750
+Pour chaque question, trois trous à remplir, toujours les mêmes : l’annotation avec
+
+21:43.750 --> 21:47.888
+l’adresse, l’annotation du paramètre, et la méthode du repository.
+
+21:48.388 --> 21:49.224
+Ajouter un compte.
+
+21:49.484 --> 21:52.782
+La méthode donnée est POST, sur slash add : PostMapping.
+
+21:53.042 --> 21:55.232
+On reçoit un compte entier : RequestBody.
+
+21:55.492 --> 21:56.750
+On enregistre : save.
+
+21:57.250 --> 21:58.185
+Les comptes d’un client.
+
+21:58.445 --> 22:02.881
+GET, avec le nom entre accolades : GetMapping, et PathVariable.
+
+22:03.141 --> 22:05.992
+L’attribut s’appelle titulaire : findByTitulaire.
+
+22:06.252 --> 22:07.762
+Attention, pas findByNom.
+
+22:08.262 --> 22:09.980
+Tous les comptes, solde décroissant.
+
+22:10.240 --> 22:13.609
+Pas de paramètre. findAllByOrderBySoldeDesc.
+
+22:13.869 --> 22:15.917
+N’oubliez pas le By avant OrderBy.
+
+22:16.417 --> 22:18.081
+Un client, avec un solde minimum.
+
+22:18.341 --> 22:21.006
+Deux variables dans l’adresse, donc deux paramètres.
+
+22:21.266 --> 22:23.511
+Supérieur ou égal : GreaterThanEqual.
+
+22:23.771 --> 22:28.063
+Et l’ordre des attributs suit l’ordre des paramètres : le nom, puis le solde.
+
+22:29.417 --> 22:30.023
+On continue.
+
+22:30.283 --> 22:33.703
+Supprimer les comptes dont le dernier mouvement est avant une date.
+
+22:33.963 --> 22:35.161
+DELETE : DeleteMapping.
+
+22:35.421 --> 22:39.193
+Et la méthode commence par deleteBy, suivie de l’attribut, puis Before.
+
+22:39.693 --> 22:45.593
+Les comptes créés entre deux dates : findByDateCreationBetween, avec deux
+
+22:45.593 --> 22:46.643
+PathVariable.
+
+22:46.903 --> 22:49.571
+Le nombre, lui, est calculé par size, déjà écrit.
+
+22:50.071 --> 22:53.696
+Le solde entre deux montants : findBySoldeBetween.
+
+22:53.956 --> 22:58.233
+La description contient un mot : findByDescriptionContaining.
+
+22:58.493 --> 23:01.696
+Pas Like, qui demanderait d’ajouter soi-même les signes pour cent.
+
+23:02.196 --> 23:03.292
+Et mettre à jour un solde.
+
+23:03.552 --> 23:04.522
+PUT : PutMapping.
+
+23:04.782 --> 23:06.237
+On cherche le compte par son numéro.
+
+23:06.497 --> 23:09.233
+Regardez la ligne suivante du sujet : elle teste null.
+
+23:09.493 --> 23:13.498
+Donc on ne peut pas utiliser findById, qui renvoie un Optional.
+
+23:13.758 --> 23:15.029
+C’est findByNumCompte.
+
+23:15.289 --> 23:15.988
+Puis save.
+
+23:16.488 --> 23:17.317
+Dernier conseil.
+
+23:17.577 --> 23:18.925
+Le sujet ne montre pas l’entité.
+
+23:19.185 --> 23:22.747
+Écrivez en haut de votre copie les noms d’attributs que vous supposez.
+
+23:24.083 --> 23:24.599
+Question.
+
+23:24.859 --> 23:26.201
+Quel nom de méthode est correct ?
+
+23:31.851 --> 23:36.944
+Réponse A. findBy, l’attribut, le mot-clé, puis OrderBy, l’attribut, et Desc.
+
+23:38.283 --> 23:39.099
+On récapitule.
+
+23:39.359 --> 23:44.651
+SOA : des services réutilisables, faiblement couplés, neutres technologiquement.
+
+23:44.911 --> 23:46.230
+Publier, chercher, invoquer.
+
+23:46.490 --> 23:47.917
+HTTP est sans état.
+
+23:48.177 --> 23:48.878
+2, succès.
+
+23:49.138 --> 23:49.726
+4, client.
+
+23:49.986 --> 23:50.808
+5, serveur.
+
+23:51.308 --> 23:55.556
+XML bien formé : une racine, tout est fermé, casse, guillemets.
+
+23:55.816 --> 23:57.173
+Valide : conforme au schéma.
+
+23:57.433 --> 23:59.464
+XSD : un nom et un type, element.
+
+23:59.724 --> 24:01.784
+Ça emballe, complexType puis sequence.
+
+24:02.044 --> 24:02.965
+Par défaut, 1 et 1.
+
+24:03.225 --> 24:04.727
+L’attribut, après la sequence.
+
+24:05.227 --> 24:09.979
+Spring Boot : autoconfiguration, starters, Tomcat embarqué, JAR.
+
+24:10.239 --> 24:12.205
+REST : POST, GET, PUT, DELETE.
+
+24:12.465 --> 24:13.855
+Accolades, PathVariable.
+
+24:14.115 --> 24:15.599
+Objet entier, RequestBody.
+
+24:15.859 --> 24:18.911
+Et le repository : findBy, attribut, mot-clé.
+
+24:20.250 --> 24:25.204
+Pour vous entraîner, refaites l’examen 2026 sur papier, sans regarder.
+
+24:25.464 --> 24:29.071
+D’abord le schéma, puis le document à corriger, puis le contrôleur.
+
+24:29.571 --> 24:34.030
+Si vous remplissez les trous sans hésiter, vous pouvez entrer à l’examen avec
+
+24:34.030 --> 24:34.609
+confiance.
+
+24:34.869 --> 24:35.546
+Bon courage.

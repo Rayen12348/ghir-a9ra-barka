@@ -11,6 +11,8 @@ ordre: 11
 |---|---|---|---|---|---|---|---|
 | Unité optionnelle (`9999875001`) | 1,5 | 3 | Mixte | 10,5 h | — | 21 h | 31,5 h |
 
+Pour commencer : [[Vidéo - IoT, tout le cours expliqué]] (32 min).
+
 Le cours complet est dans **Cours** ([[Cours - IoT, architecture, cloud et IA.pdf]]), sa fiche détaillée dans **Résumés** ([[Résumé - IoT]]). Les énoncés originaux des 12 TP sont dans [[Fascicule de TP - 12 laboratoires.pdf]], et chaque TP a sa version simplifiée, avec le code testé et les résultats attendus.
 
 ## Plan du cours

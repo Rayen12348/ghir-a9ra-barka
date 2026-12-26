@@ -10,6 +10,8 @@ ordre: 5
 |---|---|---|---|---|---|---|---|
 | Architecture SOA et services Web (`573103540`) | 2 | 4 | Mixte | 21 h | — | 21 h | 42 h |
 
+Pour commencer : [[Vidéo - SOA et services Web, tout le cours expliqué]] (25 min).
+
 ## Plan du cours
 
 1. Introduction aux architectures orientées services

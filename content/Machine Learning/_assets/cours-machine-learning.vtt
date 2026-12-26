@@ -1,0 +1,1603 @@
+WEBVTT
+
+00:00.550 --> 00:01.137
+Bonjour.
+
+00:01.397 --> 00:03.603
+On révise tout le cours de Machine Learning.
+
+00:03.863 --> 00:08.349
+Quatre algorithmes, une méthode pour les juger, et deux façons de décrire une
+
+00:08.349 --> 00:08.699
+image.
+
+00:09.199 --> 00:14.079
+Presque tous les calculs qu’on va faire peuvent tomber à l’examen : une distance,
+
+00:14.079 --> 00:15.344
+un Gini, un code LBP.
+
+00:15.604 --> 00:18.809
+Gardez une feuille à côté de vous, et faites-les avec moi.
+
+00:20.400 --> 00:21.054
+Chapitre un.
+
+00:21.314 --> 00:22.790
+Avant les algorithmes, la méthode.
+
+00:23.050 --> 00:25.623
+C’est ce chapitre qui permet de comprendre tous les autres.
+
+00:26.883 --> 00:29.528
+Dans un programme classique, vous écrivez la règle.
+
+00:29.788 --> 00:33.963
+En Machine Learning, vous donnez des exemples, et c’est la machine qui trouve la
+
+00:33.963 --> 00:34.276
+règle.
+
+00:34.776 --> 00:36.132
+Regardez ces quatre tumeurs.
+
+00:36.392 --> 00:38.554
+Une ligne, c’est une instance : une patiente.
+
+00:38.814 --> 00:43.452
+Une colonne, c’est une feature, une caractéristique : la taille, la texture, l’âge.
+
+00:43.712 --> 00:46.475
+Et la dernière colonne, c’est le label : la réponse connue.
+
+00:46.975 --> 00:50.052
+Toutes les features forment une matrice, qu’on appelle grand X.
+
+00:50.312 --> 00:52.176
+Les labels forment un vecteur, petit y.
+
+00:52.676 --> 00:57.351
+Le modèle apprend une fonction : on lui donne X, il renvoie y chapeau, sa
+
+00:57.351 --> 00:58.056
+prédiction.
+
+00:58.316 --> 01:01.832
+Apprendre, c’est rendre y chapeau aussi proche que possible du vrai y.
+
+01:03.183 --> 01:04.815
+Première famille : le supervisé.
+
+01:05.075 --> 01:06.159
+Les réponses sont connues.
+
+01:06.419 --> 01:10.302
+On prédit une catégorie, c’est la classification ; ou un nombre, c’est la
+
+01:10.302 --> 01:10.887
+régression.
+
+01:11.387 --> 01:12.994
+Deuxième famille : le non supervisé.
+
+01:13.254 --> 01:14.287
+Il n’y a aucune réponse.
+
+01:14.547 --> 01:17.900
+Le modèle cherche des groupes qui se ressemblent : c’est le clustering.
+
+01:18.400 --> 01:20.024
+Troisième famille : le renforcement.
+
+01:20.284 --> 01:24.561
+Un agent agit, l’environnement réagit, et l’agent reçoit une récompense, ou une
+
+01:24.561 --> 01:25.048
+pénalité.
+
+01:25.308 --> 01:27.497
+Il apprend une stratégie, sur le long terme.
+
+01:27.997 --> 01:28.615
+Le piège.
+
+01:28.875 --> 01:32.459
+On a dix mille patients, et on veut les grouper selon leur maladie.
+
+01:32.719 --> 01:33.785
+Groupe, donc clustering ?
+
+01:34.045 --> 01:34.369
+Non !
+
+01:34.629 --> 01:38.420
+Si la maladie de chaque patient est connue, c’est un label, donc c’est du
+
+01:38.420 --> 01:38.939
+supervisé.
+
+01:39.199 --> 01:43.589
+En revanche, si on cherche des profils que personne n’a définis, là oui, c’est du
+
+01:43.589 --> 01:44.185
+clustering.
+
+01:44.685 --> 01:47.797
+La seule question à se poser : est-ce que les labels existent ?
+
+01:49.150 --> 01:53.598
+En classification binaire, la classe 1 est la classe positive : celle qu’on
+
+01:53.598 --> 01:54.073
+cherche.
+
+01:54.333 --> 01:55.699
+Un spam, une tumeur maligne.
+
+01:55.959 --> 01:57.520
+La classe 0 est la négative.
+
+01:58.020 --> 02:00.189
+Le modèle ne répond pas directement oui ou non.
+
+02:00.449 --> 02:02.201
+Il donne un score, entre zéro et un.
+
+02:02.461 --> 02:04.269
+Ensuite, on compare ce score à un seuil.
+
+02:04.529 --> 02:09.162
+Email 1 : 0,23, c’est sous le seuil, donc pas un spam.
+
+02:09.422 --> 02:14.042
+Email 2 : 0,78, c’est au-dessus, donc spam.
+
+02:14.542 --> 02:17.070
+Le seuil n’est pas obligé de valoir 0,5.
+
+02:17.330 --> 02:21.925
+Si on le baisse, on rate moins de tumeurs malignes, mais on déclenche plus de
+
+02:21.925 --> 02:22.880
+fausses alertes.
+
+02:23.140 --> 02:25.460
+Le bon seuil dépend de l’erreur qui coûte le plus cher.
+
+02:25.960 --> 02:30.107
+Et pour ne pas confondre : si la sortie est une catégorie, c’est de la
+
+02:30.107 --> 02:30.995
+classification.
+
+02:31.255 --> 02:35.502
+Si c’est un nombre, comme un prix ou une durée d’hospitalisation, c’est de la
+
+02:35.502 --> 02:36.109
+régression.
+
+02:37.450 --> 02:40.288
+Certains algorithmes ne savent séparer que deux classes.
+
+02:40.548 --> 02:41.925
+Comment reconnaître dix chiffres ?
+
+02:42.185 --> 02:43.287
+Il y a deux stratégies.
+
+02:43.787 --> 02:44.622
+Un contre tous.
+
+02:44.882 --> 02:49.857
+On entraîne un modèle par classe : A contre le reste, B contre le reste, et ainsi
+
+02:49.857 --> 02:50.409
+de suite.
+
+02:50.669 --> 02:55.362
+Pour N classes, il faut N modèles, et la classe avec le plus grand score gagne.
+
+02:55.862 --> 02:56.496
+Un contre un.
+
+02:56.756 --> 02:58.487
+On entraîne un modèle pour chaque paire.
+
+02:58.747 --> 03:02.502
+Le nombre de paires : N, fois N moins 1, divisé par 2.
+
+03:02.762 --> 03:04.683
+Avec quatre classes, cela fait six duels.
+
+03:04.943 --> 03:06.469
+Avec dix chiffres, quarante-cinq.
+
+03:06.969 --> 03:08.162
+Chaque duel donne une voix.
+
+03:08.422 --> 03:11.928
+Dans l’exemple du cours, C gagne ses trois duels : trois voix.
+
+03:12.188 --> 03:14.035
+D en a deux, A une seule, B zéro.
+
+03:14.295 --> 03:15.369
+La réponse est donc C.
+
+03:15.869 --> 03:20.566
+Une astuce pour vérifier : le total des voix doit être égal au nombre de duels.
+
+03:20.826 --> 03:23.187
+Un, plus zéro, plus trois, plus deux : six.
+
+03:23.447 --> 03:23.870
+C’est bon.
+
+03:25.217 --> 03:30.210
+Voici la règle la plus importante du chapitre : on ne juge jamais un modèle sur les
+
+03:30.210 --> 03:32.376
+données qui ont servi à l’entraîner.
+
+03:32.876 --> 03:34.310
+On coupe donc les données en trois.
+
+03:34.570 --> 03:38.937
+Le train, par exemple 70 % : le modèle apprend dessus.
+
+03:39.197 --> 03:40.621
+C’est l’élève qui étudie son cours.
+
+03:40.881 --> 03:45.912
+La validation, 15 % : on compare les réglages, et on choisit le meilleur.
+
+03:46.172 --> 03:47.303
+Ce sont les examens blancs.
+
+03:47.563 --> 03:51.464
+Et le test, 15 % : on l’utilise une seule fois, à la toute fin.
+
+03:51.724 --> 03:52.618
+C’est l’examen final.
+
+03:53.118 --> 03:53.528
+Pourquoi ?
+
+03:53.788 --> 03:57.048
+Imaginez un élève qui a appris les anciens sujets par cœur.
+
+03:57.308 --> 04:05.324
+Il obtient 99,8 % sur ces sujets, et seulement 71 % sur de nouvelles questions.
+
+04:05.584 --> 04:07.078
+Il a mémorisé, il n’a pas compris.
+
+04:07.338 --> 04:09.034
+Un modèle fait exactement la même chose.
+
+04:09.534 --> 04:10.833
+Attention au vocabulaire.
+
+04:11.093 --> 04:14.018
+Un paramètre est appris par le modèle, sur le train.
+
+04:14.278 --> 04:20.293
+Un hyperparamètre est choisi par vous, sur la validation : le k de k-NN, le C du
+
+04:20.293 --> 04:20.594
+SVM.
+
+04:21.950 --> 04:25.206
+Ces douze points viennent d’une courbe en U, avec un peu de bruit.
+
+04:25.466 --> 04:26.519
+Essayons trois modèles.
+
+04:27.019 --> 04:28.000
+Degré 1 : une droite.
+
+04:28.260 --> 04:30.172
+Elle est trop simple pour suivre la forme.
+
+04:30.432 --> 04:37.709
+Erreur d’entraînement 1,84, erreur de validation 1,90 : mauvais partout.
+
+04:37.969 --> 04:39.974
+C’est l’underfitting, le sous-apprentissage.
+
+04:40.474 --> 04:41.845
+Degré 2 : une parabole.
+
+04:42.105 --> 04:47.572
+Les deux erreurs sont faibles et proches : 0,20 et 0,30.
+
+04:47.832 --> 04:48.684
+C’est le bon modèle.
+
+04:49.184 --> 04:52.134
+Degré 9 : la courbe passe presque par tous les points.
+
+04:52.394 --> 04:55.608
+L’erreur d’entraînement est minuscule, 0,09.
+
+04:55.868 --> 04:57.946
+Mais regardez ce qu’elle fait entre les points !
+
+04:58.206 --> 05:00.786
+La validation remonte à 1,62.
+
+05:01.046 --> 05:03.202
+C’est l’overfitting : le modèle a appris le bruit.
+
+05:03.702 --> 05:07.786
+Donc, pour choisir, on ne regarde jamais l’erreur d’entraînement, qui baisse
+
+05:07.786 --> 05:08.270
+toujours.
+
+05:08.530 --> 05:10.511
+On prend le minimum de l’erreur de validation.
+
+05:11.850 --> 05:15.812
+Voici quatre modèles, avec leur score sur le train, et sur le test.
+
+05:16.072 --> 05:16.886
+Lequel gardez-vous ?
+
+05:24.536 --> 05:25.279
+Réponse C.
+
+05:25.539 --> 05:30.683
+C’est lui qui réussit le mieux sur des données nouvelles : 83 %.
+
+05:30.943 --> 05:36.679
+Le modèle D est parfait sur le train, mais il s’effondre à 71 : il a appris par
+
+05:36.679 --> 05:37.042
+cœur.
+
+05:38.633 --> 05:39.960
+Chapitre deux : k-NN.
+
+05:40.220 --> 05:41.380
+L’idée tient en une phrase.
+
+05:41.640 --> 05:44.005
+Dis-moi qui sont tes voisins, je te dirai qui tu es.
+
+05:45.250 --> 05:47.677
+Un nouveau point arrive : est-il bleu, ou orange ?
+
+05:47.937 --> 05:50.832
+D’abord, on calcule sa distance à tous les points connus.
+
+05:51.092 --> 05:52.111
+Tous, sans exception.
+
+05:52.371 --> 05:54.461
+On garde les k plus proches, et ils votent.
+
+05:54.961 --> 05:59.802
+Avec k égale 1, un seul voisin décide : il est orange, donc on répond orange.
+
+06:00.062 --> 06:02.530
+Avec k égale 3 : deux oranges, un bleu.
+
+06:02.790 --> 06:03.551
+Encore orange.
+
+06:03.811 --> 06:06.213
+Avec k égale 5 : trois bleus, deux oranges.
+
+06:06.473 --> 06:07.560
+La réponse devient bleu !
+
+06:08.060 --> 06:11.156
+Le même point, les mêmes données, et la réponse change avec k.
+
+06:11.416 --> 06:16.306
+Dans un problème à deux classes, prenez un k impair : il n’y aura jamais d’égalité.
+
+06:16.806 --> 06:18.236
+Et le vocabulaire à connaître.
+
+06:18.496 --> 06:24.308
+K-NN est paresseux, lazy en anglais : il ne construit aucun modèle, il garde les
+
+06:24.308 --> 06:27.651
+données, et il travaille au moment de prédire.
+
+06:27.911 --> 06:30.764
+Il est non paramétrique : il ne suppose aucune forme.
+
+06:31.024 --> 06:32.082
+Et il est supervisé.
+
+06:33.417 --> 06:35.539
+La distance euclidienne, c’est le vol d’oiseau.
+
+06:35.799 --> 06:39.777
+Prenez A, de coordonnées 1, 1, et B, de coordonnées 5, 4.
+
+06:40.037 --> 06:41.483
+L’écart horizontal vaut 4.
+
+06:41.743 --> 06:43.101
+L’écart vertical vaut 3.
+
+06:43.361 --> 06:49.527
+On met au carré, on additionne, on prend la racine : 16 plus 9, 25, et la racine de
+
+06:49.527 --> 06:50.419
+25, c’est 5.
+
+06:50.919 --> 06:53.680
+La distance de Manhattan suit les rues, comme un taxi.
+
+06:53.940 --> 06:58.613
+On additionne les écarts, sans carré ni racine : 4 plus 3, égale 7.
+
+06:59.113 --> 06:59.926
+Laquelle choisir ?
+
+07:00.186 --> 07:04.511
+L’euclidienne, pour des variables continues, à la même échelle, sans valeurs
+
+07:04.511 --> 07:07.698
+aberrantes, parce que le carré gonfle les grands écarts.
+
+07:07.958 --> 07:11.985
+Manhattan est plus robuste, et elle convient mieux en grande dimension.
+
+07:12.485 --> 07:13.900
+Le cours en cite trois autres.
+
+07:14.160 --> 07:19.674
+Minkowski, qui généralise les deux : avec p égale 1, on retrouve Manhattan ; avec p
+
+07:19.674 --> 07:21.202
+égale 2, l’euclidienne.
+
+07:21.462 --> 07:23.608
+Hamming, qui compte les positions différentes.
+
+07:23.868 --> 07:25.933
+Et Jaccard, pour comparer des ensembles.
+
+07:27.283 --> 07:31.714
+Voici de vraies cartes de décision, calculées sur 210 points.
+
+07:31.974 --> 07:34.823
+Le fond coloré, c’est la réponse du modèle à chaque endroit.
+
+07:35.323 --> 07:40.271
+Avec k égale 1, la frontière est pleine d’îlots : chaque point isolé impose sa
+
+07:40.271 --> 07:41.667
+couleur autour de lui.
+
+07:41.927 --> 07:46.571
+Score d’entraînement : 100 %, c’est normal, chaque point est son propre voisin.
+
+07:46.831 --> 07:49.048
+Mais 91 % en validation.
+
+07:49.308 --> 07:50.181
+C’est de l’overfitting.
+
+07:50.681 --> 07:56.111
+Avec k égale 15, la frontière est lisse, et la validation monte à 93 %.
+
+07:56.611 --> 07:59.545
+Avec k égale 150, presque tout le monde vote partout.
+
+07:59.805 --> 08:04.851
+La frontière ignore la forme, et la validation tombe à 79 %.
+
+08:05.111 --> 08:06.152
+C’est de l’underfitting.
+
+08:06.652 --> 08:08.617
+Retenez le sens, c’est une question classique.
+
+08:08.877 --> 08:12.261
+Petit k : décision locale, sensible au bruit, overfitting.
+
+08:12.521 --> 08:15.035
+Grand k : décision lissée, underfitting.
+
+08:15.295 --> 08:16.979
+Et on choisit k sur la validation.
+
+08:18.317 --> 08:19.848
+Jusqu’ici, chaque voisin a une voix.
+
+08:20.108 --> 08:23.913
+Mais un voisin collé au point devrait compter plus qu’un voisin lointain.
+
+08:24.173 --> 08:27.795
+On donne donc à chacun un poids : 1 divisé par sa distance.
+
+08:28.295 --> 08:29.773
+Voici les quatre voisins du cours.
+
+08:30.033 --> 08:31.836
+A, à 0,10 : poids 10.
+
+08:32.096 --> 08:35.434
+B, à 0,45 : 2,22.
+
+08:35.694 --> 08:36.070
+C : 2.
+
+08:36.330 --> 08:37.796
+Et D : 1,25.
+
+08:38.296 --> 08:40.755
+Vote simple : trois bénignes contre une maligne.
+
+08:41.015 --> 08:41.850
+On répond bénigne.
+
+08:42.110 --> 08:46.557
+Vote pondéré : bénigne totalise 5,47, et maligne 10.
+
+08:46.817 --> 08:47.764
+On répond maligne !
+
+08:48.264 --> 08:52.018
+Le voisin A est tellement proche qu’il pèse plus que les trois autres réunis.
+
+08:52.278 --> 08:56.358
+En régression, c’est la même idée, mais on ne vote plus, on fait la moyenne.
+
+08:56.618 --> 09:04.575
+Trois maisons voisines valent 180, 190 et 200 : on prédit 190.
+
+09:05.917 --> 09:08.366
+Un client A a 25 ans, et gagne 20 000.
+
+09:08.626 --> 09:11.491
+Un client B a 35 ans, et gagne 26 000.
+
+09:11.751 --> 09:12.846
+L’écart d’âge vaut 10.
+
+09:13.106 --> 09:14.594
+L’écart de revenu vaut 6 000.
+
+09:14.854 --> 09:18.553
+Dans la distance, le revenu écrase tout : l’âge ne compte presque plus.
+
+09:18.813 --> 09:20.629
+Et pourtant, dix ans d’écart, c’est énorme.
+
+09:21.129 --> 09:23.553
+Il faut donc mettre les variables à la même échelle.
+
+09:23.813 --> 09:26.302
+Première méthode : la normalisation min-max.
+
+09:26.562 --> 09:31.101
+On enlève le minimum, on divise par l’étendue, et tout se retrouve entre zéro et
+
+09:31.101 --> 09:31.271
+un.
+
+09:31.531 --> 09:35.128
+Son défaut : une seule valeur aberrante écrase toutes les autres.
+
+09:35.628 --> 09:38.836
+Deuxième méthode : la standardisation, ou z-score.
+
+09:39.096 --> 09:41.628
+On enlève la moyenne, et on divise par l’écart-type.
+
+09:41.888 --> 09:44.032
+La moyenne devient zéro, et l’écart-type, un.
+
+09:44.532 --> 09:46.503
+Et voici ce que beaucoup d’étudiants oublient.
+
+09:46.763 --> 09:51.462
+On calcule le minimum, la moyenne et l’écart-type sur le train seulement, puis on
+
+09:51.462 --> 09:52.681
+les applique au test.
+
+09:52.941 --> 09:55.987
+Sinon, des informations du test fuient dans l’apprentissage.
+
+09:56.487 --> 10:05.129
+Sur de vraies tumeurs, la mise à l’échelle fait passer la validation de 95,3 à 98,8
+
+10:05.129 --> 10:05.338
+%.
+
+10:06.683 --> 10:08.598
+Une seule de ces affirmations est fausse.
+
+10:08.858 --> 10:09.379
+Laquelle ?
+
+10:15.029 --> 10:15.731
+Réponse B.
+
+10:15.991 --> 10:17.248
+C’est exactement l’inverse.
+
+10:17.508 --> 10:20.293
+L’entraînement ne coûte rien, puisqu’on garde juste les données.
+
+10:20.553 --> 10:21.901
+C’est la prédiction qui est lente.
+
+10:22.161 --> 10:26.235
+Des structures comme le KD-tree ou le Ball-tree servent à accélérer cette
+
+10:26.235 --> 10:26.793
+recherche.
+
+10:28.400 --> 10:32.344
+Chapitre trois : SVM, la machine à vecteurs de support.
+
+10:32.604 --> 10:34.265
+Ici, on ne demande plus aux voisins.
+
+10:34.525 --> 10:36.632
+On trace une frontière, la meilleure possible.
+
+10:37.883 --> 10:39.171
+Deux classes bien séparées.
+
+10:39.431 --> 10:42.214
+On pourrait tracer des dizaines de droites entre elles.
+
+10:42.474 --> 10:43.452
+Laquelle est la meilleure ?
+
+10:43.952 --> 10:47.397
+Le SVM choisit celle qui laisse la bande vide la plus large.
+
+10:47.657 --> 10:52.294
+Cette frontière s’appelle l’hyperplan : une droite en deux dimensions, un plan en
+
+10:52.294 --> 10:52.637
+trois.
+
+10:52.897 --> 10:54.709
+Et la largeur de la bande, c’est la marge.
+
+10:55.209 --> 10:59.477
+Les points entourés, ceux qui touchent la bande, sont les vecteurs de support.
+
+10:59.737 --> 11:01.371
+Ce sont eux qui portent la frontière.
+
+11:01.871 --> 11:03.352
+La conséquence est surprenante.
+
+11:03.612 --> 11:07.044
+Si vous supprimez un point loin de la frontière, rien ne change.
+
+11:07.304 --> 11:09.876
+Si vous bougez un vecteur de support, tout change.
+
+11:10.136 --> 11:14.452
+K-NN garde toutes les données ; le SVM ne garde que ces quelques points.
+
+11:14.952 --> 11:15.988
+Pourquoi une marge large ?
+
+11:16.248 --> 11:20.348
+Parce qu’un nouveau point, un peu différent, a plus de chances de tomber du bon
+
+11:20.348 --> 11:20.607
+côté.
+
+11:21.950 --> 11:24.504
+Dans la réalité, les classes se mélangent un peu.
+
+11:24.764 --> 11:29.199
+La marge dure n’accepte aucune erreur : elle exige des données parfaitement
+
+11:29.199 --> 11:30.559
+séparables, c’est rare.
+
+11:30.819 --> 11:34.803
+La marge souple accepte quelques points dans la bande, ou même du mauvais côté.
+
+11:35.303 --> 11:36.503
+Combien d’erreurs accepte-t-on ?
+
+11:36.763 --> 11:38.301
+C’est le paramètre C qui le règle.
+
+11:38.561 --> 11:40.044
+Voyez C comme le prix d’une erreur.
+
+11:40.544 --> 11:42.905
+C grand, ici 100 : les erreurs coûtent cher.
+
+11:43.165 --> 11:47.603
+La marge est étroite, 1,2, et il n’y a que 5 vecteurs de support.
+
+11:47.863 --> 11:50.357
+Le modèle colle aux données : risque d’overfitting.
+
+11:50.857 --> 11:54.550
+C petit, ici 0,05 : les erreurs coûtent peu.
+
+11:54.810 --> 11:59.823
+La marge s’élargit à 2,8, et 17 points deviennent vecteurs de support.
+
+12:00.323 --> 12:03.457
+Donc, si vos données sont bruitées, prenez un petit C.
+
+12:03.717 --> 12:06.178
+Si elles sont bien séparées, un C plus grand.
+
+12:06.438 --> 12:07.725
+La valeur par défaut est 1.
+
+12:07.985 --> 12:10.318
+Attention, beaucoup d’étudiants retiennent l’inverse !
+
+12:11.683 --> 12:13.004
+Et si aucune droite ne marche ?
+
+12:13.264 --> 12:14.454
+Voici l’exemple du cours.
+
+12:14.714 --> 12:19.444
+Tous les points sont sur une seule ligne : bleu, puis rouge au milieu, puis bleu.
+
+12:19.704 --> 12:23.871
+Placez un seuil où vous voulez : un seul seuil n’isolera jamais le milieu.
+
+12:24.371 --> 12:25.980
+L’astuce : on ajoute une dimension.
+
+12:26.240 --> 12:30.714
+À chaque point x, on associe une hauteur, le carré de sa distance au centre.
+
+12:30.974 --> 12:32.991
+Les bleus, loin du centre, montent très haut.
+
+12:33.251 --> 12:35.054
+Les rouges, au centre, restent en bas.
+
+12:35.314 --> 12:39.229
+Et maintenant, une simple droite horizontale les sépare parfaitement.
+
+12:39.729 --> 12:44.617
+C’est l’idée du noyau : projeter les données dans un espace plus grand, où elles
+
+12:44.617 --> 12:45.961
+deviennent séparables.
+
+12:46.221 --> 12:51.579
+Et on parle d’astuce parce que le noyau ne calcule jamais les nouvelles coordonnées
+
+12:51.579 --> 12:56.678
+: il calcule directement la ressemblance entre deux points, comme s’ils étaient
+
+12:56.678 --> 12:58.034
+dans le grand espace.
+
+12:59.383 --> 13:00.528
+Trois noyaux à connaître.
+
+13:00.788 --> 13:02.468
+Le linéaire, quand une droite suffit.
+
+13:02.728 --> 13:06.883
+Le polynomial, avec son degré d, pour des formes en cercle ou en parabole.
+
+13:07.143 --> 13:12.119
+Et le RBF, ou gaussien, avec son paramètre gamma, pour les formes complexes.
+
+13:12.619 --> 13:13.970
+Voici deux lunes imbriquées.
+
+13:14.230 --> 13:18.340
+Noyau linéaire : une droite, 86 % en validation.
+
+13:18.600 --> 13:24.548
+RBF avec gamma égale 1 : la frontière épouse les lunes, 96 %.
+
+13:25.048 --> 13:28.821
+RBF avec gamma égale 100 : des bulles autour de chaque point.
+
+13:29.081 --> 13:33.929
+99 % sur le train, mais 94 en validation.
+
+13:34.189 --> 13:35.061
+C’est de l’overfitting.
+
+13:35.561 --> 13:36.956
+Gamma, c’est la portée d’un point.
+
+13:37.216 --> 13:40.634
+Petit gamma : chaque point influence loin, la frontière est lisse.
+
+13:40.894 --> 13:45.394
+Grand gamma : chaque point n’influence que son voisinage immédiat, et le modèle
+
+13:45.394 --> 13:46.363
+apprend par cœur.
+
+13:46.863 --> 13:54.176
+C et gamma se règlent ensemble, sur la validation, en essayant 0,01, 0,1, 1, 10,
+
+13:54.176 --> 13:54.541
+100.
+
+13:54.801 --> 13:58.733
+Et comme k-NN, le SVM a besoin de variables mises à l’échelle.
+
+14:00.083 --> 14:03.811
+Cent pour cent sur le train, 70 % en validation.
+
+14:04.071 --> 14:05.048
+Que faites-vous en premier ?
+
+14:10.698 --> 14:11.401
+Réponse B.
+
+14:11.661 --> 14:13.315
+Ce grand écart, c’est de l’overfitting.
+
+14:13.575 --> 14:16.136
+On simplifie le modèle : on diminue C, ou gamma.
+
+14:16.396 --> 14:18.150
+Les augmenter aggraverait le problème.
+
+14:19.767 --> 14:21.764
+Chapitre quatre : les arbres de décision.
+
+14:22.024 --> 14:26.100
+C’est le chapitre où il y a le plus de calcul, donc celui où l’on gagne le plus de
+
+14:26.100 --> 14:26.448
+points.
+
+14:27.683 --> 14:30.435
+Un arbre de décision ressemble à un jeu de devinettes.
+
+14:30.695 --> 14:34.781
+On commence en haut, à la racine : est-ce que l’email contient un lien suspect ?
+
+14:35.041 --> 14:37.538
+Si oui, on arrive à une feuille : c’est un spam.
+
+14:37.798 --> 14:40.846
+Sinon, on pose une autre question, dans un nœud interne.
+
+14:41.106 --> 14:42.595
+Et on continue, jusqu’à une feuille.
+
+14:43.095 --> 14:47.768
+Chaque chemin, de la racine à une feuille, est une règle : si le lien n’est pas
+
+14:47.768 --> 14:51.672
+suspect, et si l’expéditeur est connu, alors ce n’est pas un spam.
+
+14:51.932 --> 14:54.896
+C’est la grande force de l’arbre : on peut l’expliquer à n’importe qui.
+
+14:55.396 --> 14:56.997
+La feuille répond selon le problème.
+
+14:57.257 --> 14:59.390
+En classification, la classe majoritaire.
+
+14:59.650 --> 15:02.165
+En régression, la moyenne des valeurs qu’elle contient.
+
+15:02.665 --> 15:03.941
+L’algorithme s’appelle CART.
+
+15:04.201 --> 15:07.717
+À chaque nœud, il essaie toutes les questions, et garde la meilleure.
+
+15:07.977 --> 15:12.739
+Mais il est glouton : il choisit la meilleure question maintenant, sans jamais
+
+15:12.739 --> 15:13.899
+revenir en arrière.
+
+15:14.159 --> 15:16.243
+Le résultat n’est donc pas garanti optimal.
+
+15:17.583 --> 15:19.193
+Comment savoir si une question est bonne ?
+
+15:19.453 --> 15:23.188
+On regarde si les groupes obtenus sont purs, c’est-à-dire sans mélange.
+
+15:23.448 --> 15:27.558
+Le Gini mesure ce mélange : 1 moins la somme des proportions au carré.
+
+15:28.058 --> 15:31.471
+Huit réussites, zéro échec : c’est pur, le Gini vaut 0.
+
+15:31.731 --> 15:35.012
+Six et deux : 0,375.
+
+15:35.272 --> 15:38.659
+Quatre et quatre : le mélange est maximal, 0,5.
+
+15:38.919 --> 15:42.581
+Avec deux classes, le Gini ne dépasse jamais 0,5.
+
+15:43.081 --> 15:45.587
+L’entropie mesure la même chose, mais elle va jusqu’à 1.
+
+15:45.847 --> 15:47.344
+Pensez : Gini, c’est le mélange.
+
+15:47.604 --> 15:48.718
+Entropie, c’est le doute.
+
+15:49.218 --> 15:52.246
+Un piège : zéro réussite et huit échecs, c’est pur aussi !
+
+15:52.506 --> 15:54.307
+Pur ne veut pas dire que le résultat est bon.
+
+15:54.567 --> 15:57.019
+Pur veut dire que tout le monde est dans la même classe.
+
+15:58.383 --> 15:59.990
+Voici le calcul qui tombe à l’examen.
+
+16:00.250 --> 16:02.547
+Dix emails : six spams, quatre non-spams.
+
+16:02.807 --> 16:05.214
+On teste la question : y a-t-il un lien suspect ?
+
+16:05.714 --> 16:06.749
+Étape 1, le parent.
+
+16:07.009 --> 16:13.178
+1 moins 0,6 au carré, moins 0,4 au carré : 0,48.
+
+16:13.678 --> 16:16.623
+Étape 2, l’enfant oui : quatre spams, zéro non-spam.
+
+16:16.883 --> 16:17.838
+Il est pur : 0.
+
+16:18.098 --> 16:21.148
+Étape 3, l’enfant non : deux spams, quatre non-spams.
+
+16:21.408 --> 16:27.870
+1 moins un tiers au carré, moins deux tiers au carré : 0,4444.
+
+16:28.370 --> 16:32.432
+Étape 4, la moyenne pondérée, car les deux groupes n’ont pas la même taille.
+
+16:32.692 --> 16:42.053
+Quatre dixièmes de zéro, plus six dixièmes de 0,4444 : 0,2667.
+
+16:42.553 --> 16:45.096
+Étape 5, le gain : ce qu’on avait, moins ce qui reste.
+
+16:45.356 --> 16:53.478
+0,48 moins 0,2667, égale 0,2133.
+
+16:53.978 --> 16:58.336
+Et l’autre question, expéditeur inconnu, donne trois et deux de chaque côté :
+
+16:58.336 --> 17:00.600
+exactement le même mélange qu’au départ.
+
+17:00.860 --> 17:01.348
+Gain nul.
+
+17:01.608 --> 17:03.668
+L’arbre met donc le lien suspect à la racine.
+
+17:03.928 --> 17:06.798
+L’oubli le plus fréquent, c’est la pondération, à l’étape 4.
+
+17:08.150 --> 17:09.533
+Jusqu’où laisser pousser l’arbre ?
+
+17:09.793 --> 17:10.751
+Regardez les cartes.
+
+17:11.011 --> 17:15.776
+Les frontières sont en escalier, parce que chaque question coupe sur une seule
+
+17:15.776 --> 17:18.647
+variable : des rectangles, parallèles aux axes.
+
+17:19.147 --> 17:23.342
+Profondeur 1 : une seule coupure, 74 % en test.
+
+17:23.602 --> 17:24.279
+Trop simple.
+
+17:24.539 --> 17:26.875
+Profondeur 4 : 86 %.
+
+17:27.135 --> 17:32.461
+Sans limite : 100 % sur le train, et 79 % en test.
+
+17:32.721 --> 17:34.695
+L’arbre a isolé chaque point, bruit compris.
+
+17:35.195 --> 17:39.992
+On le freine avec des hyperparamètres. max_depth, la profondeur maximale.
+
+17:39.992 --> 17:44.461
+min_samples_split, le nombre minimal d’exemples pour couper un nœud.
+
+17:44.461 --> 17:47.680
+min_samples_leaf, le minimum dans chaque feuille.
+
+17:48.180 --> 17:49.903
+Attention au sens, il est inversé !
+
+17:50.163 --> 17:52.352
+Augmenter max_depth rend l’arbre plus complexe.
+
+17:52.612 --> 17:54.965
+Augmenter min_samples_leaf le rend plus simple.
+
+17:55.465 --> 17:59.893
+Dernier point : un arbre n’a pas besoin de mise à l’échelle, puisqu’il compare une
+
+17:59.893 --> 18:00.919
+variable à la fois.
+
+18:01.179 --> 18:05.415
+Mais il est instable : quelques données en plus, et on obtient un arbre très
+
+18:05.415 --> 18:05.972
+différent.
+
+18:07.317 --> 18:08.704
+Un arbre seul est instable.
+
+18:08.964 --> 18:13.465
+L’idée des méthodes d’ensemble : entraîner plusieurs modèles, et combiner leurs
+
+18:13.465 --> 18:13.978
+réponses.
+
+18:14.238 --> 18:17.847
+Il y a trois façons de faire, et on demande souvent la différence.
+
+18:18.347 --> 18:18.936
+Le bagging.
+
+18:19.196 --> 18:23.937
+Les modèles sont entraînés en parallèle, chacun sur un échantillon différent, puis
+
+18:23.937 --> 18:24.574
+ils votent.
+
+18:24.834 --> 18:27.578
+Les erreurs se compensent : cela réduit la variance.
+
+18:27.838 --> 18:29.232
+Exemple : Random Forest.
+
+18:29.732 --> 18:30.463
+Le boosting.
+
+18:30.723 --> 18:34.908
+Les modèles sont entraînés l’un après l’autre, et chacun corrige les erreurs du
+
+18:34.908 --> 18:35.438
+précédent.
+
+18:35.698 --> 18:38.055
+Exemples : AdaBoost et XGBoost.
+
+18:38.555 --> 18:39.279
+Le stacking.
+
+18:39.539 --> 18:45.126
+On prend des modèles différents, par exemple un SVM, une forêt et un k-NN, et un
+
+18:45.126 --> 18:48.339
+méta-modèle apprend à combiner leurs réponses.
+
+18:48.839 --> 18:53.463
+Trois mots-clés pour ne plus les confondre : parallèle, séquentiel, méta-modèle.
+
+18:54.817 --> 18:59.893
+Pour que les arbres soient différents, chacun reçoit son propre échantillon : le
+
+18:59.893 --> 19:00.528
+bootstrap.
+
+19:00.788 --> 19:03.649
+On a dix observations, on en tire dix, avec remise.
+
+19:03.909 --> 19:06.622
+Donc certaines sortent deux fois, et d’autres, jamais.
+
+19:07.122 --> 19:12.412
+Dans l’exemple du cours, on tire 1, 2, 2, 4, 5, 5, 6, 6, 8, 8.
+
+19:12.672 --> 19:14.304
+Il manque 3, 7, 9 et 10.
+
+19:14.564 --> 19:17.360
+Ce sont les observations Out-of-Bag, hors du sac.
+
+19:17.860 --> 19:19.938
+Quelle proportion un arbre voit-il en moyenne ?
+
+19:20.198 --> 19:24.015
+La probabilité de ne pas être tiré une fois est 1 moins 1 sur N.
+
+19:24.275 --> 19:26.538
+Sur N tirages, on élève à la puissance N.
+
+19:26.798 --> 19:32.812
+Quand N est grand, cela tend vers e puissance moins 1 : 0,368.
+
+19:33.072 --> 19:40.456
+Donc 63,2 % des observations sont vues, et 36,8 % ne le sont pas.
+
+19:40.956 --> 19:44.254
+Et ces 36,8 %, on ne les jette pas.
+
+19:44.514 --> 19:47.340
+Comme l’arbre ne les a jamais vues, elles servent à l’évaluer.
+
+19:47.600 --> 19:49.070
+C’est une validation gratuite.
+
+19:49.330 --> 19:57.830
+Sur les tumeurs, le score Out-of-Bag annonce 96,2 %, et le vrai test donne 95,8.
+
+19:59.183 --> 20:02.499
+Random Forest, c’est du bagging d’arbres, avec une idée en plus.
+
+20:02.759 --> 20:04.093
+Premier hasard : les lignes.
+
+20:04.353 --> 20:05.739
+Chaque arbre a son bootstrap.
+
+20:05.999 --> 20:07.391
+Deuxième hasard : les colonnes.
+
+20:07.651 --> 20:11.813
+À chaque nœud, l’arbre ne peut choisir que parmi quelques variables tirées au sort.
+
+20:12.073 --> 20:13.126
+C’est max_features.
+
+20:13.626 --> 20:14.036
+Pourquoi ?
+
+20:14.296 --> 20:19.045
+Si une variable est très forte, tous les arbres la mettraient à la racine, et ils
+
+20:19.045 --> 20:20.452
+se ressembleraient tous.
+
+20:20.712 --> 20:24.249
+En la cachant parfois, on obtient des arbres vraiment différents.
+
+20:24.509 --> 20:28.851
+Et le tirage est refait à chaque nœud, pas une fois par arbre : c’est un piège
+
+20:28.851 --> 20:29.408
+classique.
+
+20:29.908 --> 20:31.474
+Enfin, comment la forêt décide-t-elle ?
+
+20:31.734 --> 20:33.124
+Regardez ces trois arbres.
+
+20:33.384 --> 20:36.937
+Deux disent A, mais ils hésitent : 0,55.
+
+20:37.197 --> 20:41.392
+Le troisième dit B, et il est sûr : 0,95.
+
+20:41.652 --> 20:43.202
+Au vote, A gagne, deux contre un.
+
+20:43.462 --> 20:53.451
+Mais scikit-learn fait la moyenne des probabilités : A obtient 0,383, et B, 0,617.
+
+20:53.711 --> 20:54.555
+C’est B qui gagne !
+
+20:55.055 --> 20:57.532
+Et ajouter des arbres ne fait pas sur-apprendre.
+
+20:57.792 --> 21:01.255
+Le résultat devient plus stable, et le calcul plus long, c’est tout.
+
+21:02.617 --> 21:04.125
+Question courte, mais très classique.
+
+21:04.385 --> 21:06.012
+À quel moment tire-t-on les variables ?
+
+21:11.662 --> 21:13.937
+Réponse C : à chaque nœud, de chaque arbre.
+
+21:14.197 --> 21:16.736
+Le bootstrap, lui, se fait une fois par arbre.
+
+21:18.333 --> 21:20.964
+Chapitre cinq : comment donner une image à un modèle.
+
+21:22.217 --> 21:23.576
+Une image, c’est déjà des nombres.
+
+21:23.836 --> 21:25.775
+Pourquoi ne pas les donner directement au modèle ?
+
+21:26.035 --> 21:27.009
+Il y a quatre raisons.
+
+21:27.509 --> 21:36.737
+La dimension : une petite image couleur de 224 sur 224, c’est déjà 150 528 valeurs.
+
+21:36.997 --> 21:41.260
+L’éclairage : le même objet, plus éclairé, donne des pixels complètement
+
+21:41.260 --> 21:41.912
+différents.
+
+21:42.172 --> 21:45.840
+La translation : on décale l’objet de quelques pixels, et tout change.
+
+21:46.100 --> 21:49.160
+La structure : un pixel dit, je vaux 87.
+
+21:49.420 --> 21:51.284
+Il ne dit pas, je suis le contour d’un œil.
+
+21:51.784 --> 21:56.607
+La solution, c’est le descripteur : on transforme l’image en un vecteur plus court
+
+21:56.607 --> 21:57.431
+et plus utile.
+
+21:57.931 --> 22:00.401
+Le cours le démontre avec des chiffres manuscrits.
+
+22:00.661 --> 22:02.659
+Même SVM, deux représentations.
+
+22:02.919 --> 22:07.602
+On change l’éclairage : avec les pixels, le score tombe à 54 %.
+
+22:07.862 --> 22:10.046
+Avec HOG, il reste à 99.
+
+22:11.383 --> 22:13.488
+HOG décrit la forme, à partir des contours.
+
+22:13.748 --> 22:16.814
+Et un contour, c’est un endroit où l’intensité change brusquement.
+
+22:17.314 --> 22:19.578
+Pour chaque pixel, on calcule deux différences.
+
+22:19.838 --> 22:23.057
+Gx : le voisin de droite, moins le voisin de gauche.
+
+22:23.317 --> 22:26.669
+Gy : le voisin du dessous, moins celui du dessus.
+
+22:26.929 --> 22:30.160
+Ici, 200 moins 20 : Gx vaut 180.
+
+22:30.420 --> 22:32.120
+Un très grand changement, donc un bord.
+
+22:32.620 --> 22:35.620
+Avec Gx et Gy, on obtient deux informations.
+
+22:35.880 --> 22:38.691
+La magnitude, la force du contour : c’est Pythagore.
+
+22:38.951 --> 22:40.564
+Avec 3 et 4, on trouve 5.
+
+22:40.824 --> 22:47.325
+Et l’orientation, donnée par l’arc tangente de Gy sur Gx : ici, environ 53 degrés.
+
+22:47.825 --> 22:52.760
+Le piège : le gradient n’a pas la direction du contour, il lui est perpendiculaire.
+
+22:53.020 --> 22:57.464
+Un bord vertical, noir à gauche, blanc à droite, donne un gradient horizontal.
+
+22:58.817 --> 23:00.693
+Un gradient par pixel, c’est encore trop.
+
+23:00.953 --> 23:07.097
+On découpe donc l’image en cellules de 8 pixels sur 8, et on résume chaque cellule
+
+23:07.097 --> 23:13.017
+par un histogramme de 9 directions : 0 degré, 20, 40, et ainsi de suite jusqu’à
+
+23:13.017 --> 23:13.317
+160.
+
+23:13.817 --> 23:14.733
+Chaque pixel vote.
+
+23:14.993 --> 23:18.249
+L’orientation choisit la case, et la magnitude donne le poids.
+
+23:18.509 --> 23:19.954
+Un contour fort pèse plus lourd.
+
+23:20.214 --> 23:21.889
+Et si l’angle tombe entre deux cases ?
+
+23:22.149 --> 23:22.816
+On partage.
+
+23:23.076 --> 23:28.412
+Un pixel à 30 degrés, de magnitude 10, donne 5 à la case 20, et 5 à la case 40.
+
+23:28.912 --> 23:29.920
+Ensuite, l’éclairage.
+
+23:30.180 --> 23:36.138
+On regroupe les cellules en blocs de 2 sur 2, donc 4 fois 9, égale 36 valeurs, et
+
+23:36.138 --> 23:37.829
+on divise par la norme.
+
+23:38.089 --> 23:44.037
+L’image sombre, 2, 4, 6, et l’image claire, 20, 40, 60, donnent alors exactement le
+
+23:44.037 --> 23:45.041
+même résultat.
+
+23:45.541 --> 23:47.196
+Enfin, on met tous les blocs bout à bout.
+
+23:47.456 --> 23:50.905
+Comptons, pour une image de 64 sur 128.
+
+23:51.165 --> 23:52.292
+8 cellules sur 16.
+
+23:52.552 --> 23:55.484
+Les blocs glissent d’une cellule, donc 7 fois 15 blocs.
+
+23:55.744 --> 23:59.162
+Fois 36 : 3 780 valeurs.
+
+23:59.422 --> 24:01.901
+Attention, c’est 7 fois 15, pas 8 fois 16.
+
+24:03.250 --> 24:04.678
+LBP décrit la texture.
+
+24:04.938 --> 24:07.831
+L’idée : autour d’un pixel, quels voisins sont plus clairs ?
+
+24:08.091 --> 24:09.670
+Le pixel central vaut 50.
+
+24:09.930 --> 24:13.735
+On compare chaque voisin : s’il est supérieur ou égal, on écrit 1.
+
+24:13.995 --> 24:14.709
+Sinon, 0.
+
+24:15.209 --> 24:19.195
+On tourne dans le sens des aiguilles d’une montre, à partir du coin en haut à
+
+24:19.195 --> 24:19.557
+gauche.
+
+24:19.817 --> 24:20.653
+55 : un.
+
+24:20.913 --> 24:21.617
+60 : un.
+
+24:21.877 --> 24:22.735
+40 : zéro.
+
+24:22.995 --> 24:23.746
+30 : zéro.
+
+24:24.006 --> 24:25.059
+45 : zéro.
+
+24:25.319 --> 24:26.252
+70 : un.
+
+24:26.512 --> 24:27.384
+80 : un.
+
+24:27.644 --> 24:28.531
+65 : un.
+
+24:29.031 --> 24:36.031
+Chaque position a un poids : 1, 2, 4, 8, 16, 32, 64, 128.
+
+24:36.291 --> 24:43.558
+On additionne les poids des uns : 1, plus 2, plus 32, plus 64, plus 128.
+
+24:43.818 --> 24:45.321
+Le code vaut 227.
+
+24:45.821 --> 24:52.271
+Le piège : si vous lisez la suite 1 1 0 0 0 1 1 1 comme un nombre binaire
+
+24:52.271 --> 24:56.071
+ordinaire, vous trouvez 199, et c’est faux.
+
+24:56.331 --> 24:58.991
+Le premier bit lu a le poids 1, pas 128.
+
+24:59.251 --> 25:00.532
+Passez toujours par les poids.
+
+25:01.032 --> 25:03.424
+Et un voisin égal au centre donne 1, pas 0.
+
+25:04.783 --> 25:07.414
+Un code par pixel, ce n’est pas encore un descripteur.
+
+25:07.674 --> 25:11.249
+On compte combien de fois chaque code apparaît : c’est un histogramme.
+
+25:11.509 --> 25:16.930
+Avec 8 voisins, il y a 2 puissance 8, donc 256 codes possibles.
+
+25:17.430 --> 25:20.189
+La version uniforme réduit tout cela à 10 valeurs.
+
+25:20.449 --> 25:25.190
+Un motif est uniforme s’il a au plus deux passages entre 0 et 1 quand on fait le
+
+25:25.190 --> 25:25.486
+tour.
+
+25:25.746 --> 25:29.025
+1 1 1 1 0 0 0 0, c’est un bord : uniforme.
+
+25:29.285 --> 25:33.000
+1 0 1 0 1 0 1 0, c’est du bruit : non uniforme.
+
+25:33.260 --> 25:37.283
+On découpe aussi l’image en régions, pour garder une idée de la position.
+
+25:37.783 --> 25:42.539
+La comparaison à savoir réciter : HOG décrit la forme, avec des gradients.
+
+25:42.799 --> 25:45.885
+LBP décrit la texture, avec des comparaisons.
+
+25:46.145 --> 25:48.026
+HOG pour un piéton ou une silhouette.
+
+25:48.286 --> 25:50.182
+LBP pour la peau ou un matériau.
+
+25:50.442 --> 25:51.773
+Et on peut combiner les deux.
+
+25:52.273 --> 25:56.152
+Dans les deux cas, les mêmes paramètres pour le train et pour le test.
+
+25:56.412 --> 26:00.521
+Sinon, les vecteurs n’ont pas la même longueur, et le modèle ne peut plus rien
+
+26:00.521 --> 26:00.784
+lire.
+
+26:02.150 --> 26:04.604
+Ce tableau répond à beaucoup de questions de cours.
+
+26:04.864 --> 26:07.577
+Mettez en pause, et essayez de le remplir de mémoire.
+
+26:08.077 --> 26:13.101
+L’idée : k-NN fait voter les voisins, le SVM cherche la marge maximale, l’arbre
+
+26:13.101 --> 26:17.044
+pose des questions, et la forêt fait parler beaucoup d’arbres.
+
+26:17.544 --> 26:22.870
+La mise à l’échelle : obligatoire pour k-NN et le SVM, parce qu’ils mesurent des
+
+26:22.870 --> 26:23.535
+distances.
+
+26:23.795 --> 26:25.529
+Inutile pour les arbres et les forêts.
+
+26:26.029 --> 26:27.205
+Quand est-ce qu’ils sur-apprennent ?
+
+26:27.465 --> 26:28.906
+K-NN, quand k est trop petit.
+
+26:29.166 --> 26:31.551
+Le SVM, quand C ou gamma est trop grand.
+
+26:31.811 --> 26:33.210
+L’arbre, quand il est trop profond.
+
+26:33.710 --> 26:38.918
+Et le point faible : k-NN est lent pour prédire, le SVM est délicat à régler,
+
+26:38.918 --> 26:42.976
+l’arbre est instable, et la forêt est difficile à expliquer.
+
+26:44.317 --> 26:45.132
+On récapitule.
+
+26:45.392 --> 26:49.366
+Train pour apprendre, validation pour choisir, test une seule fois.
+
+26:49.626 --> 26:52.889
+Overfitting : excellent sur le train, mauvais ailleurs.
+
+26:53.149 --> 26:54.826
+k-NN : distance, tri, vote.
+
+26:55.086 --> 26:56.172
+Petit k, overfitting.
+
+26:56.672 --> 26:59.515
+SVM : marge maximale, vecteurs de support.
+
+26:59.775 --> 27:01.157
+Grand C, marge étroite.
+
+27:01.417 --> 27:03.239
+Gini : 1 moins la somme des carrés.
+
+27:03.499 --> 27:06.567
+Gain : le parent, moins la moyenne pondérée des enfants.
+
+27:07.067 --> 27:09.040
+Bagging en parallèle, boosting en séquence.
+
+27:09.300 --> 27:16.431
+Bootstrap : 63,2 % vus, 36,8 % Out-of-Bag.
+
+27:16.691 --> 27:19.587
+Random Forest : des variables tirées à chaque nœud.
+
+27:19.847 --> 27:23.296
+HOG pour la forme, 9 directions, des blocs de 36.
+
+27:23.556 --> 27:27.428
+LBP pour la texture : comparer, pondérer, additionner.
+
+27:28.783 --> 27:36.222
+Pour vous entraîner, refaites quatre calculs sans regarder : une distance
+
+27:36.222 --> 27:43.253
+euclidienne, le gain 0,2133, le code LBP 227, et la taille HOG 3 780.
+
+27:43.513 --> 27:45.832
+Puis expliquez l’overfitting à quelqu’un, avec vos mots.
+
+27:46.332 --> 27:49.929
+Si vous y arrivez, vous pouvez entrer à l’examen avec confiance.
+
+27:50.189 --> 27:50.866
+Bon courage.

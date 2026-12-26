@@ -1,0 +1,2260 @@
+WEBVTT
+
+00:00.550 --> 00:01.137
+Bonjour.
+
+00:01.397 --> 00:03.413
+On révise tout le cours d’internet des objets.
+
+00:03.673 --> 00:08.081
+Quatorze modules, beaucoup de noms, mais une seule histoire : le trajet d’une
+
+00:08.081 --> 00:08.482
+mesure.
+
+00:08.742 --> 00:13.346
+Elle naît dans un capteur, elle voyage, elle est analysée, et elle finit par une
+
+00:13.346 --> 00:13.864
+décision.
+
+00:14.364 --> 00:16.414
+On va suivre ce trajet, étape par étape.
+
+00:16.674 --> 00:19.997
+Notre exemple sera une machine d’usine, qui remplit des bouteilles.
+
+00:21.600 --> 00:22.254
+Chapitre un.
+
+00:22.514 --> 00:23.695
+Qu’est-ce qu’un objet connecté ?
+
+00:24.950 --> 00:26.624
+IoT, c’est Internet, plus des choses.
+
+00:26.884 --> 00:31.187
+Un réseau de machines qui se parlent, et des objets physiques équipés de capteurs.
+
+00:31.687 --> 00:32.710
+Prenez un immeuble, la nuit.
+
+00:32.970 --> 00:35.899
+Un capteur mesure la température : 80 degrés.
+
+00:36.159 --> 00:38.014
+C’est le premier temps, Sense, percevoir.
+
+00:38.274 --> 00:39.668
+L’objet compare avec son seuil.
+
+00:39.928 --> 00:40.644
+C’est anormal.
+
+00:40.904 --> 00:41.787
+Process, traiter.
+
+00:42.047 --> 00:43.749
+Il envoie l’alerte au centre de contrôle.
+
+00:44.009 --> 00:45.158
+Connect, transmettre.
+
+00:45.418 --> 00:46.857
+Et le centre ouvre l’arroseur.
+
+00:47.117 --> 00:48.713
+Share and act, partager et agir.
+
+00:49.213 --> 00:51.198
+Retenez ces quatre verbes, dans cet ordre.
+
+00:51.458 --> 00:53.225
+Percevoir, traiter, transmettre, agir.
+
+00:53.485 --> 00:54.503
+Tout le cours tient dedans.
+
+00:55.003 --> 00:56.959
+Un objet connecté a donc quatre composants.
+
+00:57.219 --> 01:01.635
+Des capteurs et des actionneurs, une connectivité, une puissance de calcul, et
+
+01:01.635 --> 01:02.823
+l’échange de données.
+
+01:03.083 --> 01:05.332
+Et pour communiquer, il lui faut une adresse.
+
+01:06.683 --> 01:08.394
+Une question facile, à ne pas rater.
+
+01:08.654 --> 01:10.993
+Le capteur va du monde réel vers l’électricité.
+
+01:11.253 --> 01:13.943
+Il transforme une grandeur physique en signal électrique.
+
+01:14.203 --> 01:15.804
+L’actionneur fait le chemin inverse.
+
+01:16.064 --> 01:19.133
+Il reçoit un signal électrique, et il produit une action.
+
+01:19.633 --> 01:21.573
+Le test : dans quel sens va l’information ?
+
+01:21.833 --> 01:22.911
+Prenez votre téléphone.
+
+01:23.171 --> 01:23.820
+La caméra.
+
+01:24.080 --> 01:26.489
+La lumière entre, un signal sort : capteur.
+
+01:26.749 --> 01:27.352
+Le micro.
+
+01:27.612 --> 01:28.660
+Le son entre : capteur.
+
+01:28.920 --> 01:29.414
+L’écran.
+
+01:29.674 --> 01:32.043
+Le signal entre, la lumière sort : actionneur.
+
+01:32.303 --> 01:33.707
+Le haut-parleur : actionneur.
+
+01:34.207 --> 01:35.964
+Un exemple du cours, la PT100.
+
+01:36.224 --> 01:37.792
+Une sonde de température en platine.
+
+01:38.052 --> 01:39.710
+Elle vaut 100 ohms, à zéro degré.
+
+01:39.970 --> 01:42.442
+Quand il fait plus chaud, sa résistance augmente.
+
+01:42.702 --> 01:46.142
+Le mot est dans le nom : PT pour platine, 100 pour 100 ohms.
+
+01:47.483 --> 01:50.309
+Le capteur donne un signal continu, qui varie sans arrêt.
+
+01:50.569 --> 01:52.931
+Un processeur, lui, ne comprend que des nombres.
+
+01:53.191 --> 01:54.231
+Il faut donc numériser.
+
+01:54.491 --> 01:56.607
+Et numériser, c’est faire deux découpages.
+
+01:57.107 --> 01:59.654
+Le premier est dans le temps : l’échantillonnage.
+
+01:59.914 --> 02:01.128
+Combien de mesures par seconde ?
+
+02:01.388 --> 02:02.886
+Entre deux points, on ne sait rien.
+
+02:03.146 --> 02:05.737
+Si on mesure trop rarement, on peut rater un pic.
+
+02:06.237 --> 02:08.721
+Le second est dans la valeur : la résolution.
+
+02:08.981 --> 02:10.787
+Sur combien de bits écrit-on chaque mesure ?
+
+02:11.047 --> 02:15.470
+Avec dix bits, on a deux puissance dix niveaux, soit 1024.
+
+02:15.730 --> 02:16.284
+Exemple.
+
+02:16.544 --> 02:18.472
+Notre capteur va de zéro à cent degrés.
+
+02:18.732 --> 02:24.387
+Cent, divisé par 1023 intervalles : on distingue environ un dixième de degré.
+
+02:24.887 --> 02:28.695
+Donc, échantillonnage pour le temps, résolution pour la précision.
+
+02:28.955 --> 02:29.880
+Ne les inversez pas.
+
+02:31.217 --> 02:32.307
+L’histoire, en cinq dates.
+
+02:32.567 --> 02:37.598
+Années 1980 : M2M, une machine parle à une machine.
+
+02:37.858 --> 02:39.152
+Années 2000 : Internet.
+
+02:39.412 --> 02:40.633
+2010 : l’IoT.
+
+02:40.893 --> 02:44.646
+2015 : l’IIoT, avec un I de plus, pour industriel.
+
+02:44.906 --> 02:49.304
+Et depuis 2020, l’AIoT : on ajoute l’intelligence artificielle.
+
+02:49.804 --> 02:54.095
+Dans l’AIoT, le cycle devient : apprendre, prédire, recommander, agir.
+
+02:54.355 --> 02:56.225
+La machine ne dit plus seulement, je chauffe.
+
+02:56.485 --> 02:58.139
+Elle dit, je vais tomber en panne jeudi.
+
+02:58.639 --> 03:00.457
+Mais fabriquer un prototype est facile.
+
+03:00.717 --> 03:01.950
+Le déployer est difficile.
+
+03:02.210 --> 03:02.898
+Quatre défis.
+
+03:03.158 --> 03:05.153
+L’échelle : dix objets, puis un million.
+
+03:05.413 --> 03:10.087
+L’interopérabilité : des machines de marques et de protocoles différents doivent se
+
+03:10.087 --> 03:10.706
+comprendre.
+
+03:10.966 --> 03:11.749
+La sécurité.
+
+03:12.009 --> 03:15.318
+Et la latence : répondre vite, même quand le réseau est coupé.
+
+03:15.818 --> 03:16.797
+Gardez ces quatre mots.
+
+03:17.057 --> 03:18.696
+Chaque chapitre qui suit répond à l’un d’eux.
+
+03:20.050 --> 03:20.565
+Question.
+
+03:20.825 --> 03:23.135
+Le haut-parleur d’une enceinte connectée, qu’est-ce que c’est ?
+
+03:28.785 --> 03:30.157
+Réponse B, un actionneur.
+
+03:30.417 --> 03:31.911
+Le signal entre, et le son sort.
+
+03:33.500 --> 03:34.253
+Chapitre deux.
+
+03:34.513 --> 03:35.776
+Comment la mesure quitte l’objet.
+
+03:37.017 --> 03:40.918
+Un site web suppose un ordinateur branché, avec une connexion stable.
+
+03:41.178 --> 03:43.086
+Dans l’IoT, rien de tout cela n’est garanti.
+
+03:43.586 --> 03:46.884
+La connexion est intermittente, avec peu de bande passante.
+
+03:47.144 --> 03:51.957
+L’architecture a plusieurs étages : l’objet, la passerelle, l’edge, puis le cloud.
+
+03:52.217 --> 03:55.246
+On n’a pas quelques clients, mais des milliers, ou des millions.
+
+03:55.506 --> 03:57.007
+Et surtout, l’objet est sur batterie.
+
+03:57.267 --> 03:58.972
+Chaque octet envoyé coûte de l’énergie.
+
+03:59.472 --> 04:01.309
+Un objet peut communiquer de trois façons.
+
+04:01.569 --> 04:03.069
+Directement avec un autre objet.
+
+04:03.329 --> 04:06.505
+Le capteur parle au ventilateur : device to device.
+
+04:06.765 --> 04:11.348
+En passant par une passerelle, qui regroupe et traduit : device to gateway.
+
+04:11.608 --> 04:16.262
+Ou directement avec le cloud, comme un compteur électrique, qui envoie sa
+
+04:16.262 --> 04:18.239
+consommation : device to cloud.
+
+04:19.583 --> 04:20.864
+Comment relie-t-on les objets ?
+
+04:21.124 --> 04:21.823
+Trois dessins.
+
+04:22.083 --> 04:24.142
+Le point à point : deux objets, un lien.
+
+04:24.402 --> 04:26.739
+L’étoile : tout le monde passe par un point d’accès.
+
+04:26.999 --> 04:27.745
+C’est votre Wi-Fi.
+
+04:28.005 --> 04:29.105
+S’il tombe, tout tombe.
+
+04:29.365 --> 04:32.829
+Et le maillage, en anglais mesh : chaque objet relaie les autres.
+
+04:33.089 --> 04:35.718
+Si un nœud tombe, le message prend un autre chemin.
+
+04:36.218 --> 04:38.375
+Ensuite, les protocoles, rangés par couche.
+
+04:38.635 --> 04:40.077
+Physique : on transporte des bits.
+
+04:40.337 --> 04:42.061
+Liaison : les adresses MAC.
+
+04:42.321 --> 04:43.825
+Réseau : les adresses IP.
+
+04:44.085 --> 04:46.987
+Transport : TCP, fiable, ou UDP, rapide.
+
+04:47.247 --> 04:50.531
+Et application : HTTP, MQTT, CoAP.
+
+04:51.031 --> 04:52.166
+Attention à deux erreurs.
+
+04:52.426 --> 04:58.175
+MQTT n’est pas un réseau sans fil : c’est un protocole de la couche application,
+
+04:58.175 --> 04:59.396
+au-dessus de TCP.
+
+04:59.656 --> 05:02.563
+Il peut circuler sur du Wi-Fi, ou sur de la 4G.
+
+05:02.823 --> 05:08.098
+Et CoAP, le petit cousin de HTTP pour les objets contraints, utilise UDP.
+
+05:09.450 --> 05:11.478
+Voici le schéma le plus utile du chapitre.
+
+05:11.738 --> 05:13.026
+Vers la droite, on va plus loin.
+
+05:13.286 --> 05:14.590
+Vers le haut, on va plus vite.
+
+05:15.090 --> 05:17.051
+Le Bluetooth basse énergie, BLE.
+
+05:17.311 --> 05:20.700
+Jusqu’à cent mètres, deux mégabits, très peu d’énergie : une montre.
+
+05:20.960 --> 05:22.684
+Zigbee : lent, mais en maillage.
+
+05:22.944 --> 05:23.904
+La maison connectée.
+
+05:24.164 --> 05:28.739
+Le Wi-Fi : très rapide, environ 25 mètres, et il consomme davantage.
+
+05:29.239 --> 05:30.064
+À droite maintenant.
+
+05:30.324 --> 05:33.510
+LoRaWAN : cinq à dix kilomètres, presque sans énergie.
+
+05:33.770 --> 05:35.772
+Mais au plus cinquante kilobits par seconde.
+
+05:36.032 --> 05:38.182
+On envoie une température, jamais une vidéo.
+
+05:38.442 --> 05:43.728
+NB-IoT : un à dix kilomètres, par l’opérateur mobile, avec dix ans de batterie.
+
+05:43.988 --> 05:47.927
+Et la 4G ou la 5G : loin et vite, mais chère, et gourmande.
+
+05:48.427 --> 05:49.485
+Regardez le résultat.
+
+05:49.745 --> 05:52.206
+Aucune technologie n’a tout : loin, vite, et sobre.
+
+05:52.466 --> 05:55.364
+C’est un compromis, et c’est ce qu’on vous demande de justifier.
+
+05:56.717 --> 05:57.292
+Appliquons.
+
+05:57.552 --> 06:02.473
+Pour chaque cas, posez trois questions : à quelle distance, combien de données, et
+
+06:02.473 --> 06:03.673
+quelle alimentation.
+
+06:04.173 --> 06:07.773
+Des capteurs d’humidité dans un champ, à cinq kilomètres, sur pile.
+
+06:08.033 --> 06:09.577
+Loin, peu de données, pas de prise.
+
+06:09.837 --> 06:10.499
+LoRaWAN.
+
+06:10.759 --> 06:14.784
+NB-IoT est acceptable aussi, si un opérateur couvre le champ.
+
+06:15.284 --> 06:16.588
+Une caméra dans un salon.
+
+06:16.848 --> 06:19.319
+Tout près, beaucoup de données, une prise au mur.
+
+06:19.579 --> 06:20.134
+Wi-Fi.
+
+06:20.634 --> 06:22.041
+Une montre qui parle au téléphone.
+
+06:22.301 --> 06:26.454
+Un mètre, petites données, petite batterie : Bluetooth basse énergie.
+
+06:26.954 --> 06:29.455
+Trente ampoules et interrupteurs, dans une maison.
+
+06:29.715 --> 06:34.573
+Courte distance, presque pas de données, et chacun peut relayer son voisin :
+
+06:34.573 --> 06:35.851
+Zigbee, en maillage.
+
+06:36.351 --> 06:41.049
+Le cours ajoute quatre critères généraux : le coût, la bande passante, la
+
+06:41.049 --> 06:46.325
+consommation d’énergie, et l’infrastructure, c’est-à-dire la sécurité, la latence,
+
+06:46.325 --> 06:48.063
+et le nombre de connexions.
+
+06:49.417 --> 06:49.932
+Question.
+
+06:50.192 --> 06:52.575
+Des capteurs le long d’une rivière, sur huit kilomètres.
+
+06:52.835 --> 06:54.138
+Un nombre par heure, sur pile.
+
+06:54.398 --> 06:55.002
+Que choisit-on ?
+
+07:00.652 --> 07:01.794
+Réponse D, LoRaWAN.
+
+07:02.054 --> 07:05.544
+La 4G irait assez loin, mais elle consommerait beaucoup trop.
+
+07:07.133 --> 07:09.680
+Chapitre trois, le plus important : MQTT.
+
+07:09.940 --> 07:10.552
+Prenez le temps.
+
+07:11.817 --> 07:14.655
+Une usine a 5000 capteurs, et 20 applications.
+
+07:14.915 --> 07:16.783
+Chaque application veut toutes les mesures.
+
+07:17.283 --> 07:20.179
+Première idée : relier chaque capteur à chaque application.
+
+07:20.439 --> 07:22.606
+5000 fois 20 : cent mille liaisons.
+
+07:22.866 --> 07:27.003
+Et le jour où on ajoute une application, il faut modifier 5000 capteurs.
+
+07:27.503 --> 07:29.868
+Deuxième idée : au milieu, un bureau de poste.
+
+07:30.128 --> 07:31.120
+On l’appelle le broker.
+
+07:31.380 --> 07:32.809
+Chacun s’y connecte une seule fois.
+
+07:33.069 --> 07:35.504
+5000 plus 20 : 5020 connexions.
+
+07:36.004 --> 07:38.325
+Celui qui envoie s’appelle le publisher, l’éditeur.
+
+07:38.585 --> 07:40.859
+Celui qui reçoit, le subscriber, l’abonné.
+
+07:41.119 --> 07:42.166
+Et ils ne se connaissent pas.
+
+07:42.426 --> 07:43.904
+Le capteur ne sait pas qui l’écoute.
+
+07:44.164 --> 07:48.171
+C’est le découplage : on ajoute un abonné, sans toucher aux capteurs.
+
+07:48.671 --> 07:49.758
+Retenez l’opération.
+
+07:50.018 --> 07:51.341
+Sans broker, on multiplie.
+
+07:51.601 --> 07:53.064
+Avec un broker, on additionne.
+
+07:54.417 --> 07:55.959
+Regardons une vraie conversation.
+
+07:56.219 --> 07:59.597
+Trois personnages : le capteur, le broker, le téléphone.
+
+08:00.097 --> 08:01.631
+Le capteur se connecte : CONNECT.
+
+08:01.891 --> 08:03.223
+Le broker répond : CONNACK.
+
+08:03.483 --> 08:06.495
+Le téléphone s’abonne au sujet température : SUBSCRIBE.
+
+08:06.755 --> 08:08.737
+Le capteur publie : 38 degrés.
+
+08:08.997 --> 08:12.525
+Le broker cherche les abonnés de ce sujet, et livre au téléphone.
+
+08:13.025 --> 08:16.103
+Maintenant, le capteur publie sur un autre sujet : alerte.
+
+08:16.363 --> 08:17.470
+Que reçoit le téléphone ?
+
+08:17.730 --> 08:18.109
+Rien.
+
+08:18.369 --> 08:20.486
+Il est abonné à température, pas à alerte.
+
+08:20.746 --> 08:21.734
+Le broker filtre.
+
+08:22.234 --> 08:26.348
+Dernier point : et si le téléphone s’abonne trop tard, après la publication ?
+
+08:26.608 --> 08:27.674
+Le message est perdu.
+
+08:27.934 --> 08:29.086
+Le broker ne garde rien.
+
+08:29.346 --> 08:31.246
+Sauf si on publie avec l’option retain.
+
+08:31.506 --> 08:35.818
+Alors le broker conserve le dernier message du sujet, et le donne à chaque nouvel
+
+08:35.818 --> 08:36.191
+abonné.
+
+08:36.691 --> 08:37.699
+Le dernier, pas tous.
+
+08:37.959 --> 08:39.433
+Retain n’est pas un historique.
+
+08:40.783 --> 08:45.354
+Un sujet, en anglais topic, est une adresse à étages, séparés par une barre
+
+08:45.354 --> 08:45.842
+oblique.
+
+08:46.102 --> 08:47.570
+Site, zone, machine, mesure.
+
+08:47.830 --> 08:50.689
+Du plus large au plus précis, comme une adresse postale.
+
+08:51.189 --> 08:54.457
+Pour s’abonner à plusieurs adresses d’un coup, il y a deux jokers.
+
+08:54.717 --> 08:56.896
+Le plus remplace un seul étage, exactement un.
+
+08:57.156 --> 09:00.718
+Ici : la température de la machine 12, dans n’importe quelle zone.
+
+09:00.978 --> 09:02.450
+Le dièse remplace tout ce qui suit.
+
+09:02.710 --> 09:03.751
+On le met toujours à la fin.
+
+09:04.011 --> 09:06.101
+Ici : absolument tout ce qui vient de l’usine 1.
+
+09:06.601 --> 09:07.403
+Deux interdits.
+
+09:07.663 --> 09:09.784
+Un joker sert à s’abonner, jamais à publier.
+
+09:10.044 --> 09:12.213
+On n’envoie pas une lettre à toutes les adresses.
+
+09:12.473 --> 09:14.408
+Et le dièse ne se met jamais au milieu.
+
+09:14.908 --> 09:19.745
+Enfin, les sujets qui commencent par dollar SYS sont réservés aux statistiques du
+
+09:19.745 --> 09:20.163
+broker.
+
+09:21.517 --> 09:23.491
+L’exercice type, tiré du premier TP.
+
+09:23.751 --> 09:24.858
+B1, c’est le bâtiment 1.
+
+09:25.118 --> 09:25.916
+F1, l’étage 1.
+
+09:26.176 --> 09:26.967
+R1, la salle 1.
+
+09:27.227 --> 09:29.022
+Un client est abonné à B1, plus, R1.
+
+09:29.282 --> 09:30.429
+Un autre à B1, dièse.
+
+09:30.689 --> 09:32.227
+Pour chaque publication, qui reçoit ?
+
+09:32.487 --> 09:33.418
+Répondez avant moi.
+
+09:33.918 --> 09:34.659
+B1, F1, R1.
+
+09:34.919 --> 09:35.450
+Les deux.
+
+09:35.710 --> 09:36.506
+B1, F2, R1.
+
+09:36.766 --> 09:39.633
+Le plus accepte n’importe quel étage : les deux aussi.
+
+09:39.893 --> 09:40.502
+B1, F1, R2.
+
+09:40.762 --> 09:42.203
+Le dernier niveau n’est pas R1.
+
+09:42.463 --> 09:44.926
+Le premier client ne reçoit rien, le second reçoit.
+
+09:45.426 --> 09:46.445
+B1, F1, sans salle.
+
+09:46.705 --> 09:47.456
+Il manque un niveau.
+
+09:47.716 --> 09:50.138
+Le plus exige trois niveaux exactement : non.
+
+09:50.398 --> 09:51.030
+Le dièse : oui.
+
+09:51.290 --> 09:52.662
+B2, F1 : autre bâtiment.
+
+09:52.922 --> 09:53.496
+Personne.
+
+09:53.996 --> 09:58.152
+La méthode : comptez d’abord les niveaux, puis comparez-les un par un.
+
+09:58.412 --> 10:02.375
+Et une subtilité : B1, dièse, reçoit aussi le sujet B1 tout seul.
+
+10:02.635 --> 10:04.901
+Le dièse accepte zéro niveau, ou plusieurs.
+
+10:06.250 --> 10:07.808
+Le réseau peut perdre un message.
+
+10:08.068 --> 10:10.612
+MQTT propose trois niveaux de garantie.
+
+10:11.112 --> 10:12.909
+QoS zéro : au plus une fois.
+
+10:13.169 --> 10:14.205
+On envoie, et on oublie.
+
+10:14.465 --> 10:15.599
+Comme une carte postale.
+
+10:15.859 --> 10:16.694
+Elle peut se perdre.
+
+10:16.954 --> 10:18.414
+QoS 1 : au moins une fois.
+
+10:18.674 --> 10:21.287
+Le destinataire accuse réception, avec PUBACK.
+
+10:21.547 --> 10:22.769
+Sans accusé, on renvoie.
+
+10:23.029 --> 10:27.398
+Et voilà le défaut : si c’est l’accusé qui se perd, on renvoie un message déjà
+
+10:27.398 --> 10:27.790
+arrivé.
+
+10:28.050 --> 10:28.567
+Doublon.
+
+10:29.067 --> 10:30.926
+QoS 2 : exactement une fois.
+
+10:31.186 --> 10:31.911
+Quatre étapes.
+
+10:32.171 --> 10:34.110
+PUBLISH, PUBREC, PUBREL, PUBCOMP.
+
+10:34.370 --> 10:36.982
+Aucune perte, aucun doublon, mais c’est le plus lent.
+
+10:37.482 --> 10:38.177
+Que choisir ?
+
+10:38.437 --> 10:40.962
+Une température toutes les cinq secondes : zéro.
+
+10:41.222 --> 10:43.129
+Si on en perd une, la suivante arrive.
+
+10:43.389 --> 10:44.014
+Une alerte : 1.
+
+10:44.274 --> 10:45.899
+La recevoir deux fois n’est pas grave.
+
+10:46.159 --> 10:48.411
+Un paiement, une dose, un arrêt d’urgence : 2.
+
+10:48.911 --> 10:51.805
+La règle d’or : le niveau le plus bas qui suffit au besoin.
+
+10:52.065 --> 10:55.275
+Et le piège : QoS 1 ne veut pas dire une seule fois.
+
+10:55.535 --> 10:56.841
+Cela veut dire au moins une fois.
+
+10:58.183 --> 10:59.861
+En TP, le broker s’appelle Mosquitto.
+
+11:00.121 --> 11:02.896
+Il écoute sur le port 1883.
+
+11:03.156 --> 11:04.268
+Deux commandes suffisent.
+
+11:04.528 --> 11:09.508
+Dans le terminal 2, on s’abonne : mosquitto sub, avec moins t pour le sujet, et
+
+11:09.508 --> 11:11.778
+moins v pour afficher aussi son nom.
+
+11:12.038 --> 11:16.873
+Dans le terminal 1, on publie : mosquitto pub, moins t pour le sujet, et moins m
+
+11:16.873 --> 11:17.840
+pour le message.
+
+11:18.100 --> 11:20.359
+Et le message apparaît dans le terminal 2.
+
+11:20.859 --> 11:21.580
+L’ordre compte.
+
+11:21.840 --> 11:23.274
+On lance toujours l’abonné d’abord.
+
+11:23.534 --> 11:25.619
+Sinon, on ajoute moins r, pour retain.
+
+11:26.119 --> 11:31.620
+Avec moins d, le mode debug, on voit exactement les paquets du cours : CONNECT,
+
+11:31.620 --> 11:34.126
+CONNACK, SUBSCRIBE, SUBACK, PUBLISH.
+
+11:34.626 --> 11:39.330
+Deux ports à connaître par cœur : 1883, en clair.
+
+11:39.590 --> 11:43.151
+8883, avec chiffrement TLS.
+
+11:44.517 --> 11:45.767
+Jusqu’ici, la machine parle.
+
+11:46.027 --> 11:47.148
+Il faut aussi qu’elle écoute.
+
+11:47.408 --> 11:48.357
+C’est le TP 5.
+
+11:48.617 --> 11:49.802
+On utilise trois sujets.
+
+11:50.062 --> 11:52.276
+Télémétrie : la machine envoie ses mesures.
+
+11:52.536 --> 11:53.995
+Commande : on lui envoie des ordres.
+
+11:54.255 --> 11:55.092
+Et ack : elle répond.
+
+11:55.592 --> 11:56.372
+Suivons un ordre.
+
+11:56.632 --> 11:59.311
+L’opérateur publie STOP, avec un numéro de demande.
+
+11:59.571 --> 12:04.009
+La machine le reçoit, vérifie que le message est valide et que la commande existe,
+
+12:04.009 --> 12:04.767
+puis s’arrête.
+
+12:05.027 --> 12:07.331
+Et elle répond : succès, avec le même numéro.
+
+12:07.831 --> 12:08.598
+Pourquoi ce numéro ?
+
+12:08.858 --> 12:11.903
+Parce que MQTT ne relie pas une réponse à une question.
+
+12:12.163 --> 12:16.729
+Si trois ordres partent en même temps, seul le numéro dit quelle réponse va avec
+
+12:16.729 --> 12:17.357
+quel ordre.
+
+12:17.857 --> 12:18.848
+Et ne confondez pas.
+
+12:19.108 --> 12:21.558
+PUBACK dit : le message est arrivé au broker.
+
+12:21.818 --> 12:24.048
+L’accusé du TP dit : l’ordre a été exécuté.
+
+12:25.383 --> 12:28.078
+Un broker sans protection, c’est une usine sans porte.
+
+12:28.338 --> 12:30.995
+N’importe qui peut lire les mesures, ou envoyer STOP.
+
+12:31.255 --> 12:32.738
+Trois piliers, et trois questions.
+
+12:33.238 --> 12:34.175
+L’authentification.
+
+12:34.435 --> 12:34.986
+Qui êtes-vous ?
+
+12:35.246 --> 12:38.629
+Un mot de passe, un certificat X 509, ou un jeton.
+
+12:38.889 --> 12:39.635
+Le chiffrement.
+
+12:39.895 --> 12:41.374
+Quelqu’un peut-il lire le message ?
+
+12:41.634 --> 12:44.918
+Réponse : TLS, version 1.2 ou plus.
+
+12:45.178 --> 12:46.007
+L’autorisation.
+
+12:46.267 --> 12:47.327
+Qu’avez-vous le droit de faire ?
+
+12:47.587 --> 12:49.585
+Une liste de droits par sujet, l’ACL.
+
+12:50.085 --> 12:51.311
+Voyons si vous les distinguez.
+
+12:51.571 --> 12:53.946
+Un espion écoute le Wi-Fi, et lit les mesures.
+
+12:54.206 --> 12:55.007
+Quel pilier manque ?
+
+12:55.267 --> 12:56.013
+Le chiffrement.
+
+12:56.273 --> 12:59.505
+Un inconnu se connecte sans mot de passe : l’authentification.
+
+12:59.765 --> 13:04.425
+La machine 7, bien identifiée, publie de fausses mesures au nom de la machine 8.
+
+13:04.685 --> 13:07.133
+L’authentification a réussi, le chiffrement aussi.
+
+13:07.393 --> 13:08.770
+Ce qui manque, c’est l’autorisation.
+
+13:09.270 --> 13:12.196
+Le principe derrière l’ACL : le moindre privilège.
+
+13:12.456 --> 13:14.883
+Chacun reçoit seulement les droits dont il a besoin.
+
+13:16.217 --> 13:18.691
+Voici ces trois piliers, dans le TP 6.
+
+13:18.951 --> 13:19.733
+D’abord les droits.
+
+13:19.993 --> 13:26.110
+L’utilisateur device MCH007 peut écrire sur sa télémétrie, et lire ses commandes.
+
+13:26.370 --> 13:26.999
+Rien d’autre.
+
+13:27.259 --> 13:30.414
+Le superviseur, lui, peut lire toute l’usine, avec un dièse.
+
+13:30.674 --> 13:31.809
+Il peut lire, pas écrire.
+
+13:32.309 --> 13:34.136
+Ensuite la configuration du broker.
+
+13:34.396 --> 13:40.620
+Le port 8883, avec les trois fichiers du certificat : c’est le chiffrement.
+
+13:40.880 --> 13:45.662
+allow anonymous, false, et le fichier des mots de passe : c’est l’authentification.
+
+13:45.922 --> 13:47.455
+acl file : l’autorisation.
+
+13:47.715 --> 13:48.954
+Trois blocs, trois piliers.
+
+13:49.454 --> 13:50.002
+On teste.
+
+13:50.262 --> 13:52.879
+La machine 7 publie sur le sujet de la machine 8.
+
+13:53.139 --> 13:54.346
+Aucune erreur ne s’affiche.
+
+13:54.606 --> 13:56.717
+Et pourtant, le superviseur ne reçoit rien.
+
+13:56.977 --> 13:58.960
+Le broker a jeté le message en silence.
+
+13:59.220 --> 14:01.388
+Dans son journal, on lit : Denied PUBLISH.
+
+14:01.888 --> 14:06.650
+Donc, pour vérifier une ACL, on regarde ce que reçoit l’abonné, ou le journal du
+
+14:06.650 --> 14:07.067
+broker.
+
+14:07.327 --> 14:07.951
+Pas la commande.
+
+14:09.317 --> 14:09.832
+Question.
+
+14:10.092 --> 14:13.111
+Un ordre ne doit être ni perdu, ni exécuté deux fois.
+
+14:13.371 --> 14:14.315
+Quel niveau de service ?
+
+14:19.965 --> 14:22.708
+Réponse C, QoS 2 : exactement une fois.
+
+14:22.968 --> 14:24.798
+C’est plus lent, mais ici, c’est nécessaire.
+
+14:26.400 --> 14:27.179
+Chapitre quatre.
+
+14:27.439 --> 14:28.540
+La mesure est arrivée.
+
+14:28.800 --> 14:29.471
+Où la traiter ?
+
+14:30.717 --> 14:33.334
+Entre l’objet et le cloud, il y a plusieurs étages.
+
+14:33.594 --> 14:35.037
+Device : l’objet lui-même.
+
+14:35.297 --> 14:37.504
+Mist, la brume : juste à côté du capteur.
+
+14:37.764 --> 14:40.055
+Edge, la bordure : une passerelle, dans l’usine.
+
+14:40.315 --> 14:42.505
+Fog, le brouillard : un centre régional.
+
+14:42.765 --> 14:43.967
+Et le cloud, tout en haut.
+
+14:44.467 --> 14:45.770
+L’image est météorologique.
+
+14:46.030 --> 14:48.181
+La brume est au ras du sol, le nuage est loin.
+
+14:48.441 --> 14:50.099
+Plus on monte, plus on a de puissance.
+
+14:50.359 --> 14:51.640
+Mais plus la réponse est lente.
+
+14:52.140 --> 14:53.541
+Pourquoi ne pas tout envoyer au cloud ?
+
+14:53.801 --> 14:54.489
+Quatre raisons.
+
+14:54.749 --> 14:55.376
+La latence.
+
+14:55.636 --> 14:56.734
+La dépendance à Internet.
+
+14:56.994 --> 14:58.137
+Le coût des transmissions.
+
+14:58.397 --> 14:59.565
+Et la confidentialité.
+
+15:00.065 --> 15:05.767
+L’edge apporte six fonctions : filtrer les données, décider avec un seuil, traduire
+
+15:05.767 --> 15:11.195
+les protocoles, stocker pendant une coupure, garder la machine en sécurité hors
+
+15:11.195 --> 15:13.531
+ligne, et exécuter un modèle d’IA.
+
+15:14.883 --> 15:17.223
+La question d’examen : pour ce traitement, quel étage ?
+
+15:17.483 --> 15:20.405
+L’action est immédiate, sur l’objet lui-même : device.
+
+15:20.665 --> 15:25.003
+Il faut répondre vite, la connexion est peu fiable, ou c’est une question de
+
+15:25.003 --> 15:25.916
+sécurité : edge.
+
+15:26.176 --> 15:31.128
+On compare plusieurs sites, on garde un historique, on entraîne un modèle : cloud.
+
+15:31.628 --> 15:31.994
+À vous.
+
+15:32.254 --> 15:35.577
+Une machine surchauffe, il faut l’arrêter en 50 millisecondes.
+
+15:35.837 --> 15:36.232
+Edge.
+
+15:36.492 --> 15:39.398
+Prévoir les pannes du mois prochain, sur dix usines.
+
+15:39.658 --> 15:40.138
+Cloud.
+
+15:40.398 --> 15:41.768
+Commander les feux d’un carrefour.
+
+15:42.028 --> 15:42.423
+Edge.
+
+15:42.683 --> 15:44.479
+Planifier le trafic de toute la ville.
+
+15:44.739 --> 15:45.218
+Cloud.
+
+15:45.478 --> 15:46.706
+Une alerte cardiaque : edge.
+
+15:46.966 --> 15:48.429
+L’historique du patient : cloud.
+
+15:48.929 --> 15:51.022
+Souvent, la bonne réponse contient les deux.
+
+15:51.282 --> 15:54.689
+Le modèle est entraîné dans le cloud, et il est exécuté à l’edge.
+
+15:54.949 --> 15:56.160
+Cette phrase vaut des points.
+
+15:57.517 --> 15:59.252
+Pas de machine d’usine en salle de TP.
+
+15:59.512 --> 16:00.498
+Alors on la simule.
+
+16:00.758 --> 16:03.359
+MCH-007 remplit des bouteilles.
+
+16:03.619 --> 16:07.767
+Elle a quatre mesures : température, vibration, pression, énergie.
+
+16:08.027 --> 16:10.505
+Et trois actionneurs : moteur, pompe, vanne.
+
+16:11.005 --> 16:15.637
+Son cycle, toutes les cinq secondes : mesurer, traiter, décider, communiquer.
+
+16:15.897 --> 16:17.190
+Son message est en JSON.
+
+16:17.450 --> 16:18.686
+Il répond à quatre questions.
+
+16:18.946 --> 16:19.278
+Qui ?
+
+16:19.538 --> 16:19.837
+Quand ?
+
+16:20.097 --> 16:20.754
+Dans quel état ?
+
+16:21.014 --> 16:21.790
+Et quelles mesures ?
+
+16:22.290 --> 16:29.309
+Première version du simulateur : on tire une température au hasard, entre 70 et 85.
+
+16:29.569 --> 16:30.150
+Regardez.
+
+16:30.410 --> 16:32.393
+Elle saute de dix degrés en cinq secondes.
+
+16:32.653 --> 16:34.051
+Une vraie machine ne fait pas ça.
+
+16:34.311 --> 16:38.572
+Deuxième version : la valeur dérive lentement, et on ajoute un petit bruit.
+
+16:38.832 --> 16:39.497
+C’est crédible.
+
+16:39.997 --> 16:41.561
+Pour l’état, on compare à des seuils.
+
+16:41.821 --> 16:43.354
+80 degrés : warning.
+
+16:43.614 --> 16:44.809
+88 : fault.
+
+16:45.069 --> 16:47.648
+Et on teste toujours le cas le plus grave en premier.
+
+16:47.908 --> 16:51.853
+Sinon, 90 degrés donnerait seulement un avertissement.
+
+16:53.217 --> 16:54.069
+Passons au cloud.
+
+16:54.329 --> 16:58.834
+AWS IoT Core, c’est le broker d’Amazon, avec des services autour.
+
+16:59.094 --> 17:01.495
+Un Thing, c’est votre objet, vu par AWS.
+
+17:01.755 --> 17:04.577
+Le Device Registry : l’annuaire de tous les objets.
+
+17:05.077 --> 17:06.638
+Le Device Shadow, l’ombre de l’objet.
+
+17:06.898 --> 17:08.939
+C’est une fiche qui garde le dernier état connu.
+
+17:09.199 --> 17:09.957
+L’objet est éteint ?
+
+17:10.217 --> 17:13.066
+L’application lit son ombre, et connaît quand même son état.
+
+17:13.326 --> 17:14.981
+Elle peut même y écrire l’état souhaité.
+
+17:15.241 --> 17:16.767
+L’objet l’appliquera à son réveil.
+
+17:17.267 --> 17:19.062
+Le Rule Engine, le moteur de règles.
+
+17:19.322 --> 17:21.603
+Il lit les messages, et les envoie où il faut.
+
+17:21.863 --> 17:27.604
+Avec une phrase en SQL, sans programme : SELECT étoile, FROM, le sujet MQTT.
+
+17:27.864 --> 17:32.385
+La règle a besoin d’un rôle IAM, c’est-à-dire d’une permission, pour écrire dans la
+
+17:32.385 --> 17:32.657
+base.
+
+17:33.157 --> 17:36.038
+Jobs : envoyer une mise à jour à des milliers d’objets.
+
+17:36.298 --> 17:39.962
+Et la sécurité, avec un certificat X 509 par objet.
+
+17:40.462 --> 17:43.317
+La question classique : connaître l’état d’un objet hors ligne ?
+
+17:43.577 --> 17:44.089
+Le Shadow.
+
+17:44.349 --> 17:46.167
+Envoyer les messages vers DynamoDB ?
+
+17:46.427 --> 17:47.390
+Le moteur de règles.
+
+17:48.750 --> 17:49.768
+Où vont les mesures ?
+
+17:50.028 --> 17:53.395
+Dans DynamoDB, une base NoSQL, entièrement gérée.
+
+17:53.655 --> 17:54.844
+On ne voit aucun serveur.
+
+17:55.104 --> 17:57.657
+Une table contient des items, qui ont des attributs.
+
+17:57.917 --> 18:00.411
+Et chaque item peut avoir des attributs différents.
+
+18:00.911 --> 18:02.043
+Ce qui compte, c’est la clé.
+
+18:02.303 --> 18:03.111
+Elle a deux parties.
+
+18:03.371 --> 18:06.505
+La clé de partition : elle décide où la donnée est rangée.
+
+18:06.765 --> 18:08.133
+Ici, l’identifiant de l’objet.
+
+18:08.393 --> 18:11.408
+Et la clé de tri : elle range les données dans l’ordre.
+
+18:11.668 --> 18:12.320
+Ici, la date.
+
+18:12.820 --> 18:17.620
+Grâce à ces deux clés, demander les mesures de cet objet, entre huit heures et neuf
+
+18:17.620 --> 18:18.835
+heures, est immédiat.
+
+18:19.335 --> 18:23.316
+Le piège du TP : deux messages avec le même objet, et la même date.
+
+18:23.576 --> 18:24.339
+C’est la même clé.
+
+18:24.599 --> 18:26.706
+Le second écrase le premier, sans erreur.
+
+18:26.966 --> 18:31.251
+Il faut donc une date assez précise, si l’objet envoie plusieurs mesures par
+
+18:31.251 --> 18:31.702
+seconde.
+
+18:33.050 --> 18:34.551
+Deux façons de traiter les données.
+
+18:34.811 --> 18:38.053
+En flux, stream : chaque donnée est traitée dès qu’elle arrive.
+
+18:38.313 --> 18:41.447
+Comme le contrôle à l’entrée d’un concert : une personne après l’autre.
+
+18:41.707 --> 18:45.184
+En lots, batch : on accumule, puis on traite tout ensemble.
+
+18:45.444 --> 18:48.078
+Comme une machine à laver : on attend qu’elle soit pleine.
+
+18:48.578 --> 18:50.082
+Le flux répond en quelques secondes.
+
+18:50.342 --> 18:53.336
+Mais il doit tourner en permanence, donc il coûte plus cher.
+
+18:53.596 --> 18:56.386
+Le lot demande beaucoup de puissance, mais peu de temps.
+
+18:56.646 --> 18:57.691
+C’est plus économique.
+
+18:58.191 --> 18:59.940
+Une seule question suffit : est-ce urgent ?
+
+19:00.200 --> 19:02.116
+Une alerte de rythme cardiaque : flux.
+
+19:02.376 --> 19:04.539
+Un rapport mensuel de consommation : lots.
+
+19:04.799 --> 19:06.859
+Une fraude sur une carte bancaire : flux.
+
+19:07.119 --> 19:09.262
+Entraîner un modèle sur un an d’historique : lots.
+
+19:09.762 --> 19:13.915
+Côté outils : Kinesis pour les flux, Apache Spark pour les lots.
+
+19:14.175 --> 19:15.500
+Spark calcule en mémoire.
+
+19:15.760 --> 19:19.056
+Le cours annonce jusqu’à cent fois plus rapide que MapReduce.
+
+19:20.417 --> 19:21.773
+Kinesis est un tapis roulant.
+
+19:22.033 --> 19:26.435
+Les données défilent, et plusieurs programmes peuvent regarder le même tapis,
+
+19:26.435 --> 19:27.578
+chacun à son rythme.
+
+19:27.838 --> 19:28.719
+On peut même relire.
+
+19:28.979 --> 19:30.501
+SQS est une file d’attente.
+
+19:30.761 --> 19:31.969
+Un message, un travailleur.
+
+19:32.229 --> 19:33.630
+Une fois traité, il est retiré.
+
+19:34.130 --> 19:36.649
+Temps réel et plusieurs lecteurs : Kinesis.
+
+19:36.909 --> 19:38.778
+Tâches en arrière-plan : SQS.
+
+19:39.038 --> 19:41.854
+Elle peut aussi retarder un message, jusqu’à quinze minutes.
+
+19:42.354 --> 19:45.394
+Un tapis Kinesis est découpé en voies : les shards.
+
+19:45.654 --> 19:50.613
+Un shard accepte 1000 enregistrements par seconde, et un mégaoctet par seconde, en
+
+19:50.613 --> 19:51.158
+écriture.
+
+19:51.658 --> 19:52.412
+Petit calcul.
+
+19:52.672 --> 19:57.802
+4500 capteurs envoient chacun un message par seconde, de 200 octets.
+
+19:58.062 --> 19:58.832
+Combien de shards ?
+
+19:59.092 --> 20:02.724
+En nombre : 4500 sur 1000, soit 4,5.
+
+20:02.984 --> 20:03.696
+Il en faut 5.
+
+20:03.956 --> 20:09.763
+En volume : 4500 fois 200 octets, 0,9 mégaoctet par seconde.
+
+20:10.023 --> 20:10.980
+Un seul suffirait.
+
+20:11.240 --> 20:13.676
+On prend le plus grand des deux : 5 shards.
+
+20:14.176 --> 20:15.096
+Enfin, Firehose.
+
+20:15.356 --> 20:19.356
+Il livre directement vers S3 ou Redshift, sans écrire de code.
+
+20:20.717 --> 20:21.232
+Question.
+
+20:21.492 --> 20:24.778
+Comment connaître l’état d’une lampe hors ligne, avec AWS ?
+
+20:30.428 --> 20:34.651
+Réponse B, le Device Shadow : la fiche d’état, qui reste dans le cloud.
+
+20:36.267 --> 20:37.160
+Chapitre cinq.
+
+20:37.420 --> 20:38.619
+Faire parler les mesures.
+
+20:39.883 --> 20:41.667
+Avant, on écrivait la règle à la main.
+
+20:41.927 --> 20:44.561
+Si la température dépasse 80, alerte.
+
+20:44.821 --> 20:47.130
+Des données, plus une règle, donnent un résultat.
+
+20:47.390 --> 20:49.309
+Le Machine Learning inverse les choses.
+
+20:49.569 --> 20:51.900
+On donne les données, et les résultats passés.
+
+20:52.160 --> 20:53.426
+La machine trouve la règle.
+
+20:53.686 --> 20:54.450
+C’est le modèle.
+
+20:54.950 --> 20:59.670
+La formule du cours : modèle égale algorithme, plus données, plus entraînement.
+
+21:00.170 --> 21:01.222
+Cinq étapes, dans l’ordre.
+
+21:01.482 --> 21:02.013
+Collecter.
+
+21:02.273 --> 21:02.870
+Nettoyer.
+
+21:03.130 --> 21:04.347
+Fabriquer les variables.
+
+21:04.607 --> 21:05.151
+Entraîner.
+
+21:05.411 --> 21:06.007
+Évaluer.
+
+21:06.507 --> 21:09.973
+La troisième étape décide de tout : le feature engineering.
+
+21:10.233 --> 21:12.697
+La température, à elle seule, dit peu de choses.
+
+21:12.957 --> 21:17.797
+Mais sa moyenne sur dix minutes, sa vitesse de montée, l’heure de la journée : là,
+
+21:17.797 --> 21:19.332
+une panne devient visible.
+
+21:19.832 --> 21:20.965
+D’où le principe du cours.
+
+21:21.225 --> 21:26.189
+Un algorithme simple, avec de bonnes variables, bat souvent un algorithme complexe,
+
+21:26.189 --> 21:27.744
+avec de mauvaises données.
+
+21:29.083 --> 21:31.855
+Une seule question sépare tout : a-t-on des étiquettes ?
+
+21:32.115 --> 21:35.963
+C’est-à-dire : sait-on, pour les données passées, s’il y a eu une panne ?
+
+21:36.463 --> 21:38.256
+Oui : apprentissage supervisé.
+
+21:38.516 --> 21:39.436
+Quatre algorithmes.
+
+21:39.696 --> 21:44.098
+La régression logistique : une probabilité, pour une question oui ou non.
+
+21:44.358 --> 21:47.769
+L’arbre de décision : une suite de règles, facile à expliquer.
+
+21:48.029 --> 21:50.328
+Random Forest : beaucoup d’arbres qui votent.
+
+21:50.588 --> 21:51.213
+Plus précis.
+
+21:51.473 --> 21:54.786
+Le SVM : la meilleure frontière entre deux classes.
+
+21:55.286 --> 21:57.251
+Non : apprentissage non supervisé.
+
+21:57.511 --> 21:58.831
+K-means : il fait des groupes.
+
+21:59.091 --> 22:03.634
+DBSCAN : il fait des groupes, et met à part les points isolés, le bruit.
+
+22:03.894 --> 22:07.226
+Isolation Forest : il cherche directement les anomalies.
+
+22:07.726 --> 22:09.198
+Le mot-clé de l’énoncé vous guide.
+
+22:09.458 --> 22:10.692
+Panne encore inconnue, jamais vue ?
+
+22:10.952 --> 22:12.562
+Pas d’étiquettes, donc non supervisé.
+
+22:13.917 --> 22:15.642
+Un détecteur surveille mille machines.
+
+22:15.902 --> 22:17.636
+50 vont vraiment tomber en panne.
+
+22:17.896 --> 22:19.495
+Le modèle lance 60 alertes.
+
+22:19.755 --> 22:21.458
+40 sont justes, 20 sont fausses.
+
+22:21.718 --> 22:22.844
+Et il a manqué 10 pannes.
+
+22:23.344 --> 22:26.506
+La précision : parmi mes alertes, combien sont vraies ?
+
+22:26.766 --> 22:29.437
+40 sur 60 : 67 pour cent.
+
+22:29.697 --> 22:33.032
+Le rappel : parmi les vraies pannes, combien ai-je trouvées ?
+
+22:33.292 --> 22:35.657
+40 sur 50 : 80 pour cent.
+
+22:35.917 --> 22:37.011
+Le F1 combine les deux.
+
+22:37.271 --> 22:38.932
+0,73.
+
+22:39.432 --> 22:41.721
+L’accuracy compte toutes les bonnes réponses.
+
+22:41.981 --> 22:46.045
+40 plus 930, sur mille : 97 pour cent.
+
+22:46.305 --> 22:46.999
+Impressionnant ?
+
+22:47.259 --> 22:51.518
+Un modèle idiot, qui ne donne jamais l’alerte, aurait 95 pour cent.
+
+22:51.778 --> 22:53.121
+Et il ne trouverait aucune panne.
+
+22:53.381 --> 22:55.836
+Quand les pannes sont rares, l’accuracy trompe.
+
+22:56.336 --> 22:57.091
+Comment choisir ?
+
+22:57.351 --> 23:01.630
+Une fausse alerte coûte une visite inutile : c’est la précision qui la mesure.
+
+23:01.890 --> 23:05.025
+Une panne manquée coûte la machine, ou une vie : c’est le rappel.
+
+23:05.285 --> 23:07.899
+Donc, si manquer est grave, on privilégie le rappel.
+
+23:09.250 --> 23:10.431
+Où faire tourner le modèle ?
+
+23:10.691 --> 23:15.153
+Dans le cloud : puissant, mais il faut Internet, et vos données voyagent.
+
+23:15.413 --> 23:20.225
+À l’edge : réponse en millisecondes, données sur place, et cela marche sans réseau.
+
+23:20.725 --> 23:22.190
+TinyML va encore plus loin.
+
+23:22.450 --> 23:24.342
+Le modèle tient dans un microcontrôleur.
+
+23:24.602 --> 23:28.543
+Quelques kilo-octets, moins d’un mégaoctet de mémoire vive, et environ un
+
+23:28.543 --> 23:29.083
+milliwatt.
+
+23:29.583 --> 23:30.956
+Les objectifs sont différents.
+
+23:31.216 --> 23:32.898
+Edge AI cherche surtout la rapidité.
+
+23:33.158 --> 23:35.680
+TinyML cherche surtout l’autonomie de la pile.
+
+23:36.180 --> 23:38.046
+L’exemple du cours : une montre de santé.
+
+23:38.306 --> 23:40.678
+La montre détecte la chute : TinyML.
+
+23:40.938 --> 23:43.803
+Le téléphone analyse les dernières heures : Edge AI.
+
+23:44.063 --> 23:47.165
+Le cloud suit la santé sur des années : Cloud AI.
+
+23:47.425 --> 23:49.185
+Trois niveaux, qui travaillent ensemble.
+
+23:49.685 --> 23:53.386
+Le matériel : les microcontrôleurs, comme l’ESP32.
+
+23:53.646 --> 23:59.980
+Et des puces spécialisées : NPU et TPU pour les réseaux de neurones, GPU pour le
+
+23:59.980 --> 24:02.989
+calcul parallèle, VPU pour les images.
+
+24:04.350 --> 24:06.025
+Un modèle est trop gros pour la puce.
+
+24:06.285 --> 24:07.076
+Quatre techniques.
+
+24:07.336 --> 24:12.005
+La quantization : écrire chaque nombre sur 8 bits, au lieu de 32.
+
+24:12.265 --> 24:15.135
+32 divisé par 8 : quatre fois plus petit.
+
+24:15.395 --> 24:16.947
+C’est moins 75 pour cent.
+
+24:17.447 --> 24:22.330
+L’élagage, pruning : on supprime les connexions inutiles, comme les branches mortes
+
+24:22.330 --> 24:22.977
+d’un arbre.
+
+24:23.237 --> 24:28.302
+La distillation : un grand modèle, le professeur, apprend à un petit, l’élève, à
+
+24:28.302 --> 24:29.505
+répondre comme lui.
+
+24:29.765 --> 24:32.587
+Et une architecture légère dès le départ : MobileNet.
+
+24:33.087 --> 24:36.409
+Au TP 11, on reconnaît quatre gestes avec un accéléromètre.
+
+24:36.669 --> 24:37.831
+Gauche, droite, haut, bas.
+
+24:38.091 --> 24:39.977
+L’arbre obtenu tient en trois comparaisons.
+
+24:40.237 --> 24:40.666
+Trois.
+
+24:40.926 --> 24:42.938
+N’importe quel microcontrôleur peut le faire.
+
+24:43.438 --> 24:46.894
+L’étude de cas du cours : une caméra vérifie le port du casque.
+
+24:47.154 --> 24:52.355
+Après compression, elle répond en moins de cent millisecondes, avec 80 pour cent de
+
+24:52.355 --> 24:53.859
+bande passante en moins.
+
+24:54.119 --> 24:56.378
+Et les images des employés ne quittent pas l’usine.
+
+24:57.717 --> 24:58.232
+Question.
+
+24:58.492 --> 25:04.029
+Un détecteur de gaz : 95 pour cent de précision, 40 pour cent de rappel.
+
+25:04.289 --> 25:05.006
+Qu’en pensez-vous ?
+
+25:10.656 --> 25:11.670
+Réponse B, dangereux.
+
+25:11.930 --> 25:13.354
+Il manque six fuites sur dix.
+
+25:13.614 --> 25:15.609
+Pour la sécurité, c’est le rappel qui compte.
+
+25:17.200 --> 25:18.010
+Dernier chapitre.
+
+25:18.270 --> 25:21.293
+L’IoT à l’échelle d’une entreprise, et surtout, la confiance.
+
+25:22.550 --> 25:24.724
+L’architecture d’entreprise reprend tout ce qu’on a vu.
+
+25:24.984 --> 25:26.213
+Cinq couches, de bas en haut.
+
+25:26.473 --> 25:28.303
+Les dispositifs et leurs protocoles.
+
+25:28.563 --> 25:29.678
+L’edge, qui décide vite.
+
+25:29.938 --> 25:32.382
+Les données : collecte, stockage, gouvernance.
+
+25:32.642 --> 25:33.616
+L’IA et l’analytique.
+
+25:33.876 --> 25:36.983
+Et les applications : tableaux de bord, ERP.
+
+25:37.483 --> 25:40.229
+Prenez une enceinte connectée, et placez ses parties.
+
+25:40.489 --> 25:41.853
+Le micro : dispositif.
+
+25:42.113 --> 25:44.305
+Détecter le mot de réveil, en local : edge.
+
+25:44.565 --> 25:47.117
+Comprendre la phrase : dans le cloud, avec l’IA.
+
+25:47.377 --> 25:50.464
+Et le haut-parleur : un actionneur, donc dispositif.
+
+25:50.964 --> 25:53.728
+Une étude de cas souvent posée : suivre des objets.
+
+25:53.988 --> 25:55.924
+Un camion : GPS, dehors seulement.
+
+25:56.184 --> 25:58.356
+Des palettes dans un entrepôt : Bluetooth.
+
+25:58.616 --> 26:01.819
+Un outil de grande valeur, au centimètre : UWB.
+
+26:02.079 --> 26:04.795
+Le GPS ne marche pas à l’intérieur, retenez-le.
+
+26:06.150 --> 26:09.237
+Un jumeau numérique, c’est la copie vivante d’une machine réelle.
+
+26:09.497 --> 26:10.805
+Vivante, c’est le mot qui compte.
+
+26:11.065 --> 26:14.952
+Les capteurs envoient l’état réel, et la copie se met à jour en temps réel.
+
+26:15.212 --> 26:19.771
+Un plan en trois dimensions, sans données, n’est donc pas un jumeau : c’est une
+
+26:19.771 --> 26:20.291
+maquette.
+
+26:20.791 --> 26:21.567
+À quoi sert-il ?
+
+26:21.827 --> 26:23.257
+À poser des questions sans risque.
+
+26:23.517 --> 26:26.400
+Que se passe-t-il si j’augmente la vitesse de 20 pour cent ?
+
+26:26.660 --> 26:28.831
+On essaie sur la copie, pas sur la machine.
+
+26:29.091 --> 26:30.129
+Puis on agit sur la vraie.
+
+26:30.389 --> 26:31.182
+C’est une boucle.
+
+26:31.682 --> 26:35.601
+Les usages : maintenance prédictive, simulation, optimisation.
+
+26:35.861 --> 26:40.625
+Les chiffres du cours : 20 à 40 pour cent d’arrêts en moins, dans les usines.
+
+26:40.885 --> 26:42.826
+10 à 30 pour cent d’énergie en moins.
+
+26:43.326 --> 26:45.233
+Son risque principal s’appelle la dérive.
+
+26:45.493 --> 26:49.032
+Avec le temps, la machine s’use, et la copie ne lui ressemble plus.
+
+26:49.292 --> 26:53.722
+L’exemple à citer : Virtual Singapore, la copie en trois dimensions d’un pays
+
+26:53.722 --> 26:54.125
+entier.
+
+26:55.483 --> 26:56.836
+Un modèle d’IA peut être attaqué.
+
+26:57.096 --> 26:58.084
+Cinq noms à associer.
+
+26:58.344 --> 27:00.865
+L’empoisonnement : on corrompt les données d’entraînement.
+
+27:01.125 --> 27:02.170
+Le modèle apprend mal.
+
+27:02.430 --> 27:06.454
+L’entrée adverse : le modèle est bon, mais on modifie légèrement ce qu’il voit.
+
+27:06.714 --> 27:08.328
+Un autocollant sur un panneau stop.
+
+27:08.588 --> 27:11.657
+Voyez la différence : l’un agit avant, pendant l’apprentissage.
+
+27:11.917 --> 27:13.531
+L’autre après, pendant l’utilisation.
+
+27:14.031 --> 27:18.258
+Le vol de modèle : on pose des milliers de questions, pour le reconstruire.
+
+27:18.518 --> 27:20.962
+Le deepfake : un faux contenu, pour tromper.
+
+27:21.222 --> 27:24.090
+L’injection de prompt : un ordre caché dans un texte.
+
+27:24.590 --> 27:29.517
+Côté vie privée, le principe s’appelle privacy by design : protéger dès la
+
+27:29.517 --> 27:30.249
+conception.
+
+27:30.509 --> 27:32.736
+Collecter moins, protéger plus, garder peu.
+
+27:32.996 --> 27:35.704
+Et une technique à connaître : l’apprentissage fédéré.
+
+27:35.964 --> 27:37.472
+Le modèle voyage vers les données.
+
+27:37.732 --> 27:39.538
+Les données, elles, restent chez vous.
+
+27:40.038 --> 27:45.543
+Enfin, une IA responsable : équitable, transparente, explicable, respectueuse de la
+
+27:45.543 --> 27:46.273
+vie privée.
+
+27:46.533 --> 27:49.836
+Une organisation en répond, et un humain peut toujours l’arrêter.
+
+27:51.183 --> 27:55.078
+Un médicament passe par l’usine, le transporteur, l’entrepôt, la pharmacie.
+
+27:55.338 --> 27:57.787
+Quatre entreprises, qui ne se font pas confiance.
+
+27:58.047 --> 27:59.019
+Qui tient le registre ?
+
+27:59.519 --> 28:00.011
+Tout le monde.
+
+28:00.271 --> 28:02.321
+La blockchain est un registre partagé.
+
+28:02.581 --> 28:04.539
+Chaque bloc contient l’empreinte du précédent.
+
+28:04.799 --> 28:08.832
+Si quelqu’un modifie une ligne ancienne, son empreinte change, et la chaîne est
+
+28:08.832 --> 28:09.189
+rompue.
+
+28:09.449 --> 28:10.261
+Tout le monde le voit.
+
+28:10.761 --> 28:12.047
+Mais elle est lente et coûteuse.
+
+28:12.307 --> 28:13.240
+On n’y met donc pas tout.
+
+28:13.500 --> 28:15.485
+La règle d’or : sur la chaîne, la confiance.
+
+28:15.745 --> 28:17.068
+Hors de la chaîne, le volume.
+
+28:17.328 --> 28:19.459
+Une température chaque seconde : hors chaîne.
+
+28:19.719 --> 28:22.724
+Le transfert du colis au transporteur : sur la chaîne.
+
+28:22.984 --> 28:26.110
+Une vidéo : hors chaîne, mais son empreinte, sur la chaîne.
+
+28:26.610 --> 28:29.945
+Le smart contract : un programme, inscrit sur la chaîne.
+
+28:30.205 --> 28:35.027
+Si la température dépasse 8 degrés, l’incident est enregistré, et le client est
+
+28:35.027 --> 28:36.553
+prévenu, automatiquement.
+
+28:36.813 --> 28:41.663
+Et la DID, l’identité décentralisée : chaque objet possède son identité, sans
+
+28:41.663 --> 28:43.615
+dépendre d’une autorité unique.
+
+28:44.950 --> 28:46.937
+L’ancienne sécurité ressemblait à un château.
+
+28:47.197 --> 28:50.715
+Un mur autour, et à l’intérieur, on fait confiance à tout le monde.
+
+28:50.975 --> 28:54.190
+Un seul capteur piraté, dans le château, et tout est ouvert.
+
+28:54.690 --> 28:56.064
+Zero Trust change la question.
+
+28:56.324 --> 28:57.820
+On ne demande plus : d’où venez-vous ?
+
+28:58.080 --> 29:00.668
+On demande : qui êtes-vous, et que voulez-vous faire ?
+
+29:00.928 --> 29:01.703
+À chaque demande.
+
+29:02.203 --> 29:03.027
+Cinq principes.
+
+29:03.287 --> 29:05.035
+Ne jamais faire confiance par défaut.
+
+29:05.295 --> 29:06.164
+Toujours vérifier.
+
+29:06.424 --> 29:07.284
+Moindre privilège.
+
+29:07.544 --> 29:11.663
+Supposer que l’attaquant est déjà entré, assume breach, donc limiter ses
+
+29:11.663 --> 29:12.407
+déplacements.
+
+29:12.667 --> 29:13.809
+Et surveiller en continu.
+
+29:14.309 --> 29:15.262
+L’image, c’est l’hôtel.
+
+29:15.522 --> 29:20.149
+Votre carte ouvre votre chambre, pas les autres, et pendant votre séjour seulement.
+
+29:20.409 --> 29:25.441
+C’est exactement une demande d’accès Zero Trust : une identité, un droit limité,
+
+29:25.441 --> 29:28.964
+une durée limitée, et une carte annulable à tout moment.
+
+29:30.317 --> 29:32.308
+Comment un objet prouve-t-il son identité ?
+
+29:32.568 --> 29:34.858
+Avec un certificat, comme une carte d’identité.
+
+29:35.118 --> 29:38.989
+Une autorité, la CA, signe un certificat unique pour chaque objet.
+
+29:39.249 --> 29:39.937
+C’est la PKI.
+
+29:40.437 --> 29:41.636
+Ce certificat a une vie.
+
+29:41.896 --> 29:46.812
+Il est créé en usine, il est utilisé, il est renouvelé avant son expiration, et il
+
+29:46.812 --> 29:49.030
+est révoqué quand l’objet est retiré.
+
+29:49.290 --> 29:50.120
+Une clé perdue ?
+
+29:50.380 --> 29:52.061
+On révoque un objet, pas toute l’usine.
+
+29:52.561 --> 29:55.837
+Les mises à jour arrivent à distance : OTA, over the air.
+
+29:56.097 --> 29:57.354
+Et elles doivent être signées.
+
+29:57.614 --> 30:02.665
+Sinon, un attaquant pourrait installer son propre logiciel, sur tous les objets à
+
+30:02.665 --> 30:03.164
+la fois.
+
+30:03.664 --> 30:05.502
+Les normes, à associer à leur domaine.
+
+30:05.762 --> 30:12.679
+IEC 62443 : l’industrie, avec les niveaux SL1 à SL4.
+
+30:12.939 --> 30:17.915
+ETSI EN 303 645 : les objets grand public.
+
+30:18.175 --> 30:23.551
+ISO 27001 : le management de la sécurité, dans toute l’organisation.
+
+30:23.811 --> 30:26.132
+Le NIST : cinq fonctions, plus la gouvernance.
+
+30:26.392 --> 30:29.588
+OWASP : la liste des dix risques les plus courants.
+
+30:30.088 --> 30:32.610
+Et la défense en profondeur : plusieurs couches.
+
+30:32.870 --> 30:34.737
+Si l’une cède, les autres tiennent encore.
+
+30:36.083 --> 30:36.599
+Question.
+
+30:36.859 --> 30:40.357
+Une température chaque seconde, dans un système avec blockchain.
+
+30:40.617 --> 30:41.274
+Où la ranger ?
+
+30:46.924 --> 30:47.667
+Réponse C.
+
+30:47.927 --> 30:51.385
+Le volume reste hors chaîne, et on inscrit seulement son empreinte.
+
+30:52.750 --> 30:54.222
+On récapitule, en deux fiches.
+
+30:54.482 --> 30:56.250
+Percevoir, traiter, transmettre, agir.
+
+30:56.510 --> 30:58.363
+Capteur : le monde devient un signal.
+
+30:58.623 --> 31:00.641
+Actionneur : le signal devient une action.
+
+31:00.901 --> 31:02.328
+LoRaWAN : loin, sobre, lent.
+
+31:02.588 --> 31:04.061
+Wi-Fi : près, rapide, gourmand.
+
+31:04.561 --> 31:06.910
+Broker : on additionne au lieu de multiplier.
+
+31:07.170 --> 31:08.263
+Plus : un seul niveau.
+
+31:08.523 --> 31:09.473
+Dièse : tout ce qui suit.
+
+31:09.733 --> 31:11.530
+QoS zéro : au plus une fois.
+
+31:11.790 --> 31:12.843
+1 : au moins une fois.
+
+31:13.103 --> 31:14.304
+2 : exactement une fois.
+
+31:14.564 --> 31:19.447
+1883 en clair, 8883 chiffré.
+
+31:19.707 --> 31:22.076
+Authentification, chiffrement, autorisation.
+
+31:23.417 --> 31:24.150
+Seconde fiche.
+
+31:24.410 --> 31:25.880
+Edge : vite, et hors ligne.
+
+31:26.140 --> 31:27.909
+Cloud : historique, et entraînement.
+
+31:28.169 --> 31:29.352
+Shadow : l’état hors ligne.
+
+31:29.612 --> 31:30.882
+Rule Engine : aiguiller.
+
+31:31.142 --> 31:31.595
+Flux : urgent.
+
+31:31.855 --> 31:32.855
+Lots : économique.
+
+31:33.115 --> 31:34.639
+Kinesis : plusieurs lecteurs.
+
+31:34.899 --> 31:36.988
+SQS : une tâche, un travailleur.
+
+31:37.488 --> 31:39.556
+Précision : mes alertes sont-elles vraies ?
+
+31:39.816 --> 31:41.143
+Rappel : ai-je tout trouvé ?
+
+31:41.403 --> 31:44.781
+Quantization, élagage, distillation, architecture légère.
+
+31:45.041 --> 31:46.674
+Jumeau numérique : une copie vivante.
+
+31:46.934 --> 31:48.246
+Sur la chaîne, la confiance.
+
+31:48.506 --> 31:49.536
+Hors chaîne, le volume.
+
+31:49.796 --> 31:53.450
+Zero Trust : ne jamais faire confiance, toujours vérifier.
+
+31:54.783 --> 31:59.718
+Pour vous entraîner, refaites le tableau des jokers, le schéma du QoS 2, et le
+
+31:59.718 --> 32:01.996
+calcul de la précision et du rappel.
+
+32:02.256 --> 32:06.479
+Puis racontez à voix haute le trajet d’une mesure, du capteur jusqu’à la décision.
+
+32:06.979 --> 32:11.307
+Si vous racontez ce trajet sans vous arrêter, vous connaissez le cours.
+
+32:11.567 --> 32:12.244
+Bon courage.

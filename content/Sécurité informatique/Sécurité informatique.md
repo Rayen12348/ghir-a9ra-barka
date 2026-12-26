@@ -11,6 +11,8 @@ ordre: 4
 |---|---|---|---|---|---|---|---|
 | Machine Learning et sécurité (`573103530`) | 1 | 2 | Mixte | 21 h | — | 10,5 h | 31,5 h |
 
+Pour commencer : [[Vidéo - Sécurité informatique, tout le cours expliqué]] (19 min).
+
 ## Plan du cours
 
 1. **Chapitre I — Notions de base de la sécurité informatique** : pourquoi la sécurité, prévention, détection et réaction, intrus, menace, vulnérabilité et attaque, les cinq services de X.800, attaques passives et actives, mécanismes, sécurité dans les couches, modèle de sécurité réseau, gestion du risque, politique de sécurité, exemples d'attaques (rançongiciels, phishing, DDoS, fuite de données)

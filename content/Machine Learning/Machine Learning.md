@@ -11,6 +11,8 @@ ordre: 3
 |---|---|---|---|---|---|---|---|
 | Machine Learning et sécurité (`573103530`) | 1 | 2 | Mixte | 21 h | — | 21 h | 42 h |
 
+Pour commencer : [[Vidéo - Machine Learning, tout le cours expliqué]] (28 min).
+
 ## Le guide complet
 
 [[Machine Learning - Guide complet.pdf]] (48 pages) reprend les cinq supports en mots simples, avec des croquis, des calculs refaits pas à pas et des astuces pour retenir. Puis une méthode pour chaque type de question (p. 29), trois QCM de 20 questions (p. 31, corrigés p. 34), trois examens blancs (p. 37, corrigés p. 42) et une synthèse à relire la veille (p. 47).

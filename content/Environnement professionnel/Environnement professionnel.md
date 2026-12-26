@@ -10,6 +10,8 @@ ordre: 8
 |---|---|---|---|---|---|---|---|
 | Langue et Entreprenariat (`573103550`, transversale) | 1 | 2 | Contrôle continu | 10,5 h | 10,5 h | — | 21 h |
 
+Pour commencer : [[Vidéo - Environnement professionnel, tout le cours expliqué]] (19 min).
+
 Même UE que Entreprenariat et Anglais 5.
 
 ## Plan du cours

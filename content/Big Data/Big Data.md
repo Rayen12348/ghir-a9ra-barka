@@ -13,7 +13,7 @@ ordre: 7
 
 Le cours complet s'intitule **Big Data avec Python** : données à grande échelle avec Hadoop, MapReduce et Spark, NoSQL et Python, avec évaluation des compétences et TP.
 
-Pour commencer : [[Vidéo - Big Data, tout le cours en 7 minutes]].
+Pour commencer : [[Vidéo - Big Data, tout le cours expliqué]] (19 min).
 
 ## Plan du cours
 

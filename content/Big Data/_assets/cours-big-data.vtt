@@ -1,0 +1,1108 @@
+WEBVTT
+
+00:00.550 --> 00:01.137
+Bonjour.
+
+00:01.397 --> 00:06.255
+On révise tout le cours de Big Data, en suivant un seul fil : une machine
+
+00:06.255 --> 00:11.711
+industrielle, la M42, qui chauffe en pleine nuit, et tout ce qu’il faut construire
+
+00:11.711 --> 00:13.042
+pour réagir à temps.
+
+00:13.542 --> 00:14.947
+Les calculs sont ceux du cours.
+
+00:15.207 --> 00:19.373
+Quand je pose une question, mettez la vidéo en pause, et répondez avant moi.
+
+00:20.967 --> 00:21.621
+Chapitre un.
+
+00:21.881 --> 00:24.091
+Le Big Data, ce n’est pas une taille de données.
+
+00:24.351 --> 00:26.618
+C’est un ensemble de contraintes, qu’on doit mesurer.
+
+00:27.883 --> 00:29.320
+Il est 2 h 17 du matin.
+
+00:29.580 --> 00:36.566
+Dans une usine, la machine M42 monte à 87 degrés, et ses vibrations augmentent de
+
+00:36.566 --> 00:36.997
+18 %.
+
+00:37.257 --> 00:39.596
+Il faut une alerte utile en moins de 5 secondes.
+
+00:40.096 --> 00:42.645
+Le cours insiste sur trois mots à ne pas confondre.
+
+00:42.905 --> 00:45.624
+L’anomalie : une valeur s’écarte du comportement attendu.
+
+00:45.884 --> 00:47.699
+L’alerte : on demande une vérification.
+
+00:47.959 --> 00:50.365
+La panne : la machine n’assure plus sa fonction.
+
+00:50.865 --> 00:52.207
+Détecter n’est pas décider.
+
+00:52.467 --> 00:57.366
+L’alerte ne coupe pas la machine : une opératrice regarde le contexte, puis elle
+
+00:57.366 --> 01:00.245
+arrête, elle surveille, ou elle laisse tourner.
+
+01:00.745 --> 01:01.800
+Et attention à la qualité.
+
+01:02.060 --> 01:04.442
+Une mesure absente veut dire que le capteur est muet.
+
+01:04.702 --> 01:06.412
+Une mesure à zéro est peut-être vraie.
+
+01:06.672 --> 01:08.279
+Une mesure en retard est périmée.
+
+01:08.539 --> 01:10.922
+Trois situations, trois réactions différentes.
+
+01:12.283 --> 01:14.628
+Voici le calcul classique du premier chapitre.
+
+01:14.888 --> 01:19.600
+10 000 capteurs envoient 10 messages par seconde, de 500 octets chacun.
+
+01:19.860 --> 01:25.144
+On multiplie : 50 millions d’octets par seconde, donc 50 mégaoctets par seconde.
+
+01:25.644 --> 01:26.466
+Combien par jour ?
+
+01:26.726 --> 01:33.061
+On multiplie par 86 400 secondes : 4,32 téraoctets.
+
+01:33.561 --> 01:37.419
+On garde trente jours : 129,6 téraoctets.
+
+01:37.679 --> 01:43.752
+On conserve trois copies, pour résister aux pannes : 388,8.
+
+01:44.012 --> 01:48.720
+Et on ajoute 25 % de marge : 486 téraoctets.
+
+01:49.220 --> 01:53.343
+Regardez le chemin : on est parti d’un petit message de 500 octets.
+
+01:53.603 --> 01:57.679
+À l’examen, écrivez chaque étape avec son unité, c’est là que se trouvent les
+
+01:57.679 --> 01:58.050
+points.
+
+01:59.383 --> 02:01.318
+Le débit : combien de données par seconde ?
+
+02:01.578 --> 02:04.039
+La latence : combien de temps pour une seule donnée ?
+
+02:04.539 --> 02:05.848
+Imaginez un bus et une moto.
+
+02:06.108 --> 02:08.820
+Le bus transporte cinquante personnes : gros débit.
+
+02:09.080 --> 02:11.556
+Mais la moto arrive la première : faible latence.
+
+02:11.816 --> 02:15.657
+Un système peut avoir un excellent débit, et une très mauvaise latence.
+
+02:16.157 --> 02:20.921
+Pour mesurer la latence, on n’utilise pas la moyenne, mais le percentile 95.
+
+02:21.181 --> 02:24.630
+Prenons vingt alertes, triées de la plus rapide à la plus lente.
+
+02:24.890 --> 02:32.654
+95 % de vingt, cela fait dix-neuf : le p95 est la dix-neuvième valeur, soit 3,8
+
+02:32.654 --> 02:33.538
+secondes.
+
+02:34.038 --> 02:38.192
+La moyenne, elle, n’est que de 1,7 seconde : elle cache les cas lents.
+
+02:38.452 --> 02:44.828
+Notre objectif était un p95 inférieur à 5 secondes : il est tenu, même si une
+
+02:44.828 --> 02:46.981
+alerte a mis 6,5 secondes.
+
+02:48.317 --> 02:52.958
+On a besoin de 486 téraoctets, et notre serveur en a 20.
+
+02:53.218 --> 02:54.036
+Deux solutions.
+
+02:54.536 --> 02:56.696
+Le scale-up : on renforce la même machine.
+
+02:56.956 --> 02:59.744
+Plus de processeurs, plus de mémoire, plus de disques.
+
+03:00.004 --> 03:00.906
+C’est simple à gérer.
+
+03:01.166 --> 03:05.807
+Mais il y a un plafond matériel, et si cette machine tombe, tout tombe : c’est un
+
+03:05.807 --> 03:07.067
+point de panne unique.
+
+03:07.567 --> 03:10.893
+Le scale-out : on ajoute des machines, et on répartit.
+
+03:11.153 --> 03:12.907
+La capacité grandit avec le besoin.
+
+03:13.167 --> 03:17.902
+Le prix à payer : il faut gérer le réseau, la coordination, et les pannes
+
+03:17.902 --> 03:18.615
+partielles.
+
+03:19.115 --> 03:22.049
+Pour M42, il faut survivre à la perte d’un nœud.
+
+03:22.309 --> 03:25.209
+Une machine unique est donc éliminée, même très puissante.
+
+03:25.469 --> 03:30.284
+Retenez la règle : une seule contrainte critique non respectée suffit pour rejeter
+
+03:30.284 --> 03:31.283
+une architecture.
+
+03:32.617 --> 03:35.134
+Une fois qu’on a plusieurs machines, deux opérations.
+
+03:35.394 --> 03:37.572
+Ne les confondez pas, c’est une question garantie.
+
+03:38.072 --> 03:41.734
+Partitionner : chaque nœud reçoit une partie différente des données.
+
+03:41.994 --> 03:43.102
+On partage le volume.
+
+03:43.362 --> 03:46.288
+Répliquer : la même donnée existe sur plusieurs nœuds.
+
+03:46.548 --> 03:47.604
+On résiste aux pannes.
+
+03:48.104 --> 03:49.959
+Et la réplication n’est pas une sauvegarde.
+
+03:50.219 --> 03:55.325
+Si vous supprimez un fichier par erreur, la suppression est répliquée elle aussi,
+
+03:55.325 --> 03:56.712
+sur toutes les copies.
+
+03:57.212 --> 04:00.003
+Dernière notion du chapitre : le batch et le streaming.
+
+04:00.263 --> 04:03.838
+Le batch traite un lot complet, par exemple le bilan de la journée.
+
+04:04.098 --> 04:08.670
+Le streaming traite les événements au fur et à mesure, comme notre alerte en moins
+
+04:08.670 --> 04:09.450
+de 5 secondes.
+
+04:09.710 --> 04:12.796
+Le choix dépend d’une seule chose : le délai acceptable.
+
+04:13.056 --> 04:14.779
+Et un même système peut faire les deux.
+
+04:16.117 --> 04:17.806
+Même calcul, avec d’autres chiffres.
+
+04:18.066 --> 04:21.918
+5 000 capteurs, 20 messages par seconde, 400 octets.
+
+04:22.178 --> 04:26.671
+Combien prévoir pour 7 jours, avec trois copies et 25 % de marge ?
+
+04:35.321 --> 04:38.425
+Réponse C : 90,7 téraoctets.
+
+04:38.685 --> 04:43.739
+Les réponses A et B sont des étapes intermédiaires : c’est le piège habituel, on
+
+04:43.739 --> 04:45.635
+oublie les copies ou la marge.
+
+04:47.233 --> 04:47.986
+Chapitre deux.
+
+04:48.246 --> 04:51.355
+Hadoop répond à trois questions, avec trois composants.
+
+04:51.615 --> 04:55.104
+HDFS stocke, YARN arbitre, MapReduce calcule.
+
+04:55.364 --> 04:56.773
+Commençons par HDFS.
+
+04:58.017 --> 05:00.627
+HDFS est un système de fichiers distribué.
+
+05:00.887 --> 05:04.821
+Il est fait pour de très gros fichiers, qu’on écrit une fois, et qu’on relit de
+
+05:04.821 --> 05:05.618
+nombreuses fois.
+
+05:06.118 --> 05:08.219
+Prenons un fichier de 300 mébioctets.
+
+05:08.479 --> 05:11.127
+HDFS le découpe en blocs de 128.
+
+05:11.387 --> 05:14.764
+Un premier bloc, un deuxième, et le reste : 44.
+
+05:15.024 --> 05:19.807
+Ce dernier bloc n’occupe que 44 sur le disque, il n’est pas complété avec du vide.
+
+05:20.307 --> 05:24.452
+Ensuite, chaque bloc est copié trois fois, sur trois machines différentes.
+
+05:24.712 --> 05:27.169
+C’est le facteur de réplication, 3 par défaut.
+
+05:27.429 --> 05:31.337
+Un fichier de 300 occupe donc 900 au total sur les disques.
+
+05:31.837 --> 05:32.885
+Pourquoi des blocs si grands ?
+
+05:33.145 --> 05:38.197
+Pour deux raisons : moins de blocs à suivre pour le NameNode, et des lectures
+
+05:38.197 --> 05:40.493
+longues et continues, donc rapides.
+
+05:41.850 --> 05:43.206
+Il y a un chef, et des ouvriers.
+
+05:43.466 --> 05:48.237
+Le chef, c’est le NameNode : il connaît les noms des fichiers, et sait sur quelles
+
+05:48.237 --> 05:50.041
+machines se trouve chaque bloc.
+
+05:50.301 --> 05:51.317
+Ce sont les métadonnées.
+
+05:51.577 --> 05:55.812
+Les ouvriers, ce sont les DataNodes : ils stockent réellement les blocs.
+
+05:56.312 --> 05:57.260
+Voyons une lecture.
+
+05:57.520 --> 06:01.009
+Le client demande au NameNode : où sont les blocs de mon fichier ?
+
+06:01.269 --> 06:03.156
+Le NameNode répond avec les adresses.
+
+06:03.416 --> 06:06.848
+Et le client va chercher les blocs directement auprès des DataNodes.
+
+06:07.348 --> 06:11.624
+La phrase à retenir : le NameNode ne voit jamais passer les données.
+
+06:11.884 --> 06:16.461
+Sinon, chaque lecture du cluster passerait par une seule machine, qui deviendrait
+
+06:16.461 --> 06:17.873
+un goulot d’étranglement.
+
+06:19.217 --> 06:22.669
+Pour écrire, le client demande au NameNode de créer le fichier.
+
+06:22.929 --> 06:24.496
+Celui-ci choisit trois DataNodes.
+
+06:24.996 --> 06:27.135
+Le client envoie les données au premier, A.
+
+06:27.395 --> 06:29.048
+A les transmet à B, et B à C.
+
+06:29.308 --> 06:31.186
+On dit que l’écriture se fait en pipeline.
+
+06:31.446 --> 06:36.429
+Puis les confirmations, les acquittements, remontent en sens inverse : C, B, A,
+
+06:36.429 --> 06:36.870
+client.
+
+06:37.370 --> 06:38.128
+Pourquoi ce relais ?
+
+06:38.388 --> 06:40.747
+Parce que le client n’envoie les données qu’une seule fois.
+
+06:41.007 --> 06:42.758
+C’est le cluster qui fabrique les copies.
+
+06:43.258 --> 06:44.626
+Et si B tombe pendant l’écriture ?
+
+06:44.886 --> 06:47.394
+Les paquets non confirmés sont encore chez le client.
+
+06:47.654 --> 06:52.352
+Le pipeline est reconstruit sans B, et la troisième copie sera refaite plus tard.
+
+06:53.717 --> 06:57.705
+Dans un cluster de mille machines, il y a une panne presque tous les jours.
+
+06:57.965 --> 07:00.533
+HDFS considère donc la panne comme normale.
+
+07:01.033 --> 07:06.167
+Toutes les trois secondes, chaque DataNode envoie au NameNode un battement de cœur,
+
+07:06.167 --> 07:08.951
+le heartbeat, qui veut dire : je suis vivant.
+
+07:09.211 --> 07:13.594
+De temps en temps, il envoie aussi la liste de ses blocs : le block report.
+
+07:14.094 --> 07:16.242
+Le nœud 2 s’arrête : plus de heartbeat.
+
+07:16.502 --> 07:18.485
+Le NameNode le déclare indisponible.
+
+07:18.745 --> 07:21.244
+Ses blocs n’ont plus que deux copies au lieu de trois.
+
+07:21.504 --> 07:25.223
+Il demande alors aux autres nœuds de recréer les copies manquantes.
+
+07:25.483 --> 07:28.134
+C’est la re-réplication, et personne n’a rien eu à faire.
+
+07:28.634 --> 07:32.132
+Piège classique : le Secondary NameNode n’est pas un remplaçant.
+
+07:32.392 --> 07:33.485
+Il fusionne des journaux.
+
+07:33.745 --> 07:37.937
+Pour prendre le relais, en haute disponibilité, c’est le Standby NameNode.
+
+07:39.283 --> 07:43.711
+Les commandes ressemblent à celles de Linux, avec hdfs dfs devant, et un tiret.
+
+07:43.971 --> 07:46.266
+mkdir tiret p crée un dossier et ses parents.
+
+07:46.526 --> 07:48.802
+put envoie un fichier local vers HDFS.
+
+07:49.062 --> 07:50.107
+cat affiche son contenu.
+
+07:50.367 --> 07:51.850
+get le récupère sur votre machine.
+
+07:52.110 --> 07:52.938
+rm le supprime.
+
+07:53.438 --> 07:58.591
+Dans le résultat de ls, regardez ce 3, dans la deuxième colonne : ce n’est pas une
+
+07:58.591 --> 08:01.105
+taille, c’est le facteur de réplication.
+
+08:01.605 --> 08:06.656
+Et n’oubliez pas : le dossier data logs dans HDFS n’existe pas sur votre disque.
+
+08:06.916 --> 08:08.183
+Ce sont deux mondes séparés.
+
+08:09.517 --> 08:10.982
+Question du QCM du cours.
+
+08:11.242 --> 08:14.681
+Deux fichiers, de 1 036 et 500 mébioctets.
+
+08:14.941 --> 08:17.950
+Des blocs de 512, et une réplication de 4.
+
+08:18.210 --> 08:19.499
+Combien de réplicas au total ?
+
+08:27.149 --> 08:28.073
+Réponse D, seize.
+
+08:28.333 --> 08:31.542
+Le premier fichier a besoin de trois blocs, le second d’un seul.
+
+08:31.802 --> 08:33.236
+Quatre blocs, fois quatre copies.
+
+08:34.833 --> 08:35.598
+Chapitre trois.
+
+08:35.858 --> 08:37.118
+Les données sont réparties.
+
+08:37.378 --> 08:41.431
+Maintenant, comment calculer dessus, sans tout ramener sur une seule machine ?
+
+08:42.683 --> 08:45.522
+Un bloc de 4 gigaoctets se trouve sur le nœud 3.
+
+08:45.782 --> 08:47.951
+Votre programme pèse 200 kilooctets.
+
+08:48.211 --> 08:49.136
+Que faut-il déplacer ?
+
+08:49.636 --> 08:50.707
+Le programme, évidemment.
+
+08:50.967 --> 08:52.341
+Il est vingt mille fois plus petit.
+
+08:52.601 --> 08:55.644
+Hadoop envoie donc le calcul là où se trouvent les données.
+
+08:55.904 --> 08:57.750
+Ce principe s’appelle la data locality.
+
+08:58.250 --> 09:02.230
+Ensuite, tout est exprimé avec des paires : une clé et une valeur.
+
+09:02.490 --> 09:04.629
+La clé, c’est la question : par quoi je regroupe ?
+
+09:04.889 --> 09:07.013
+La valeur, c’est la mesure : qu’est-ce que j’additionne ?
+
+09:07.513 --> 09:10.587
+Avec les taxis de New York : combien de trajets par zone ?
+
+09:10.847 --> 09:12.414
+La clé est la zone, la valeur est 1.
+
+09:12.674 --> 09:13.654
+Le revenu par zone ?
+
+09:13.914 --> 09:15.959
+Même clé, mais la valeur devient le montant.
+
+09:16.219 --> 09:18.919
+Trouver la bonne clé, c’est déjà la moitié de l’exercice.
+
+09:20.283 --> 09:24.226
+L’exemple qu’il faut savoir dérouler à la main : compter les mots d’un texte.
+
+09:24.486 --> 09:26.521
+Trois lignes en entrée, donc trois mappers.
+
+09:27.021 --> 09:32.216
+Étape Map : chaque mapper lit sa ligne, et pour chaque mot, il émet la paire : mot,
+
+09:32.216 --> 09:32.341
+1.
+
+09:32.601 --> 09:33.643
+Il ne compte pas, il émet.
+
+09:34.143 --> 09:38.962
+Étape Shuffle et Sort : Hadoop regroupe toutes les paires qui ont la même clé, et
+
+09:38.962 --> 09:39.497
+les trie.
+
+09:39.757 --> 09:41.518
+Le mot notre arrive avec quatre fois 1.
+
+09:41.778 --> 09:46.172
+C’est la seule étape où les données traversent le réseau, et donc souvent la plus
+
+09:46.172 --> 09:46.660
+coûteuse.
+
+09:47.160 --> 09:52.353
+Étape Reduce : pour chaque clé, on additionne la liste. notre donne 4, jour donne
+
+09:52.353 --> 09:52.481
+2.
+
+09:52.981 --> 09:54.812
+Vous écrivez seulement Map et Reduce.
+
+09:55.072 --> 09:59.269
+Hadoop s’occupe du découpage, du réseau, du tri, et relance les tâches qui
+
+09:59.269 --> 09:59.779
+échouent.
+
+10:01.117 --> 10:03.970
+Pour réduire le trafic, on peut ajouter un Combiner.
+
+10:04.230 --> 10:08.065
+Un mapper a produit quatre fois la paire zone 132, 1.
+
+10:08.325 --> 10:13.676
+Le Combiner additionne sur place, et n’envoie qu’une seule paire : 132, 4.
+
+10:14.176 --> 10:17.481
+Attention, Hadoop peut l’appeler zéro, une ou plusieurs fois.
+
+10:17.741 --> 10:20.023
+Le résultat doit rester juste dans tous les cas.
+
+10:20.283 --> 10:24.656
+Il convient donc pour une somme, un comptage, un minimum ou un maximum.
+
+10:25.156 --> 10:26.271
+Mais pas pour une moyenne.
+
+10:26.531 --> 10:27.720
+Voici l’exemple du cours.
+
+10:27.980 --> 10:30.946
+Machine A : 10 trajets, 4 kilomètres en moyenne.
+
+10:31.206 --> 10:34.097
+Machine B : 100 trajets, 10 kilomètres en moyenne.
+
+10:34.357 --> 10:37.284
+Si on fait la moyenne des deux moyennes, on trouve 7.
+
+10:37.544 --> 10:40.510
+C’est faux, parce que B compte dix fois plus de trajets.
+
+10:41.010 --> 10:44.086
+La bonne méthode : chaque machine envoie la somme et le nombre.
+
+10:44.346 --> 10:48.886
+40 plus 1 000, divisé par 110 : 9,45 kilomètres.
+
+10:50.250 --> 10:51.478
+Deux objets se ressemblent.
+
+10:51.738 --> 10:54.521
+Le bloc est une unité de stockage : où sont les données ?
+
+10:54.781 --> 10:58.502
+L’InputSplit est une unité de travail : quel morceau donner à un mapper ?
+
+10:58.762 --> 11:00.707
+En général, un split égale une tâche Map.
+
+11:01.207 --> 11:07.334
+Donc pour un fichier de 5 000 mébioctets, avec des splits de 512, on divise et on
+
+11:07.334 --> 11:09.830
+arrondit au-dessus : dix mappers.
+
+11:10.330 --> 11:12.686
+Autre problème : le data skew, le déséquilibre.
+
+11:12.946 --> 11:19.118
+Si 65 % des trajets partent de la même zone, un seul reducer reçoit presque tout.
+
+11:19.378 --> 11:22.034
+Les autres ont fini, et tout le job attend le dernier.
+
+11:22.534 --> 11:28.200
+La réponse s’appelle le salting : on découpe la clé chaude en plusieurs sous-clés,
+
+11:28.200 --> 11:33.796
+aéroport 1, aéroport 2, et ainsi de suite, puis on refait une petite agrégation à
+
+11:33.796 --> 11:34.280
+la fin.
+
+11:35.617 --> 11:36.534
+Dernière pièce : YARN.
+
+11:36.794 --> 11:39.258
+Il ne calcule rien, il distribue les ressources.
+
+11:39.518 --> 11:40.631
+Trois rôles à connaître.
+
+11:41.131 --> 11:45.213
+Le ResourceManager : l’arbitre global, un pour tout le cluster.
+
+11:45.473 --> 11:48.343
+Le NodeManager : l’agent présent sur chaque machine.
+
+11:48.603 --> 11:53.112
+Et l’ApplicationMaster : un par application, il suit ses propres tâches.
+
+11:53.612 --> 11:54.499
+Déroulons un job.
+
+11:54.759 --> 11:57.984
+Un : le client soumet l’application au ResourceManager.
+
+11:58.244 --> 12:00.953
+Deux : celui-ci démarre un ApplicationMaster.
+
+12:01.213 --> 12:04.147
+Trois : l’ApplicationMaster négocie des containers.
+
+12:04.407 --> 12:08.137
+Quatre : il lance les tâches Map puis Reduce, sur les NodeManagers.
+
+12:08.637 --> 12:13.082
+Avant, dans la version 1, un seul composant, le JobTracker, faisait tout.
+
+12:13.342 --> 12:14.588
+YARN a séparé les rôles.
+
+12:14.848 --> 12:19.710
+Et un container YARN n’est pas un container Docker : c’est une réservation de
+
+12:19.710 --> 12:23.056
+mémoire et de processeur, pas un environnement isolé.
+
+12:24.417 --> 12:27.940
+On veut la distance moyenne par zone, en utilisant un Combiner.
+
+12:28.200 --> 12:29.363
+Que doit émettre le mapper ?
+
+12:36.013 --> 12:40.256
+Réponse C : la zone comme clé, et comme valeur, le couple distance, 1.
+
+12:40.516 --> 12:43.342
+On pourra additionner les deux, et diviser à la fin.
+
+12:44.933 --> 12:46.541
+Chapitre quatre : le NoSQL.
+
+12:46.801 --> 12:51.454
+Première règle du cours : on part des données et des requêtes, jamais du nom d’un
+
+12:51.454 --> 12:51.914
+produit.
+
+12:53.150 --> 12:55.481
+Le NoSQL ne remplace pas le SQL.
+
+12:55.741 --> 13:01.227
+Une commande dans une boutique, par exemple, a besoin de garanties fortes, résumées
+
+13:01.227 --> 13:02.945
+par quatre lettres : ACID.
+
+13:03.445 --> 13:06.203
+A, atomicité : tout réussit, ou tout est annulé.
+
+13:06.463 --> 13:08.914
+Si la commande est créée, le stock diminue aussi.
+
+13:09.174 --> 13:10.073
+Jamais l’un sans l’autre.
+
+13:10.333 --> 13:13.658
+C, cohérence : les contraintes de la base restent respectées.
+
+13:13.918 --> 13:17.606
+I, isolation : deux clients en même temps ne se perturbent pas.
+
+13:17.866 --> 13:22.757
+D, durabilité : une fois validé, c’est conservé, même après une coupure de courant.
+
+13:23.257 --> 13:25.507
+Et trois idées fausses qui tombent en QCM.
+
+13:25.767 --> 13:27.870
+NoSQL ne veut pas dire sans schéma.
+
+13:28.130 --> 13:31.341
+Ni sans transactions, puisque MongoDB fait de l’ACID.
+
+13:31.601 --> 13:32.837
+Ni toujours plus rapide.
+
+13:34.183 --> 13:39.023
+Pour choisir une famille, posez-vous la question : comment vais-je lire mes données
+
+13:39.023 --> 13:39.081
+?
+
+13:39.581 --> 13:42.039
+Je connais l’identifiant exact, comme une session web ?
+
+13:42.299 --> 13:43.589
+Clé-valeur, avec Redis.
+
+13:43.849 --> 13:47.414
+Je veux une fiche complète, dont les champs varient d’un objet à l’autre ?
+
+13:47.674 --> 13:49.044
+Document, avec MongoDB.
+
+13:49.544 --> 13:53.319
+J’ai des millions de mesures, et je lis une machine sur une plage de temps ?
+
+13:53.579 --> 13:55.053
+Colonnes larges, avec Cassandra.
+
+13:55.313 --> 13:57.626
+Je cherche des liens, des chemins, des amis d’amis ?
+
+13:57.886 --> 13:59.135
+Graphe, avec Neo4j.
+
+13:59.635 --> 14:02.970
+Chez Cassandra, une ligne est à comprendre : la clé primaire.
+
+14:03.230 --> 14:08.056
+Les parenthèses intérieures forment la clé de partition : quel groupe de données,
+
+14:08.056 --> 14:09.128
+donc quel serveur.
+
+14:09.388 --> 14:13.208
+Ensuite, la clé de clustering : dans quel ordre, à l’intérieur du groupe.
+
+14:13.708 --> 14:18.329
+Et une même application peut utiliser plusieurs bases à la fois : c’est la
+
+14:18.329 --> 14:19.765
+persistance polyglotte.
+
+14:21.117 --> 14:24.152
+CAP fait peur, mais l’exemple du cours est très simple.
+
+14:24.412 --> 14:25.735
+Deux copies d’une base, A et B.
+
+14:25.995 --> 14:27.409
+Le stock vaut 6 sur les deux.
+
+14:27.669 --> 14:29.063
+Le réseau entre elles est coupé.
+
+14:29.563 --> 14:32.046
+Un client achète sur A : le stock passe à 5.
+
+14:32.306 --> 14:33.064
+B ne le sait pas.
+
+14:33.324 --> 14:35.712
+Un deuxième client demande à B : combien en stock ?
+
+14:36.212 --> 14:36.948
+B a deux choix.
+
+14:37.208 --> 14:40.896
+Répondre 6 : il est disponible, mais la réponse est fausse.
+
+14:41.156 --> 14:42.675
+C’est le choix A, availability.
+
+14:42.935 --> 14:45.210
+Ou refuser de répondre : il reste cohérent.
+
+14:45.470 --> 14:46.769
+C’est le choix C, consistency.
+
+14:47.269 --> 14:48.989
+Le P, c’est la coupure réseau elle-même.
+
+14:49.249 --> 14:50.738
+On ne la choisit pas, elle arrive.
+
+14:50.998 --> 14:55.060
+CAP dit donc : pendant une coupure, il faut choisir entre C et A.
+
+14:55.560 --> 14:57.395
+Et on choisit opération par opération.
+
+14:57.655 --> 14:59.322
+Pour un panier, on préfère répondre.
+
+14:59.582 --> 15:04.363
+Pour réserver le dernier article, on préfère la cohérence, sinon on le vend deux
+
+15:04.363 --> 15:04.662
+fois.
+
+15:06.017 --> 15:07.067
+Un exercice du cours.
+
+15:07.327 --> 15:11.360
+Quatre serveurs, chacun capable de traiter 2 000 requêtes par seconde.
+
+15:11.620 --> 15:12.668
+En théorie : 8 000.
+
+15:12.928 --> 15:15.641
+Mais seulement si la charge est parfaitement répartie.
+
+15:16.141 --> 15:19.666
+Supposons que 60 % des accès visent la même partition.
+
+15:19.926 --> 15:22.812
+Ce serveur reçoit 60 % du trafic total.
+
+15:23.072 --> 15:26.352
+Il sature quand 0,6 fois T égale 2 000.
+
+15:26.612 --> 15:30.619
+Donc T vaut environ 3 333 requêtes par seconde.
+
+15:30.879 --> 15:32.955
+Moins de la moitié de la capacité théorique !
+
+15:33.455 --> 15:34.752
+C’est ce qu’on appelle un point chaud.
+
+15:35.012 --> 15:39.960
+La leçon : la clé de partitionnement doit répartir les accès, et pas seulement les
+
+15:39.960 --> 15:40.443
+données.
+
+15:42.033 --> 15:46.835
+Dernier chapitre : MongoDB, avec les commandes que vous devez savoir écrire.
+
+15:48.083 --> 15:52.538
+Dans MongoDB, une base contient des collections, qui contiennent des documents.
+
+15:52.798 --> 15:53.624
+Voici un produit.
+
+15:53.884 --> 15:55.951
+Son identifiant est le champ underscore id.
+
+15:56.211 --> 15:58.845
+Il contient un tableau, et un sous-document, specs.
+
+15:59.345 --> 16:01.708
+Pour lire la mémoire, on écrit specs point ram.
+
+16:01.968 --> 16:07.354
+Et attention au type : l’identifiant 101 en nombre, et 101 entre guillemets, sont
+
+16:07.354 --> 16:09.016
+deux valeurs différentes.
+
+16:09.516 --> 16:10.526
+Comment relier des données ?
+
+16:10.786 --> 16:11.487
+Deux options.
+
+16:11.747 --> 16:14.747
+L’embedding : on range l’information dans le document lui-même.
+
+16:15.007 --> 16:19.509
+Parfait si elle est petite, et toujours lue avec lui, comme les caractéristiques.
+
+16:20.009 --> 16:24.274
+Le referencing : on la met dans une autre collection, avec l’identifiant du
+
+16:24.274 --> 16:24.729
+produit.
+
+16:24.989 --> 16:29.380
+C’est ce qu’il faut pour les avis des clients : la liste peut grandir sans limite.
+
+16:29.640 --> 16:32.345
+Mais MongoDB ne vérifie pas que le produit existe.
+
+16:32.605 --> 16:34.057
+C’est à votre application de le faire.
+
+16:35.417 --> 16:36.633
+find prend deux arguments.
+
+16:36.893 --> 16:42.124
+Le premier, le filtre : la marque Lenovo, et un prix supérieur ou égal à 2 000.
+
+16:42.384 --> 16:45.174
+Deux conditions séparées par une virgule, c’est un ET.
+
+16:45.434 --> 16:48.065
+Le second, la projection : les champs à afficher.
+
+16:48.325 --> 16:51.216
+sort, avec moins 1, trie par ordre décroissant.
+
+16:51.716 --> 16:53.125
+updateOne modifie un document.
+
+16:53.385 --> 16:55.047
+Dollar set remplace la valeur d’un champ.
+
+16:55.307 --> 16:58.107
+Dollar inc ajoute, ou retire si le nombre est négatif.
+
+16:58.607 --> 17:01.368
+Si vous oubliez dollar set, la commande est refusée.
+
+17:01.628 --> 17:06.308
+Et lisez bien la réponse : matchedCount, c’est le nombre de documents trouvés.
+
+17:06.308 --> 17:08.949
+modifiedCount, le nombre réellement changés.
+
+17:09.209 --> 17:14.552
+Si le prix valait déjà 2 999, on obtient 1 et 0.
+
+17:15.052 --> 17:19.845
+deleteOne supprime au maximum un document, deleteMany supprime tous ceux qui
+
+17:19.845 --> 17:20.728
+correspondent.
+
+17:22.083 --> 17:23.862
+Dernier point important : les index.
+
+17:24.122 --> 17:27.414
+Sans index, MongoDB lit tous les documents, un par un.
+
+17:27.674 --> 17:28.573
+C’est le COLLSCAN.
+
+17:28.833 --> 17:34.542
+Sur 300 000 documents, il en examine 300 000, même si seuls 3 000 correspondent.
+
+17:35.042 --> 17:38.647
+Avec un index sur la marque, il va directement aux bonnes entrées.
+
+17:38.907 --> 17:41.958
+C’est l’IXSCAN : 3 000 documents examinés.
+
+17:42.218 --> 17:45.393
+La commande explain vous dit lequel des deux est utilisé.
+
+17:45.893 --> 17:49.401
+Avec un index composé, sur la marque puis le prix, l’ordre compte.
+
+17:49.661 --> 17:52.153
+C’est comme un annuaire trié par nom puis par prénom.
+
+17:52.413 --> 17:53.398
+Chercher par marque : oui.
+
+17:53.658 --> 17:54.560
+Par marque et prix : oui.
+
+17:54.820 --> 17:57.137
+Par prix seul : non, l’index ne sert à rien.
+
+17:57.397 --> 17:58.602
+C’est la règle du préfixe.
+
+17:59.102 --> 18:02.357
+Mais un index prend de la place, et ralentit chaque écriture.
+
+18:02.617 --> 18:03.592
+On n’en met pas partout.
+
+18:04.092 --> 18:05.133
+Enfin, la pagination.
+
+18:05.393 --> 18:08.943
+Page 2, avec dix produits par page : skip 10, limit 10.
+
+18:09.203 --> 18:11.495
+La formule : page moins 1, fois la taille.
+
+18:12.850 --> 18:14.753
+On a un index sur la marque, puis le prix.
+
+18:15.013 --> 18:16.859
+Laquelle de ces requêtes ne peut pas l’utiliser ?
+
+18:24.509 --> 18:25.252
+Réponse C.
+
+18:25.512 --> 18:27.223
+Le prix seul n’est pas le début de l’index.
+
+18:27.483 --> 18:30.465
+C’est comme chercher un prénom dans un annuaire trié par nom.
+
+18:31.817 --> 18:32.632
+On récapitule.
+
+18:32.892 --> 18:36.006
+Le calcul : débit, fois durée, fois copies, fois marge.
+
+18:36.266 --> 18:39.515
+Partitionner partage le volume, répliquer résiste aux pannes.
+
+18:39.775 --> 18:42.994
+Le NameNode a les adresses, les DataNodes ont les données.
+
+18:43.494 --> 18:45.637
+Map émet, Shuffle regroupe, Reduce agrège.
+
+18:45.897 --> 18:46.859
+La clé, c’est la question.
+
+18:47.119 --> 18:50.221
+Combiner pour les sommes, jamais pour une moyenne directe.
+
+18:50.481 --> 18:56.056
+ResourceManager pour le cluster, NodeManager par machine, ApplicationMaster par
+
+18:56.056 --> 18:56.902
+application.
+
+18:57.402 --> 19:01.723
+Redis, MongoDB, Cassandra, Neo4j : on choisit selon la requête.
+
+19:01.983 --> 19:05.352
+CAP : pendant une coupure, répondre ou rester cohérent.
+
+19:05.612 --> 19:08.043
+Et pour un index composé, la règle du préfixe.
+
+19:09.383 --> 19:15.550
+Pour vous entraîner : refaites le calcul des 486 téraoctets, déroulez WordCount sur
+
+19:15.550 --> 19:21.272
+trois lignes de votre choix, et expliquez CAP à voix haute, avec l’exemple du
+
+19:21.272 --> 19:21.717
+stock.
+
+19:21.977 --> 19:23.568
+Si vous y arrivez, vous êtes prêt.
+
+19:24.068 --> 19:26.112
+Bonne révision, et bon courage pour l’examen.

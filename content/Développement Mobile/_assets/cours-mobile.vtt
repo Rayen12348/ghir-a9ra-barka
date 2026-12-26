@@ -1,0 +1,1660 @@
+WEBVTT
+
+00:00.550 --> 00:01.137
+Bonjour.
+
+00:01.397 --> 00:02.609
+On révise React Native.
+
+00:02.869 --> 00:07.577
+Ce film suit les chapitres 2 et 5 du cours, et les deux fiches de révision.
+
+00:07.837 --> 00:10.540
+Les chapitres 1, 3 et 4 n’ont pas été fournis.
+
+00:10.800 --> 00:13.471
+S’ils sont au programme, il faudra les revoir à part.
+
+00:13.971 --> 00:16.219
+L’examen demande de lire du code, et d’en écrire.
+
+00:16.479 --> 00:20.473
+Alors on va lire du code, ligne par ligne, et regarder ce qu’il dessine à l’écran.
+
+00:22.067 --> 00:22.721
+Chapitre un.
+
+00:22.981 --> 00:23.804
+Les briques de base.
+
+00:25.050 --> 00:27.624
+Normalement, une application s’écrit deux fois.
+
+00:27.884 --> 00:29.591
+En Kotlin ou en Java pour Android.
+
+00:29.851 --> 00:31.828
+En Swift ou en Objective-C pour l’iPhone.
+
+00:32.088 --> 00:33.517
+Deux langages, deux équipes.
+
+00:34.017 --> 00:37.522
+Avec React Native, on écrit une seule fois, en JavaScript.
+
+00:37.782 --> 00:41.532
+Et React Native traduit chaque composant en vraie vue du téléphone.
+
+00:41.792 --> 00:44.033
+Sur Android, une View devient un ViewGroup.
+
+00:44.293 --> 00:45.468
+Sur iPhone, un UIView.
+
+00:45.968 --> 00:47.349
+Retenez le mot : vue native.
+
+00:47.609 --> 00:49.287
+Ce n’est pas une page web dans une boîte.
+
+00:49.547 --> 00:51.967
+C’est un vrai bouton, un vrai texte du téléphone.
+
+00:52.227 --> 00:54.103
+Voilà pourquoi l’application a l’air normale.
+
+00:54.603 --> 00:55.846
+La définition à écrire.
+
+00:56.106 --> 01:01.185
+React Native est un framework JavaScript, qui permet de créer des applications
+
+01:01.185 --> 01:03.009
+mobiles natives, avec React.
+
+01:03.269 --> 01:03.789
+Et Expo ?
+
+01:04.049 --> 01:07.696
+C’est l’ensemble d’outils autour : il aide à créer, tester et déployer
+
+01:07.696 --> 01:08.425
+l’application.
+
+01:09.783 --> 01:11.383
+Tout, dans React, est composant.
+
+01:11.643 --> 01:14.599
+Un composant est une fonction, qui renvoie ce qu’il faut afficher.
+
+01:15.099 --> 01:17.001
+On importe Text, un composant fourni.
+
+01:17.261 --> 01:18.716
+On écrit une fonction, Bonjour.
+
+01:18.976 --> 01:21.196
+Son nom commence par une majuscule, toujours.
+
+01:21.456 --> 01:26.914
+Elle renvoie du JSX : quelque chose qui ressemble à du HTML, mais dans du
+
+01:26.914 --> 01:27.736
+JavaScript.
+
+01:27.996 --> 01:29.808
+Et on l’exporte, pour l’utiliser ailleurs.
+
+01:30.308 --> 01:31.647
+Un composant, c’est comme un tampon.
+
+01:31.907 --> 01:34.862
+On le fabrique une fois, et on l’applique autant de fois qu’on veut.
+
+01:35.362 --> 01:39.315
+Dans le JSX, les accolades ouvrent une porte vers JavaScript.
+
+01:39.575 --> 01:43.604
+Entre accolades, on met une variable, un calcul, un appel de fonction.
+
+01:43.864 --> 01:47.004
+Sans accolades, le mot nom s’affiche tel quel : trois lettres.
+
+01:47.264 --> 01:49.313
+Avec les accolades, on affiche la valeur.
+
+01:50.650 --> 01:51.359
+Cinq règles.
+
+01:51.619 --> 01:53.709
+La moitié des erreurs d’examen viennent d’ici.
+
+01:54.209 --> 01:55.901
+Un : du JavaScript entre accolades.
+
+01:56.161 --> 01:58.948
+Deux : tout texte doit être dans un composant Text.
+
+01:59.208 --> 02:01.796
+Un texte nu dans une View fait planter l’application.
+
+02:02.056 --> 02:03.231
+Sur le web, c’était permis.
+
+02:03.491 --> 02:03.915
+Ici, non.
+
+02:04.415 --> 02:06.897
+Trois : un composant renvoie une seule racine.
+
+02:07.157 --> 02:08.376
+Deux éléments côte à côte ?
+
+02:08.636 --> 02:12.776
+On les enveloppe, dans une View, ou dans un fragment : des balises vides.
+
+02:13.276 --> 02:16.085
+Quatre : pour donner un objet, deux paires d’accolades.
+
+02:16.345 --> 02:18.860
+Celles de l’extérieur disent, voici du JavaScript.
+
+02:19.120 --> 02:21.027
+Celles de l’intérieur sont l’objet lui-même.
+
+02:21.527 --> 02:22.768
+Cinq, la plus importante.
+
+02:23.028 --> 02:26.203
+Dans onPress, on donne la fonction, on ne l’appelle pas.
+
+02:26.463 --> 02:30.465
+Avec des parenthèses, la fonction s’exécute tout de suite, pendant l’affichage.
+
+02:30.725 --> 02:34.411
+Si elle change l’état, elle relance l’affichage, qui la rappelle, sans fin.
+
+02:34.671 --> 02:36.632
+Message d’erreur : Too many re-renders.
+
+02:37.983 --> 02:40.798
+Un tampon qui écrit toujours la même chose est peu utile.
+
+02:41.058 --> 02:42.219
+On veut le personnaliser.
+
+02:42.479 --> 02:43.562
+C’est le rôle des props.
+
+02:44.062 --> 02:47.170
+Les props sont des données, envoyées par le parent à l’enfant.
+
+02:47.430 --> 02:49.598
+Le parent écrit : Cat, name égale Maru.
+
+02:49.858 --> 02:51.280
+Comme un attribut HTML.
+
+02:51.540 --> 02:53.406
+L’enfant les reçoit dans un objet, props.
+
+02:53.666 --> 02:54.791
+Il lit props point name.
+
+02:55.291 --> 02:57.454
+Un même composant, trois affichages différents.
+
+02:57.954 --> 02:58.924
+Deux points à retenir.
+
+02:59.184 --> 03:02.529
+Les props descendent : du parent vers l’enfant, jamais l’inverse.
+
+03:02.789 --> 03:04.123
+Et elles sont en lecture seule.
+
+03:04.383 --> 03:05.801
+L’enfant ne peut pas les modifier.
+
+03:06.061 --> 03:07.675
+Ce sont les ingrédients qu’on lui donne.
+
+03:08.175 --> 03:12.967
+On écrit souvent la version courte, avec des accolades dans les paramètres : on
+
+03:12.967 --> 03:14.969
+sort name directement de l’objet.
+
+03:16.317 --> 03:17.270
+Maintenant, un compteur.
+
+03:17.530 --> 03:18.947
+On appuie, le nombre augmente.
+
+03:19.207 --> 03:21.018
+Il faut une mémoire : le state, l’état.
+
+03:21.518 --> 03:23.510
+useState de zéro crée deux choses.
+
+03:23.770 --> 03:26.086
+La valeur, compteur, qui vaut zéro au départ.
+
+03:26.346 --> 03:28.422
+Et la fonction pour la changer, setCompteur.
+
+03:28.682 --> 03:33.805
+Notez les crochets, pas des accolades : on déballe un tableau de deux éléments.
+
+03:34.305 --> 03:35.193
+Suivons un appui.
+
+03:35.453 --> 03:36.645
+Un : l’écran affiche zéro.
+
+03:36.905 --> 03:40.647
+Deux : on appuie. onPress appelle setCompteur, avec un.
+
+03:40.907 --> 03:43.987
+Trois : React relance toute la fonction du composant.
+
+03:44.247 --> 03:45.160
+C’est le nouveau rendu.
+
+03:45.420 --> 03:47.179
+Et cette fois, useState rend un.
+
+03:47.439 --> 03:48.396
+L’écran affiche un.
+
+03:48.896 --> 03:50.812
+Attention : compteur est une constante.
+
+03:51.072 --> 03:52.865
+On n’écrit jamais compteur égale 5.
+
+03:53.125 --> 03:56.766
+Et même si on le pouvait, React ne saurait pas qu’il faut redessiner.
+
+03:57.026 --> 04:00.922
+La règle : pour changer l’écran, on passe toujours par la fonction set.
+
+04:02.283 --> 04:03.845
+La question tombe presque toujours.
+
+04:04.105 --> 04:05.188
+Qui décide de la valeur ?
+
+04:05.448 --> 04:06.507
+Les props : le parent.
+
+04:06.767 --> 04:08.500
+Le state : le composant lui-même.
+
+04:08.760 --> 04:09.619
+Peut-on la modifier ?
+
+04:09.879 --> 04:10.565
+Les props, non.
+
+04:10.825 --> 04:12.251
+Le state, oui, avec le setter.
+
+04:12.511 --> 04:13.329
+À quoi cela sert ?
+
+04:13.589 --> 04:14.688
+Les props configurent.
+
+04:14.948 --> 04:16.367
+Le state retient ce qui change.
+
+04:16.867 --> 04:19.731
+Une image : les props sont les ingrédients qu’on vous donne.
+
+04:19.991 --> 04:22.936
+Le state, c’est votre carnet, où vous notez ce qui se passe.
+
+04:23.436 --> 04:23.803
+À vous.
+
+04:24.063 --> 04:26.424
+Le titre d’un bouton, choisi par l’écran : props.
+
+04:26.684 --> 04:29.595
+Le texte en train d’être tapé dans un champ : state.
+
+04:29.855 --> 04:32.751
+La photo d’un produit, dans une carte de produit : props.
+
+04:33.011 --> 04:34.801
+Un menu, ouvert ou fermé : state.
+
+04:35.301 --> 04:39.545
+Et un piège discret : modifier un tableau d’état avec push ne redessine rien.
+
+04:39.805 --> 04:43.218
+Le tableau reste le même objet, donc React ne voit aucun changement.
+
+04:43.478 --> 04:44.702
+On fabrique un nouveau tableau.
+
+04:46.050 --> 04:47.096
+Les composants fournis.
+
+04:47.356 --> 04:49.183
+Si vous connaissez le web, c’est simple.
+
+04:49.443 --> 04:51.330
+View, le conteneur : c’est la div.
+
+04:51.590 --> 04:52.691
+Text, pour tout texte.
+
+04:52.951 --> 04:54.749
+Image, avec une source, et une taille.
+
+04:55.009 --> 04:58.599
+Sans largeur ni hauteur, une image venue d’Internet est invisible.
+
+04:58.859 --> 04:59.586
+C’est un classique.
+
+05:00.086 --> 05:01.339
+TextInput, la saisie.
+
+05:01.599 --> 05:07.083
+À chaque lettre tapée, onChangeText reçoit le texte, et on le range dans le state.
+
+05:07.343 --> 05:09.884
+Button, simple, mais on ne peut presque pas le styler.
+
+05:10.144 --> 05:13.044
+TouchableOpacity, lui, rend n’importe quoi cliquable.
+
+05:13.304 --> 05:16.038
+On met un Text dedans, et on le décore comme on veut.
+
+05:16.538 --> 05:18.262
+Regardez la saisie, en trois lignes.
+
+05:18.522 --> 05:19.510
+Le champ affiche text.
+
+05:19.770 --> 05:21.655
+À chaque frappe, setText le met à jour.
+
+05:21.915 --> 05:24.829
+Donc le texte est toujours dans la mémoire du composant.
+
+05:26.183 --> 05:28.081
+Deux façons de faire défiler du contenu.
+
+05:28.341 --> 05:29.542
+Regardez la différence.
+
+05:30.042 --> 05:32.313
+ScrollView fabrique tous ses enfants, d’un coup.
+
+05:32.573 --> 05:33.644
+Même ceux qu’on ne voit pas.
+
+05:33.904 --> 05:35.065
+Pour dix éléments, parfait.
+
+05:35.325 --> 05:37.611
+FlatList fabrique seulement ce qui est à l’écran.
+
+05:37.871 --> 05:39.758
+Quand on défile, elle en crée de nouveaux.
+
+05:40.258 --> 05:43.853
+Pour mille produits, ScrollView crée mille cartes au démarrage.
+
+05:44.113 --> 05:45.121
+Le téléphone rame.
+
+05:45.381 --> 05:46.906
+FlatList en crée une dizaine.
+
+05:47.406 --> 05:51.282
+Donc : peu d’éléments, ou des éléments différents : ScrollView.
+
+05:51.542 --> 05:54.103
+Une longue liste d’éléments semblables : FlatList.
+
+05:54.363 --> 05:58.441
+Et SectionList, pour une liste découpée en sections, avec des titres.
+
+05:58.701 --> 06:00.415
+Comme vos contacts, rangés par lettre.
+
+06:01.750 --> 06:03.698
+FlatList a besoin de trois informations.
+
+06:03.958 --> 06:05.788
+Retenez trois lettres : D, R, K.
+
+06:06.048 --> 06:07.037
+D, data : le tableau.
+
+06:07.297 --> 06:07.933
+Quoi afficher.
+
+06:08.193 --> 06:11.198
+R, renderItem : comment dessiner un élément.
+
+06:11.458 --> 06:12.213
+C’est une fonction.
+
+06:12.473 --> 06:15.929
+K, keyExtractor : la clé, l’identité unique de chaque ligne.
+
+06:16.189 --> 06:18.518
+React s’en sert pour savoir quelle ligne a changé.
+
+06:19.018 --> 06:21.000
+Et le piège se trouve dans renderItem.
+
+06:21.260 --> 06:22.965
+Il y a des accolades autour de item.
+
+06:23.225 --> 06:23.635
+Pourquoi ?
+
+06:23.895 --> 06:25.640
+Parce que la fonction ne reçoit pas l’élément.
+
+06:25.900 --> 06:30.075
+Elle reçoit un gros objet, qui contient l’élément, son numéro, et d’autres choses.
+
+06:30.335 --> 06:32.417
+Les accolades sortent item de cette boîte.
+
+06:32.917 --> 06:36.086
+Sans elles, item point nom est vide, et rien ne s’affiche.
+
+06:36.346 --> 06:37.694
+Pas d’erreur, juste un écran vide.
+
+06:37.954 --> 06:42.487
+En option : numColumns pour une grille, et horizontal pour défiler de côté.
+
+06:43.850 --> 06:45.798
+Les données viennent souvent d’un serveur.
+
+06:46.058 --> 06:46.750
+Quand les demander ?
+
+06:47.010 --> 06:50.374
+Pas dans le corps du composant : il est relancé à chaque affichage.
+
+06:50.634 --> 06:51.620
+On demanderait mille fois.
+
+06:51.880 --> 06:53.127
+On utilise useEffect.
+
+06:53.387 --> 06:55.595
+Le code à l’intérieur s’exécute après l’affichage.
+
+06:56.095 --> 06:58.332
+Et ce petit tableau vide, à la fin, change tout.
+
+06:58.592 --> 07:01.067
+Il veut dire : une seule fois, au démarrage.
+
+07:01.327 --> 07:03.563
+Sans lui, l’effet tourne après chaque affichage.
+
+07:03.823 --> 07:06.394
+Il change l’état, qui relance l’affichage, qui relance l’effet.
+
+07:06.654 --> 07:07.442
+Boucle infinie.
+
+07:07.942 --> 07:08.701
+Suivons le temps.
+
+07:08.961 --> 07:11.083
+Un : premier affichage, la liste est vide.
+
+07:11.343 --> 07:13.550
+Deux : l’effet part, fetch interroge le serveur.
+
+07:13.810 --> 07:19.412
+Trois : la réponse arrive, on la transforme avec res point json, et on la range
+
+07:19.412 --> 07:20.404
+avec setUsers.
+
+07:20.664 --> 07:23.054
+Quatre : nouvel affichage, la liste est pleine.
+
+07:23.554 --> 07:25.528
+Retenez l’ordre : d’abord vide, puis pleine.
+
+07:25.788 --> 07:26.512
+C’est normal.
+
+07:27.850 --> 07:28.365
+Question.
+
+07:28.625 --> 07:30.015
+Regardez bien les parenthèses.
+
+07:30.275 --> 07:31.642
+Que se passe-t-il avec ce code ?
+
+07:37.292 --> 07:38.900
+Réponse C, une boucle infinie.
+
+07:39.160 --> 07:42.314
+Il manque la flèche : la fonction est appelée pendant l’affichage.
+
+07:43.900 --> 07:44.653
+Chapitre deux.
+
+07:44.913 --> 07:45.715
+Flexbox.
+
+07:45.975 --> 07:49.510
+Le plus visuel, et le plus facile à gagner, si on suit la méthode.
+
+07:50.750 --> 07:52.563
+Tout composant accepte une prop style.
+
+07:52.823 --> 07:54.168
+C’est un objet JavaScript.
+
+07:54.428 --> 07:56.211
+Trois différences avec le CSS.
+
+07:56.471 --> 07:59.435
+Les noms sont en camelCase : backgroundColor.
+
+07:59.695 --> 08:02.411
+Les nombres n’ont pas d’unité : 30, pas 30 px.
+
+08:02.671 --> 08:04.044
+Et les mots sont entre guillemets.
+
+08:04.544 --> 08:07.292
+On regroupe les styles avec StyleSheet point create.
+
+08:07.792 --> 08:10.110
+On peut donner plusieurs styles, dans un tableau.
+
+08:10.370 --> 08:11.178
+Ils s’additionnent.
+
+08:11.438 --> 08:13.019
+S’il y a un conflit, le dernier gagne.
+
+08:13.279 --> 08:14.530
+Ici, bigBlue, puis red.
+
+08:14.790 --> 08:16.877
+Le texte est grand et gras, grâce à bigBlue.
+
+08:17.137 --> 08:19.159
+Et il est rouge, parce que red vient en dernier.
+
+08:19.659 --> 08:21.386
+On inverse l’ordre : red, puis bigBlue.
+
+08:21.646 --> 08:22.646
+Grand, gras, et bleu.
+
+08:23.146 --> 08:27.349
+Donc, à l’examen, lisez le tableau de gauche à droite, et gardez la dernière
+
+08:27.349 --> 08:27.791
+couleur.
+
+08:29.150 --> 08:30.489
+Trois façons de donner une taille.
+
+08:30.749 --> 08:31.785
+Fixe : width 50.
+
+08:32.045 --> 08:34.025
+En pourcentage du parent, entre guillemets.
+
+08:34.285 --> 08:37.274
+Et flex, qui partage la place disponible entre les frères.
+
+08:37.774 --> 08:38.676
+Un calcul simple.
+
+08:38.936 --> 08:41.702
+Trois frères : flex 1, flex 2, flex 3.
+
+08:41.962 --> 08:43.142
+On additionne : six parts.
+
+08:43.402 --> 08:47.820
+Le premier prend un sixième, le deuxième deux sixièmes, le troisième trois
+
+08:47.820 --> 08:48.357
+sixièmes.
+
+08:48.617 --> 08:53.123
+Si l’écran fait 600 de haut, cela donne 100, 200, et 300.
+
+08:53.623 --> 08:59.261
+Le cas le plus courant : un en-tête de 50, un pied de 50, et le contenu en flex 1.
+
+08:59.521 --> 09:01.041
+D’abord, on retire les tailles fixes.
+
+09:01.301 --> 09:03.223
+600 moins 100, il reste 500.
+
+09:03.483 --> 09:04.417
+Le contenu prend tout.
+
+09:04.917 --> 09:07.086
+Et le piège : le parent doit avoir une taille.
+
+09:07.346 --> 09:10.669
+Sinon, flex partage zéro, et les enfants sont invisibles.
+
+09:10.929 --> 09:13.568
+C’est pourquoi l’écran entier porte presque toujours flex 1.
+
+09:14.917 --> 09:16.849
+Voici l’idée qui débloque tout Flexbox.
+
+09:17.109 --> 09:17.989
+Il y a deux axes.
+
+09:18.249 --> 09:21.807
+L’axe principal : la direction dans laquelle les enfants se rangent.
+
+09:22.067 --> 09:23.982
+Et l’axe transversal, perpendiculaire.
+
+09:24.482 --> 09:26.415
+flexDirection choisit l’axe principal.
+
+09:26.675 --> 09:28.459
+Par défaut, c’est column : de haut en bas.
+
+09:28.719 --> 09:30.586
+Attention, sur le web, le défaut est row.
+
+09:30.846 --> 09:31.765
+Ici, c’est column.
+
+09:32.025 --> 09:33.551
+Un téléphone est plus haut que large.
+
+09:34.051 --> 09:36.290
+Avec row, les enfants vont de gauche à droite.
+
+09:36.550 --> 09:38.323
+Les deux axes échangent leurs rôles.
+
+09:38.823 --> 09:44.416
+Ensuite, deux propriétés, une par axe. justifyContent agit sur l’axe principal.
+
+09:44.416 --> 09:47.107
+alignItems agit sur l’axe transversal.
+
+09:47.607 --> 09:51.531
+L’erreur la plus fréquente, c’est de croire que justifyContent veut dire
+
+09:51.531 --> 09:52.131
+horizontal.
+
+09:52.391 --> 09:52.661
+Non.
+
+09:52.921 --> 09:55.679
+En column, justifyContent agit verticalement.
+
+09:55.939 --> 09:59.769
+Donc, premier réflexe devant un code : je cherche flexDirection.
+
+10:01.117 --> 10:04.494
+justifyContent répond à une question : où mettre le vide ?
+
+10:04.754 --> 10:08.175
+Prenons une rangée de 200, avec trois boîtes de 40.
+
+10:08.435 --> 10:09.816
+Trois fois 40, 120.
+
+10:10.076 --> 10:11.718
+Il reste 80 à répartir.
+
+10:12.218 --> 10:14.022
+flex-start : tout le vide à la fin.
+
+10:14.282 --> 10:14.923
+C’est le défaut.
+
+10:15.183 --> 10:17.081
+center : la moitié de chaque côté.
+
+10:17.341 --> 10:18.264
+40 et 40.
+
+10:18.524 --> 10:20.074
+flex-end : tout le vide au début.
+
+10:20.574 --> 10:21.938
+Les trois suivants se confondent.
+
+10:22.198 --> 10:24.568
+space-between : seulement entre les boîtes.
+
+10:24.828 --> 10:25.561
+Rien aux bords.
+
+10:25.821 --> 10:29.205
+Il y a deux intervalles : 80 sur 2, 40.
+
+10:29.465 --> 10:32.802
+space-around : chaque boîte a le même espace autour d’elle.
+
+10:33.062 --> 10:34.589
+Donc aux bords, c’est la moitié.
+
+10:34.849 --> 10:41.803
+80 sur 6 : 13,3 aux bords, et le double entre les boîtes, 26,7.
+
+10:42.063 --> 10:45.619
+space-evenly : tous les espaces sont égaux, bords compris.
+
+10:45.879 --> 10:48.252
+Quatre espaces : 80 sur 4, 20.
+
+10:48.752 --> 10:49.499
+Between : entre.
+
+10:49.759 --> 10:50.434
+Around : autour.
+
+10:50.694 --> 10:51.695
+Evenly : également.
+
+10:51.955 --> 10:53.151
+L’anglais donne la réponse.
+
+10:54.517 --> 10:56.969
+alignItems place les enfants en travers.
+
+10:57.229 --> 11:01.469
+flex-start, center, flex-end : au début, au milieu, à la fin.
+
+11:01.729 --> 11:05.566
+Et stretch, le défaut : il étire l’enfant, sur toute la largeur de l’axe.
+
+11:06.066 --> 11:08.974
+Mais seulement si l’enfant n’a pas de taille fixée sur cet axe.
+
+11:09.234 --> 11:13.216
+Si vous donnez une hauteur, dans une rangée, stretch ne fait plus rien.
+
+11:13.716 --> 11:17.523
+La question la plus demandée : centrer un élément au milieu de l’écran.
+
+11:17.783 --> 11:23.585
+Trois lignes, à savoir par cœur. flex 1, pour que le parent prenne tout l’écran.
+
+11:23.585 --> 11:28.808
+justifyContent center, sur l’axe principal. alignItems center, sur l’axe
+
+11:28.808 --> 11:29.678
+transversal.
+
+11:29.938 --> 11:34.468
+Si vous oubliez flex 1, l’élément est centré dans une petite boîte, tout en haut.
+
+11:34.968 --> 11:39.462
+Et pour un seul enfant, différent des autres : alignSelf, posé sur l’enfant.
+
+11:40.817 --> 11:43.617
+Le grand classique : on donne le code, vous dessinez.
+
+11:43.877 --> 11:45.217
+Suivez toujours le même ordre.
+
+11:45.717 --> 11:46.921
+Un : la direction. row.
+
+11:47.181 --> 11:48.904
+Donc l’axe principal est horizontal.
+
+11:49.164 --> 11:50.032
+Deux : les tailles.
+
+11:50.292 --> 11:51.680
+A fait 50 sur 50.
+
+11:51.940 --> 11:53.148
+B, 50 sur 100.
+
+11:53.408 --> 11:54.727
+C, 50 sur 50.
+
+11:55.227 --> 11:57.760
+Trois : l’axe principal. space-between.
+
+11:58.020 --> 12:01.468
+300 moins trois fois 50 : il reste 150.
+
+12:01.728 --> 12:04.074
+Deux intervalles, donc 75 chacun.
+
+12:04.334 --> 12:07.943
+A est collé à gauche, C est collé à droite, et B est au milieu.
+
+12:08.443 --> 12:11.593
+Quatre : l’axe transversal. alignItems flex-end.
+
+12:11.853 --> 12:12.931
+En row, il est vertical.
+
+12:13.191 --> 12:14.294
+Donc tout est posé en bas.
+
+12:14.554 --> 12:15.179
+On dessine.
+
+12:15.439 --> 12:19.700
+A en bas à gauche, B au milieu, deux fois plus haut, C en bas à droite.
+
+12:20.200 --> 12:22.810
+Si on supprime flexDirection row, que devient l’écran ?
+
+12:23.070 --> 12:23.890
+Réfléchissez.
+
+12:24.150 --> 12:25.588
+La direction redevient column.
+
+12:25.848 --> 12:28.466
+Les boîtes s’empilent, de haut en bas, collées à droite.
+
+12:28.726 --> 12:32.139
+Hauteur totale : 50, 100 et 50, soit 200.
+
+12:32.399 --> 12:33.440
+Il ne reste aucun vide.
+
+12:34.783 --> 12:35.965
+Que faire quand cela dépasse ?
+
+12:36.225 --> 12:39.368
+flexWrap, par défaut, vaut nowrap : une seule ligne.
+
+12:39.628 --> 12:41.952
+Avec wrap, ceux qui dépassent vont à la ligne.
+
+12:42.212 --> 12:44.285
+Alors alignContent répartit les lignes.
+
+12:44.545 --> 12:45.931
+S’il n’y a qu’une ligne, il ne fait rien.
+
+12:46.191 --> 12:47.514
+Question piège, très fréquente.
+
+12:48.014 --> 12:51.352
+gap met un espace entre les éléments, jamais sur les bords.
+
+12:51.852 --> 12:52.893
+Maintenant, flexGrow.
+
+12:53.153 --> 12:54.241
+Il partage le vide restant.
+
+12:54.501 --> 12:55.723
+Un conteneur de 400.
+
+12:55.983 --> 12:58.209
+Trois enfants : 100, 50 et 50.
+
+12:58.469 --> 13:01.889
+Il reste 200. flexGrow : zéro, un, et trois.
+
+13:02.149 --> 13:03.283
+Quatre parts, de 50.
+
+13:03.543 --> 13:04.578
+Le premier reste à 100.
+
+13:04.838 --> 13:06.358
+Le deuxième gagne une part : 100.
+
+13:06.618 --> 13:10.981
+Le troisième gagne trois parts : 50 plus 150, 200.
+
+13:11.241 --> 13:15.100
+On vérifie : 100, 100 et 200, cela fait bien 400.
+
+13:15.600 --> 13:18.829
+flexShrink fait le contraire : il répartit ce qui déborde.
+
+13:19.089 --> 13:23.944
+Dans React Native, son défaut est zéro. flexBasis, c’est la taille de départ.
+
+13:25.283 --> 13:26.903
+Dernière propriété : position.
+
+13:27.163 --> 13:28.197
+relative, le défaut.
+
+13:28.457 --> 13:30.504
+L’élément est placé normalement, puis décalé.
+
+13:30.764 --> 13:34.409
+Et ses frères ne bougent pas : sa place d’origine reste réservée.
+
+13:34.909 --> 13:36.770
+absolute : l’élément sort du flux.
+
+13:37.030 --> 13:38.951
+Les autres se rangent comme s’il n’existait pas.
+
+13:39.211 --> 13:42.647
+Regardez : B est en absolute, donc C remonte juste après A.
+
+13:42.907 --> 13:45.442
+Et B se place où l’on veut, par-dessus les autres.
+
+13:45.942 --> 13:46.760
+À quoi cela sert ?
+
+13:47.020 --> 13:52.118
+Le bouton rond, en bas à droite, au-dessus d’une liste. position absolute, right
+
+13:52.118 --> 13:53.010
+20, bottom 20.
+
+13:53.270 --> 13:57.892
+Pour un cercle : une largeur et une hauteur de 60, et borderRadius 30.
+
+13:58.152 --> 13:58.769
+La moitié.
+
+13:59.269 --> 14:02.444
+La référence d’un absolute, c’est l’ancêtre positionné le plus proche.
+
+14:02.704 --> 14:04.034
+Souvent, simplement le parent.
+
+14:05.383 --> 14:06.322
+L’inverse, maintenant.
+
+14:06.582 --> 14:08.794
+On vous montre l’écran, vous écrivez les styles.
+
+14:09.054 --> 14:10.665
+La méthode : couper l’écran en bandes.
+
+14:10.925 --> 14:11.490
+Ici, trois.
+
+14:11.750 --> 14:14.808
+Un en-tête, un contenu, et une barre avec trois boutons.
+
+14:15.308 --> 14:17.457
+L’en-tête : une taille fixe, height 50.
+
+14:17.717 --> 14:19.816
+Le contenu : tout ce qui reste. flex 1.
+
+14:20.076 --> 14:21.591
+La barre : height 50 aussi.
+
+14:21.851 --> 14:23.226
+Et ses boutons sont côte à côte.
+
+14:23.486 --> 14:24.740
+Côte à côte, cela veut dire row.
+
+14:25.000 --> 14:26.742
+Espacés : space-around.
+
+14:27.002 --> 14:29.713
+Centrés en hauteur : alignItems center.
+
+14:30.213 --> 14:31.511
+Et l’écran entier : flex 1.
+
+14:31.771 --> 14:32.881
+Sinon, rien ne s’étire.
+
+14:33.381 --> 14:34.863
+Apprenez ce petit dictionnaire.
+
+14:35.123 --> 14:36.240
+Tout le reste : flex 1.
+
+14:36.500 --> 14:37.117
+Côte à côte : row.
+
+14:37.377 --> 14:39.100
+Au milieu : center, deux fois.
+
+14:39.360 --> 14:41.601
+Par-dessus, dans un coin : absolute.
+
+14:41.861 --> 14:45.190
+Avec ces quatre phrases, vous écrivez presque tous les écrans.
+
+14:46.550 --> 14:47.065
+Question.
+
+14:47.325 --> 14:50.424
+Pas de flexDirection, et justifyContent center.
+
+14:50.684 --> 14:51.530
+Où sont les enfants ?
+
+14:57.180 --> 14:58.816
+Réponse B, centrés verticalement.
+
+14:59.076 --> 15:01.824
+Le défaut est column : l’axe principal est vertical.
+
+15:03.433 --> 15:04.461
+Chapitre trois, court.
+
+15:04.721 --> 15:05.788
+Passer d’un écran à l’autre.
+
+15:07.050 --> 15:08.732
+Une application a plusieurs écrans.
+
+15:08.992 --> 15:14.423
+React Navigation les gère, sous trois formes : la pile, les onglets, et le menu
+
+15:14.423 --> 15:14.973
+latéral.
+
+15:15.233 --> 15:16.299
+À l’examen, c’est la pile.
+
+15:16.799 --> 15:18.039
+Pensez à une pile d’assiettes.
+
+15:18.299 --> 15:19.591
+Au départ, une seule : Home.
+
+15:19.851 --> 15:20.997
+On voit celle du dessus.
+
+15:21.257 --> 15:23.906
+navigate vers Details : on pose une assiette.
+
+15:24.166 --> 15:25.193
+On voit Details.
+
+15:25.453 --> 15:26.729
+Home est toujours là, en dessous.
+
+15:26.989 --> 15:28.931
+goBack : on retire l’assiette du dessus.
+
+15:29.191 --> 15:30.937
+On retrouve Home, comme on l’avait laissé.
+
+15:31.437 --> 15:32.690
+Dans le code, trois pièces.
+
+15:32.950 --> 15:36.981
+NavigationContainer enveloppe tout, une seule fois dans l’application.
+
+15:37.241 --> 15:39.392
+Stack point Navigator contient les écrans.
+
+15:39.652 --> 15:41.085
+Le premier est l’écran de départ.
+
+15:41.345 --> 15:45.290
+Et Stack point Screen déclare un écran : un nom, et un composant.
+
+15:46.650 --> 15:49.348
+On appuie sur un utilisateur, et sa fiche s’ouvre.
+
+15:49.608 --> 15:51.001
+Il faut transmettre son numéro.
+
+15:51.261 --> 15:55.481
+On l’envoie en deuxième argument de navigate : un objet, userId, 4.
+
+15:55.741 --> 15:57.762
+L’autre écran le lit dans route point params.
+
+15:58.262 --> 16:03.352
+Deux mots à ne pas mélanger. navigation, c’est la voiture : elle va quelque part.
+
+16:03.352 --> 16:06.117
+route, c’est la valise : ce qu’on a emporté.
+
+16:06.617 --> 16:11.030
+Et si on ouvre l’écran sans paramètre ? route point params est undefined.
+
+16:11.290 --> 16:13.009
+Lire dedans fait planter l’application.
+
+16:13.269 --> 16:14.887
+On ajoute un point d’interrogation.
+
+16:15.147 --> 16:17.085
+Cela signifie : si cela existe, lis.
+
+16:17.345 --> 16:19.558
+Sinon, rendez undefined, sans planter.
+
+16:20.058 --> 16:23.385
+Pour renvoyer une valeur en arrière : goBack ne transporte rien.
+
+16:23.645 --> 16:27.486
+La fiche du cours envoie donc une fonction, onReturn, en paramètre.
+
+16:27.746 --> 16:29.457
+L’écran suivant l’appelle avant de partir.
+
+16:29.717 --> 16:32.861
+En pratique, React Navigation affiche un avertissement.
+
+16:33.121 --> 16:35.593
+On préfère donc partager la valeur avec Redux.
+
+16:35.853 --> 16:36.914
+C’est le chapitre suivant.
+
+16:38.500 --> 16:39.279
+Chapitre quatre.
+
+16:39.539 --> 16:40.195
+Redux.
+
+16:40.455 --> 16:41.756
+Beaucoup le trouvent difficile.
+
+16:42.016 --> 16:43.223
+C’est une histoire de banque.
+
+16:44.483 --> 16:45.461
+Imaginez un panier.
+
+16:45.721 --> 16:47.183
+La liste des produits l’utilise.
+
+16:47.443 --> 16:48.533
+La page du panier aussi.
+
+16:48.793 --> 16:50.462
+Et le menu affiche le nombre d’articles.
+
+16:50.722 --> 16:55.298
+Sans Redux, il faut faire passer le panier par les props, d’étage en étage, à
+
+16:55.298 --> 16:58.092
+travers des composants qui n’en ont pas besoin.
+
+16:58.592 --> 17:01.070
+Avec Redux, il y a un seul endroit, le store.
+
+17:01.330 --> 17:02.803
+Chaque écran s’y sert directement.
+
+17:03.303 --> 17:04.075
+La définition.
+
+17:04.335 --> 17:08.769
+Redux est un conteneur d’état global, qui permet de gérer des données partagées
+
+17:08.769 --> 17:10.172
+dans toute l’application.
+
+17:10.672 --> 17:12.456
+Trois principes, à savoir par cœur.
+
+17:12.716 --> 17:13.865
+Un : un store unique.
+
+17:14.125 --> 17:15.482
+Deux : un état en lecture seule.
+
+17:15.742 --> 17:17.302
+On ne le modifie jamais directement.
+
+17:17.562 --> 17:20.834
+Trois : les modifications passent par un reducer.
+
+17:21.334 --> 17:22.412
+Et useState, alors ?
+
+17:22.672 --> 17:27.018
+Il reste utile, pour ce qui ne concerne qu’un seul écran, comme un texte en cours
+
+17:27.018 --> 17:27.554
+de saisie.
+
+17:27.814 --> 17:30.578
+Redux, c’est pour ce que plusieurs écrans partagent.
+
+17:31.917 --> 17:32.961
+Votre argent est au coffre.
+
+17:33.221 --> 17:34.889
+Vous n’allez pas vous servir vous-même.
+
+17:35.149 --> 17:36.409
+Vous suivez une procédure.
+
+17:36.909 --> 17:40.291
+Vous remplissez un bordereau : déposer, 50 dinars.
+
+17:40.551 --> 17:41.229
+C’est l’action.
+
+17:41.489 --> 17:43.537
+Un objet, avec un type : ce qu’on veut faire.
+
+17:43.797 --> 17:45.286
+Et un payload : les données.
+
+17:45.546 --> 17:46.532
+Vous le donnez au guichet.
+
+17:46.792 --> 17:47.555
+C’est dispatch.
+
+17:47.815 --> 17:49.230
+Le guichetier applique le règlement.
+
+17:49.490 --> 17:50.450
+C’est le reducer.
+
+17:50.710 --> 17:52.358
+Le coffre contient le nouveau solde.
+
+17:52.618 --> 17:53.324
+C’est le store.
+
+17:53.584 --> 17:55.411
+Et l’écran au mur affiche votre solde.
+
+17:55.671 --> 17:56.777
+C’est useSelector.
+
+17:57.277 --> 17:59.129
+Le trajet va toujours dans le même sens.
+
+17:59.389 --> 18:03.277
+Écran, dispatch, action, reducer, store, et retour à l’écran.
+
+18:03.777 --> 18:07.307
+Si on vous demande d’expliquer Redux à l’examen, dessinez ce cercle.
+
+18:07.567 --> 18:08.920
+Il contient toutes les réponses.
+
+18:10.283 --> 18:11.432
+On écrit un reducer.
+
+18:11.692 --> 18:12.822
+Toujours le même squelette.
+
+18:13.082 --> 18:15.273
+D’abord, l’état initial : compteur, zéro.
+
+18:15.533 --> 18:18.798
+La fonction reçoit deux choses : l’état actuel, et l’action.
+
+18:19.058 --> 18:22.198
+Le égale initialState donne l’état de départ, la première fois.
+
+18:22.698 --> 18:24.275
+Un switch, sur le type de l’action.
+
+18:24.535 --> 18:26.654
+Pour INCREMENT, on renvoie un nouvel objet.
+
+18:26.914 --> 18:29.569
+Trois petits points state : on copie tout l’ancien.
+
+18:29.829 --> 18:31.014
+Puis on remplace compteur.
+
+18:31.274 --> 18:34.984
+Et default : l’action est inconnue, on renvoie l’état, sans y toucher.
+
+18:35.484 --> 18:36.415
+Suivons un exemple.
+
+18:36.675 --> 18:39.420
+L’état contient l’utilisateur Ali, et un panier avec a.
+
+18:39.680 --> 18:41.173
+L’action : ADD_ITEM, b.
+
+18:41.433 --> 18:42.486
+On copie : Ali reste.
+
+18:42.746 --> 18:45.967
+On fabrique un nouveau panier : l’ancien, déballé, plus b.
+
+18:46.227 --> 18:47.751
+Le résultat est un nouvel objet.
+
+18:48.011 --> 18:49.070
+L’ancien n’a pas changé.
+
+18:50.417 --> 18:52.798
+Trois oublis, et trois conséquences différentes.
+
+18:53.298 --> 18:55.446
+Premier oubli : trois petits points state.
+
+18:55.706 --> 18:57.103
+On renvoie seulement le compteur.
+
+18:57.363 --> 19:00.987
+Résultat : l’utilisateur, le panier, tout le reste a disparu.
+
+19:01.487 --> 19:02.859
+Deuxième oubli : le default.
+
+19:03.119 --> 19:04.484
+Une action inconnue arrive.
+
+19:04.744 --> 19:05.948
+La fonction ne renvoie rien.
+
+19:06.208 --> 19:08.757
+L’état devient undefined, et l’application plante.
+
+19:09.257 --> 19:11.779
+Troisième : modifier l’ancien état, avec push.
+
+19:12.039 --> 19:12.952
+Celui-là est vicieux.
+
+19:13.212 --> 19:15.022
+Le panier contient bien le nouvel article.
+
+19:15.282 --> 19:16.771
+Mais l’écran affiche toujours zéro.
+
+19:17.031 --> 19:17.441
+Pourquoi ?
+
+19:17.701 --> 19:19.749
+React compare l’ancien objet et le nouveau.
+
+19:20.009 --> 19:20.907
+C’est le même objet.
+
+19:21.167 --> 19:22.541
+Donc, pour lui, rien n’a changé.
+
+19:23.041 --> 19:24.041
+Voici les bonnes formes.
+
+19:24.301 --> 19:26.679
+Ajouter : on déballe, et on ajoute à la fin.
+
+19:26.939 --> 19:28.932
+Retirer : filter garde tous les autres.
+
+19:29.192 --> 19:30.462
+Vider : un tableau vide.
+
+19:30.722 --> 19:32.000
+Chaque fois, un nouveau tableau.
+
+19:33.350 --> 19:34.401
+Le reducer est prêt.
+
+19:34.661 --> 19:35.494
+Il faut le brancher.
+
+19:35.754 --> 19:37.008
+Quatre étapes, quatre lignes.
+
+19:37.268 --> 19:40.240
+Créer le coffre : createStore, avec le reducer.
+
+19:40.500 --> 19:44.439
+Le fournir à toute l’application : Provider, tout autour de App.
+
+19:44.699 --> 19:46.886
+Lire, dans un écran : useSelector.
+
+19:47.146 --> 19:48.464
+On choisit ce qu’on veut dans l’état.
+
+19:48.724 --> 19:50.117
+L’écran se met à jour tout seul.
+
+19:50.377 --> 19:54.064
+Demander un changement : useDispatch donne la fonction dispatch.
+
+19:54.564 --> 19:55.709
+Et voici l’écran complet.
+
+19:55.969 --> 19:56.443
+On lit.
+
+19:56.703 --> 19:57.745
+On prépare dispatch.
+
+19:58.005 --> 20:01.391
+Et le bouton envoie une action, avec une flèche, comme toujours.
+
+20:01.891 --> 20:03.848
+Le plus souvent oublié, c’est Provider.
+
+20:04.108 --> 20:08.418
+Sans lui, useSelector ne trouve pas de store, et l’application plante.
+
+20:08.918 --> 20:10.919
+Remarque : l’éditeur barre createStore.
+
+20:11.179 --> 20:14.360
+Il fonctionne, mais on conseille aujourd’hui Redux Toolkit.
+
+20:14.620 --> 20:17.243
+Les fiches utilisent createStore : écrivez-le.
+
+20:18.583 --> 20:20.385
+Le grand classique de l’examen réunit tout.
+
+20:20.645 --> 20:22.318
+Une liste, chargée depuis un serveur.
+
+20:22.578 --> 20:23.960
+On appuie sur un utilisateur.
+
+20:24.220 --> 20:25.097
+Sa fiche s’ouvre.
+
+20:25.597 --> 20:26.902
+La liste, avec D, R, K.
+
+20:27.162 --> 20:28.945
+Chaque ligne est un TouchableOpacity.
+
+20:29.205 --> 20:30.817
+Au clic, deux choses, dans l’ordre.
+
+20:31.077 --> 20:34.931
+On range l’utilisateur dans le store : dispatch, SET_USER.
+
+20:35.191 --> 20:36.727
+Puis on ouvre l’écran : navigate.
+
+20:36.987 --> 20:40.217
+Et l’écran suivant lit l’utilisateur, avec useSelector.
+
+20:40.717 --> 20:42.742
+Navigation ou Redux, pour transmettre ?
+
+20:43.002 --> 20:45.905
+Un seul écran en a besoin : les paramètres suffisent.
+
+20:46.165 --> 20:47.462
+Plusieurs écrans : Redux.
+
+20:47.962 --> 20:51.565
+Et une dernière idée, très jolie : la navigation conditionnelle.
+
+20:51.825 --> 20:55.516
+Si l’utilisateur est connecté, on affiche les écrans de l’application.
+
+20:55.776 --> 20:57.027
+Sinon, l’écran de connexion.
+
+20:57.287 --> 20:58.565
+Il n’y a aucun navigate ici.
+
+20:58.825 --> 21:03.489
+Quand logged passe à vrai, le composant se redessine, et les écrans changent tout
+
+21:03.489 --> 21:03.835
+seuls.
+
+21:05.183 --> 21:05.699
+Question.
+
+21:05.959 --> 21:08.624
+Ce reducer utilise push, puis renvoie state.
+
+21:08.884 --> 21:09.993
+Que voit l’utilisateur ?
+
+21:15.643 --> 21:16.805
+Réponse C, rien du tout.
+
+21:17.065 --> 21:19.566
+C’est le même objet, donc React pense que rien n’a changé.
+
+21:21.167 --> 21:21.941
+Dernière partie.
+
+21:22.201 --> 21:23.493
+On s’entraîne comme à l’examen.
+
+21:24.750 --> 21:26.212
+Ce code contient six erreurs.
+
+21:26.472 --> 21:27.808
+Je vous le laisse quelques secondes.
+
+21:28.068 --> 21:28.591
+Cherchez.
+
+21:29.091 --> 21:29.571
+C’est bon ?
+
+21:29.831 --> 21:30.519
+On corrige.
+
+21:30.779 --> 21:33.786
+Ligne 1 : useState ne vient pas de react-native.
+
+21:34.046 --> 21:34.824
+Il vient de react.
+
+21:35.084 --> 21:36.371
+Ligne 4 : des parenthèses.
+
+21:36.631 --> 21:37.539
+Il faut des crochets.
+
+21:37.799 --> 21:38.973
+Ligne 6 : style carte.
+
+21:39.233 --> 21:40.184
+Il manque styles point.
+
+21:40.684 --> 21:42.811
+Ligne 7 : un texte nu, dans une View.
+
+21:43.071 --> 21:44.293
+Il doit être dans un Text.
+
+21:44.553 --> 21:48.313
+Ligne 8 : onPress appelle la fonction, au lieu de la donner.
+
+21:48.573 --> 21:49.431
+Il manque la flèche.
+
+21:49.691 --> 21:51.677
+Ligne 13 : background, tiret, color.
+
+21:51.937 --> 21:55.713
+En camelCase : backgroundColor, avec un C majuscule.
+
+21:56.213 --> 22:01.848
+À l’examen, vérifiez toujours dans cet ordre : les imports, useState, le texte, les
+
+22:01.848 --> 22:04.224
+événements, puis les noms de style.
+
+22:05.583 --> 22:06.399
+On récapitule.
+
+22:06.659 --> 22:08.548
+Props : du parent, lecture seule.
+
+22:08.808 --> 22:10.871
+State : la mémoire, avec un setter.
+
+22:11.131 --> 22:12.167
+Tout texte dans Text.
+
+22:12.427 --> 22:14.220
+On donne la fonction, on ne l’appelle pas.
+
+22:14.480 --> 22:15.837
+FlatList : D, R, K.
+
+22:16.337 --> 22:19.607
+useEffect, avec un tableau vide : une seule fois.
+
+22:19.867 --> 22:26.375
+Column par défaut. justifyContent : axe principal. alignItems : axe transversal.
+
+22:26.635 --> 22:29.126
+Centrer : flex 1, et center, deux fois.
+
+22:29.386 --> 22:30.911
+navigation part, route rapporte.
+
+22:31.411 --> 22:34.790
+Action, dispatch, reducer, store, useSelector.
+
+22:35.050 --> 22:39.567
+Et dans le reducer : trois points state, default, et jamais push.
+
+22:40.917 --> 22:42.544
+Prenez une feuille, sans ordinateur.
+
+22:42.804 --> 22:44.755
+Écrivez un compteur avec useState.
+
+22:45.015 --> 22:46.285
+Puis le même, avec Redux.
+
+22:46.545 --> 22:49.066
+Dessinez les six valeurs de justifyContent.
+
+22:49.326 --> 22:50.384
+Et centrez un élément.
+
+22:50.884 --> 22:53.804
+Si vous écrivez tout cela de mémoire, vous êtes prêt.
+
+22:54.064 --> 22:54.741
+Bon courage.

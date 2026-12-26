@@ -1,0 +1,1303 @@
+WEBVTT
+
+00:00.550 --> 00:01.137
+Bonjour.
+
+00:01.397 --> 00:05.220
+On révise tout le cours de préparation à l’environnement professionnel.
+
+00:05.720 --> 00:07.187
+On va suivre un étudiant, Amine.
+
+00:07.447 --> 00:11.561
+Il est en troisième année d’informatique, et il cherche son stage de fin d’études.
+
+00:11.821 --> 00:14.107
+À chaque étape, il a besoin d’un outil du cours.
+
+00:14.367 --> 00:18.640
+C’est aussi comme cela que l’examen interroge : quel outil, pour quelle situation,
+
+00:18.640 --> 00:20.047
+et savez-vous l’appliquer ?
+
+00:21.633 --> 00:22.287
+Chapitre un.
+
+00:22.547 --> 00:24.802
+Avant de chercher, il faut comprendre où on va.
+
+00:26.050 --> 00:30.229
+L’environnement professionnel, c’est l’ensemble des éléments internes et externes
+
+00:30.229 --> 00:33.531
+qui influencent l’activité d’une personne ou d’une organisation.
+
+00:33.791 --> 00:35.226
+Le mot important est : ensemble.
+
+00:35.486 --> 00:37.175
+Ce n’est pas seulement le lieu de travail.
+
+00:37.675 --> 00:39.568
+Interne : ce que l’organisation possède.
+
+00:39.828 --> 00:40.796
+Il y a cinq ressources.
+
+00:41.056 --> 00:45.134
+Humaines, financières, matérielles, technologiques, et informationnelles.
+
+00:45.634 --> 00:46.649
+Externe : ce qui l’entoure.
+
+00:46.909 --> 00:51.187
+Le marché, les partenaires, les concurrents, les pouvoirs publics, et les
+
+00:51.187 --> 00:54.761
+évolutions de la technologie, de l’économie et de la société.
+
+00:55.261 --> 00:59.367
+Pour classer, posez une seule question : est-ce que l’entreprise le possède ?
+
+00:59.867 --> 01:00.428
+Essayons.
+
+01:00.688 --> 01:01.341
+Les concurrents ?
+
+01:01.601 --> 01:03.037
+Elle ne les possède pas : externe.
+
+01:03.297 --> 01:04.199
+L’argent en caisse ?
+
+01:04.459 --> 01:05.172
+Interne.
+
+01:05.432 --> 01:06.129
+Une nouvelle loi ?
+
+01:06.389 --> 01:07.000
+Externe.
+
+01:07.260 --> 01:08.645
+Les compétences des salariés ?
+
+01:08.905 --> 01:10.850
+Interne, ce sont des ressources humaines.
+
+01:11.110 --> 01:12.322
+Son système d’information ?
+
+01:12.582 --> 01:13.294
+Interne.
+
+01:14.650 --> 01:16.974
+Le cours cite plusieurs mots sans les définir.
+
+01:17.234 --> 01:21.000
+On les confond facilement, alors voici un repère simple, avec Amine.
+
+01:21.260 --> 01:22.887
+Ces définitions sont un complément.
+
+01:23.387 --> 01:25.457
+Le secteur : l’activité de l’organisation.
+
+01:25.717 --> 01:26.741
+Par exemple, la banque.
+
+01:27.001 --> 01:28.597
+Le métier : ce qu’on sait faire.
+
+01:28.857 --> 01:29.571
+Développeur.
+
+01:29.831 --> 01:32.994
+La fonction : le domaine où on travaille dans l’organisation.
+
+01:33.254 --> 01:34.477
+La fonction informatique.
+
+01:34.737 --> 01:36.241
+Le poste : la place précise.
+
+01:36.501 --> 01:38.557
+Développeur web, à la banque, à Sousse.
+
+01:39.057 --> 01:40.156
+Donc, Amine a un métier.
+
+01:40.416 --> 01:43.764
+Il peut occuper plusieurs postes, dans plusieurs secteurs.
+
+01:44.264 --> 01:45.077
+Et l’employabilité ?
+
+01:45.337 --> 01:49.032
+C’est la capacité à obtenir un emploi, à le garder, et à évoluer.
+
+01:49.532 --> 01:50.601
+Pourquoi étudier tout cela ?
+
+01:50.861 --> 01:51.642
+Pour anticiper.
+
+01:51.902 --> 01:56.951
+Le cours cite quatre changements : la digitalisation, l’automatisation, la
+
+01:56.951 --> 02:02.069
+mondialisation, et les nouvelles formes d’organisation du travail, comme le
+
+02:02.069 --> 02:02.887
+télétravail.
+
+02:04.500 --> 02:05.253
+Chapitre deux.
+
+02:05.513 --> 02:06.405
+Que sait faire Amine ?
+
+02:06.665 --> 02:08.000
+Et surtout, comment le prouver ?
+
+02:09.250 --> 02:10.798
+Une compétence n’est pas un diplôme.
+
+02:11.058 --> 02:15.511
+C’est la capacité à mobiliser, de manière pertinente, des connaissances, des
+
+02:15.511 --> 02:18.968
+techniques et des comportements, dans une situation donnée.
+
+02:19.468 --> 02:20.648
+Le savoir : ce que je connais.
+
+02:20.908 --> 02:22.514
+Amine connaît le modèle relationnel.
+
+02:22.774 --> 02:24.908
+Le savoir-faire : ce que je sais réaliser.
+
+02:25.168 --> 02:26.864
+Il écrit une requête SQL qui marche.
+
+02:27.124 --> 02:29.162
+Le savoir-être : comment je me comporte.
+
+02:29.422 --> 02:31.350
+Il est ponctuel, et il écoute en réunion.
+
+02:31.850 --> 02:35.499
+Les trois ensemble, dans une situation réelle, font une compétence.
+
+02:35.759 --> 02:38.037
+C’est le mot clé de la définition : en situation.
+
+02:38.297 --> 02:42.397
+Connaître la natation dans un livre ne permet pas de traverser la piscine.
+
+02:42.897 --> 02:44.738
+Le cours fait aussi un autre classement.
+
+02:44.998 --> 02:49.928
+Les compétences techniques, liées à un métier : programmer, tenir une comptabilité.
+
+02:50.188 --> 02:54.767
+Et les compétences comportementales, liées à la manière de travailler :
+
+02:54.767 --> 02:57.927
+organisation, écoute, autonomie, esprit d’équipe.
+
+02:58.427 --> 03:00.702
+Le savoir-être est donc du côté comportemental.
+
+03:02.050 --> 03:05.072
+Amine écrit dans son CV : membre d’un club informatique.
+
+03:05.332 --> 03:07.688
+Un recruteur lit cette ligne, et il n’apprend rien.
+
+03:07.948 --> 03:10.031
+Le cours donne une méthode, en cinq étapes.
+
+03:10.291 --> 03:11.665
+C’est un exercice classique.
+
+03:12.165 --> 03:16.471
+Expérience : le club, un atelier d’initiation à Python, pour des lycéens.
+
+03:16.731 --> 03:20.931
+Tâche réalisée : il a préparé les exercices, et animé deux séances.
+
+03:21.191 --> 03:23.269
+Compétence mobilisée : Python, c’est technique.
+
+03:23.529 --> 03:25.655
+Expliquer et organiser, c’est comportemental.
+
+03:26.155 --> 03:30.186
+Résultat : trente lycéens formés, et tous ont terminé un petit projet.
+
+03:30.446 --> 03:33.920
+Preuve : les photos publiées par le club, et une attestation.
+
+03:34.420 --> 03:35.806
+Maintenant, il réécrit sa ligne.
+
+03:36.066 --> 03:41.734
+Animé, avec trois camarades, un atelier Python pour trente lycéens : deux séances,
+
+03:41.734 --> 03:45.122
+tous les participants ont terminé un mini-projet.
+
+03:45.622 --> 03:46.708
+Regardez ce qui a changé.
+
+03:46.968 --> 03:49.371
+Un verbe d’action au début, et un chiffre à la fin.
+
+03:49.631 --> 03:50.487
+C’est tout ce qu’il faut.
+
+03:51.850 --> 03:52.365
+Question.
+
+03:52.625 --> 03:54.670
+Être ponctuel et à l’écoute, cela relève de quoi ?
+
+04:00.320 --> 04:01.063
+Réponse C.
+
+04:01.323 --> 04:02.054
+Du savoir-être.
+
+04:02.314 --> 04:05.577
+Ce sont des attitudes, pas des connaissances ni des techniques.
+
+04:07.167 --> 04:07.932
+Chapitre trois.
+
+04:08.192 --> 04:09.425
+Amine sait ce qu’il sait faire.
+
+04:09.685 --> 04:11.532
+Il doit maintenant choisir une direction.
+
+04:12.783 --> 04:15.540
+Le projet professionnel est une démarche progressive.
+
+04:15.800 --> 04:18.734
+On commence par un diagnostic, et l’outil est la SWOT.
+
+04:18.994 --> 04:23.140
+C’est un tableau de quatre cases, et il suffit de deux questions pour le remplir.
+
+04:23.640 --> 04:25.733
+Première question : est-ce que ça dépend de moi ?
+
+04:25.993 --> 04:26.855
+Oui, c’est interne.
+
+04:27.115 --> 04:28.693
+Non, ça vient du marché : externe.
+
+04:28.953 --> 04:32.022
+Deuxième question : est-ce que ça m’aide, ou est-ce que ça me gêne ?
+
+04:32.522 --> 04:33.753
+Interne qui aide : une force.
+
+04:34.013 --> 04:35.659
+Interne qui gêne : une faiblesse.
+
+04:35.919 --> 04:37.814
+Externe qui aide : une opportunité.
+
+04:38.074 --> 04:39.514
+Externe qui gêne : une menace.
+
+04:40.014 --> 04:41.066
+On remplit celle d’Amine.
+
+04:41.326 --> 04:42.810
+Un bon niveau en Java : force.
+
+04:43.070 --> 04:47.384
+Peu d’expérience en entreprise, et un anglais intermédiaire : faiblesses.
+
+04:47.644 --> 04:51.272
+Beaucoup d’entreprises cherchent des développeurs : opportunité.
+
+04:51.532 --> 04:54.268
+Beaucoup de candidats pour les mêmes stages : menace.
+
+04:54.768 --> 04:57.108
+Le piège : un anglais moyen n’est pas une menace.
+
+04:57.368 --> 04:59.350
+C’est à moi de l’améliorer, donc c’est interne.
+
+05:00.717 --> 05:02.854
+Après le diagnostic, il faut un objectif.
+
+05:03.114 --> 05:04.519
+« Trouver un bon stage » n’en est pas un.
+
+05:04.779 --> 05:06.068
+Comment savoir si c’est réussi ?
+
+05:06.328 --> 05:08.753
+Le cours propose cinq vérifications : SMART.
+
+05:09.253 --> 05:10.806
+S, spécifique : quoi exactement ?
+
+05:11.066 --> 05:13.738
+M, mesurable : comment saurai-je que c’est atteint ?
+
+05:13.998 --> 05:15.869
+A, atteignable : est-ce à ma portée ?
+
+05:16.129 --> 05:19.696
+R, réaliste : est-ce cohérent avec mes moyens et le marché ?
+
+05:19.956 --> 05:21.977
+T, inscrit dans le temps : pour quand ?
+
+05:22.477 --> 05:23.666
+Voici l’exemple du cours.
+
+05:23.926 --> 05:28.539
+Obtenir un stage de huit semaines, dans un service commercial, avant la fin du
+
+05:28.539 --> 05:33.210
+semestre, pour développer mes compétences en prospection et en relation client.
+
+05:33.710 --> 05:34.326
+Vérifions.
+
+05:34.586 --> 05:37.787
+Spécifique : un service commercial, pour la prospection.
+
+05:38.047 --> 05:40.680
+Mesurable : huit semaines, un stage obtenu ou non.
+
+05:40.940 --> 05:42.748
+Temps : avant la fin du semestre.
+
+05:43.008 --> 05:45.832
+Atteignable et réaliste : un étudiant peut l’obtenir.
+
+05:46.332 --> 05:48.099
+Et retenez que le projet reste évolutif.
+
+05:48.359 --> 05:51.730
+Une expérience peut vous faire changer de métier ou de secteur.
+
+05:53.083 --> 05:57.932
+L’exercice tombe souvent sous cette forme : on vous donne un objectif vague, et
+
+05:57.932 --> 05:59.590
+vous devez le rendre SMART.
+
+05:59.850 --> 06:01.270
+Mettez en pause, et essayez.
+
+06:01.770 --> 06:03.934
+Premier objectif : je veux faire un stage.
+
+06:04.194 --> 06:06.327
+Il manque tout : quel stage, combien, et quand.
+
+06:06.587 --> 06:07.429
+Version corrigée.
+
+06:07.689 --> 06:12.583
+Obtenir d’ici le quinze février un stage de quatre mois, en développement web, à
+
+06:12.583 --> 06:16.927
+Sousse ou à Monastir, en envoyant dix candidatures ciblées par semaine.
+
+06:17.427 --> 06:20.690
+Deuxième objectif : je veux progresser en développement web.
+
+06:20.950 --> 06:21.792
+Version corrigée.
+
+06:22.052 --> 06:27.298
+Publier sur GitHub, avant la fin du semestre, deux projets web complets, pour
+
+06:27.298 --> 06:29.205
+maîtriser JavaScript et SQL.
+
+06:29.705 --> 06:30.635
+Vous voyez la recette ?
+
+06:30.895 --> 06:33.736
+On ajoute un nombre, une date, et un domaine précis.
+
+06:33.996 --> 06:38.794
+Puis on vérifie que c’est possible : dix candidatures par semaine, avec les cours,
+
+06:38.794 --> 06:39.028
+oui.
+
+06:39.288 --> 06:39.919
+Cent, non.
+
+06:40.419 --> 06:41.341
+Dernier entraînement.
+
+06:41.601 --> 06:42.585
+Améliorer mon anglais.
+
+06:42.845 --> 06:47.715
+Par exemple : atteindre le niveau B2 au test de juin, avec deux séances de
+
+06:47.715 --> 06:49.360
+conversation par semaine.
+
+06:50.717 --> 06:51.232
+Question.
+
+06:51.492 --> 06:55.789
+Dans une SWOT personnelle, les opportunités et les menaces sont…
+
+07:01.439 --> 07:02.142
+Réponse B.
+
+07:02.402 --> 07:02.958
+Externes.
+
+07:03.218 --> 07:04.123
+Elles viennent du marché.
+
+07:04.383 --> 07:06.955
+Ce sont les forces et les faiblesses qui sont internes.
+
+07:08.567 --> 07:09.346
+Chapitre quatre.
+
+07:09.606 --> 07:10.560
+Amine a un objectif.
+
+07:10.820 --> 07:11.598
+Il peut chercher.
+
+07:12.850 --> 07:15.289
+La recherche de stage est une démarche organisée.
+
+07:15.549 --> 07:19.654
+Beaucoup d’étudiants commencent par envoyer le même CV à cinquante entreprises.
+
+07:19.914 --> 07:20.951
+C’est la mauvaise méthode.
+
+07:21.451 --> 07:22.599
+Un : définir la cible.
+
+07:22.859 --> 07:27.649
+Le métier, le secteur, le type d’organisation, la zone géographique, et le niveau
+
+07:27.649 --> 07:28.713
+de responsabilité.
+
+07:28.973 --> 07:30.105
+Deux : choisir les canaux.
+
+07:30.365 --> 07:35.254
+Les sites d’emploi, les candidatures spontanées, les relations, les salons, les
+
+07:35.254 --> 07:36.677
+réseaux professionnels.
+
+07:37.177 --> 07:39.426
+Trois : adapter chaque candidature à l’offre.
+
+07:39.686 --> 07:41.350
+Quatre : tenir un tableau de suivi.
+
+07:41.610 --> 07:42.374
+Cinq : relancer.
+
+07:42.634 --> 07:45.409
+Une relance est courte, professionnelle et respectueuse.
+
+07:45.909 --> 07:47.583
+Le tableau de suivi a sept colonnes.
+
+07:47.843 --> 07:52.394
+L’organisation, le poste, la date d’envoi, l’interlocuteur, la réponse, la relance
+
+07:52.394 --> 07:53.226
+et le résultat.
+
+07:53.486 --> 07:55.728
+Amine a écrit à l’entreprise A le trois janvier.
+
+07:55.988 --> 07:56.677
+Pas de réponse.
+
+07:56.937 --> 07:57.984
+Il relance le dix-sept.
+
+07:58.244 --> 07:59.960
+Il obtient un entretien le vingt-quatre.
+
+08:00.460 --> 08:02.702
+Sans ce tableau, il aurait oublié de relancer.
+
+08:04.050 --> 08:05.092
+Quel est le but d’un CV ?
+
+08:05.352 --> 08:06.392
+Pas d’obtenir le poste.
+
+08:06.652 --> 08:07.564
+Pas de raconter sa vie.
+
+08:07.824 --> 08:09.322
+Le but est d’obtenir un entretien.
+
+08:09.582 --> 08:11.125
+Cette question revient presque toujours.
+
+08:11.625 --> 08:13.060
+La structure a neuf rubriques.
+
+08:13.320 --> 08:14.547
+Identité et coordonnées.
+
+08:14.807 --> 08:16.027
+Un titre, ou un objectif.
+
+08:16.287 --> 08:17.024
+La formation.
+
+08:17.284 --> 08:18.257
+Les expériences.
+
+08:18.517 --> 08:19.730
+Les compétences techniques.
+
+08:19.990 --> 08:21.594
+Les compétences comportementales.
+
+08:21.854 --> 08:22.437
+Les langues.
+
+08:22.697 --> 08:23.755
+Les outils numériques.
+
+08:24.015 --> 08:25.519
+Et les activités pertinentes.
+
+08:26.019 --> 08:27.442
+Un bon CV a quatre qualités.
+
+08:27.702 --> 08:30.820
+Il est lisible, cohérent, adapté au poste, et exact.
+
+08:31.320 --> 08:36.582
+Les erreurs fréquentes : des fautes, une mise en page confuse, pas de titre, des
+
+08:36.582 --> 08:40.069
+descriptions trop longues, ou impossibles à vérifier.
+
+08:40.329 --> 08:42.462
+Et le même CV pour toutes les candidatures.
+
+08:42.962 --> 08:47.106
+Et une règle qui n’est pas négociable : ne jamais déclarer une compétence qu’on n’a
+
+08:47.106 --> 08:47.305
+pas.
+
+08:47.565 --> 08:49.972
+À l’entretien, la première question technique la révèle.
+
+08:51.317 --> 08:55.410
+La différence entre un CV moyen et un bon CV se joue dans les lignes.
+
+08:55.670 --> 08:56.193
+Comparons.
+
+08:56.693 --> 08:58.118
+Projet de gestion des étudiants.
+
+08:58.378 --> 08:59.661
+C’est un titre, pas une action.
+
+08:59.921 --> 09:01.140
+On ne sait pas ce qu’Amine a fait.
+
+09:01.400 --> 09:07.237
+Mieux : développé, en équipe de quatre, une application Java et MySQL de gestion
+
+09:07.237 --> 09:09.717
+des notes, livrée dans les délais.
+
+09:10.217 --> 09:11.189
+Connaissances en web.
+
+09:11.449 --> 09:12.606
+Tout le monde peut écrire cela.
+
+09:12.866 --> 09:18.932
+Mieux : réalisé un site de réservation, en HTML, CSS et JavaScript.
+
+09:19.192 --> 09:20.210
+Dépôt sur GitHub.
+
+09:20.470 --> 09:21.580
+Le lien est la preuve.
+
+09:22.080 --> 09:23.900
+Une ligne solide répond à quatre questions.
+
+09:24.160 --> 09:24.591
+Qu’ai-je fait ?
+
+09:24.851 --> 09:25.442
+Avec quoi ?
+
+09:25.702 --> 09:26.595
+Avec quel résultat ?
+
+09:26.855 --> 09:27.642
+Et où est la preuve ?
+
+09:27.902 --> 09:30.132
+C’est la méthode du chapitre deux, en une phrase.
+
+09:30.632 --> 09:35.028
+Pour adapter le CV à une offre, on lit l’offre, on entoure les compétences
+
+09:35.028 --> 09:37.879
+demandées, et on montre une preuve pour chacune.
+
+09:39.217 --> 09:41.464
+La lettre de motivation ne répète pas le CV.
+
+09:41.724 --> 09:46.243
+Elle répond à une autre question : pourquoi vous, pourquoi moi, et que ferons-nous
+
+09:46.243 --> 09:46.794
+ensemble ?
+
+09:47.294 --> 09:48.210
+Première partie, vous.
+
+09:48.470 --> 09:50.692
+Je montre que je connais l’entreprise et ses besoins.
+
+09:50.952 --> 09:55.634
+Par exemple : votre entreprise développe des applications bancaires, et vous
+
+09:55.634 --> 09:57.543
+recrutez pour votre équipe web.
+
+09:58.043 --> 09:58.941
+Deuxième partie, moi.
+
+09:59.201 --> 10:02.569
+Je choisis deux ou trois compétences utiles pour ce poste.
+
+10:02.829 --> 10:03.363
+Pas toutes.
+
+10:03.623 --> 10:08.460
+J’ai développé, en équipe, une application de gestion avec Java et MySQL.
+
+10:08.960 --> 10:09.881
+Troisième partie, nous.
+
+10:10.141 --> 10:12.709
+Ce que je peux apporter, et je propose un échange.
+
+10:12.969 --> 10:16.452
+Je serais heureux de vous présenter ce projet lors d’un entretien.
+
+10:16.952 --> 10:21.110
+L’erreur classique est de commencer par moi : je suis étudiant, je cherche un
+
+10:21.110 --> 10:21.434
+stage.
+
+10:21.694 --> 10:25.216
+Le recruteur veut d’abord savoir si vous avez compris son besoin.
+
+10:26.550 --> 10:28.504
+Un e-mail professionnel a cinq éléments.
+
+10:28.764 --> 10:30.293
+Regardons-les dans un vrai message.
+
+10:30.553 --> 10:31.963
+Amine relance l’entreprise A.
+
+10:32.463 --> 10:33.872
+Un : un objet explicite.
+
+10:34.132 --> 10:37.396
+Relance, candidature stage de fin d’études, développement web.
+
+10:37.656 --> 10:38.765
+On comprend sans ouvrir.
+
+10:39.025 --> 10:40.243
+Deux : une formule d’appel.
+
+10:40.503 --> 10:41.178
+Madame, Monsieur.
+
+10:41.678 --> 10:43.251
+Trois : un message structuré.
+
+10:43.511 --> 10:47.093
+Le contexte, puis la motivation, en deux ou trois phrases.
+
+10:47.353 --> 10:48.593
+Quatre : une demande claire.
+
+10:48.853 --> 10:51.477
+Pourriez-vous m’indiquer où en est l’étude des candidatures ?
+
+10:51.737 --> 10:55.391
+Cinq : une signature, avec le nom, la formation et le téléphone.
+
+10:55.891 --> 11:00.628
+Pour une première candidature, on ajoute une chose : on mentionne les pièces
+
+11:00.628 --> 11:02.373
+jointes, le CV et la lettre.
+
+11:02.873 --> 11:07.531
+Les erreurs fréquentes : pas d’objet, pas de demande, trop long, un ton trop
+
+11:07.531 --> 11:09.002
+familier, et des fautes.
+
+11:10.350 --> 11:10.865
+Question.
+
+11:11.125 --> 11:12.962
+L’objectif principal d’un CV est…
+
+11:18.612 --> 11:19.355
+Réponse C.
+
+11:19.615 --> 11:20.620
+Obtenir un entretien.
+
+11:20.880 --> 11:23.775
+Le CV ouvre la porte, et c’est l’entretien qui mène au poste.
+
+11:25.367 --> 11:26.260
+Chapitre cinq.
+
+11:26.520 --> 11:28.207
+Ça a marché : Amine a un entretien.
+
+11:29.450 --> 11:31.927
+Un entretien est un échange, dans les deux sens.
+
+11:32.187 --> 11:35.696
+L’employeur découvre Amine, mais Amine découvre aussi l’entreprise.
+
+11:36.196 --> 11:37.517
+Avant, il prépare cinq choses.
+
+11:37.777 --> 11:39.318
+Se renseigner sur l’organisation.
+
+11:39.578 --> 11:40.350
+Comprendre l’offre.
+
+11:40.610 --> 11:42.030
+Préparer des exemples concrets.
+
+11:42.290 --> 11:43.712
+Préparer des questions à poser.
+
+11:43.972 --> 11:46.530
+Et savoir présenter son parcours en quelques minutes.
+
+11:47.030 --> 11:48.175
+Pendant, quatre choses comptent.
+
+11:48.435 --> 11:51.582
+La communication non verbale : le regard, la posture.
+
+11:51.842 --> 11:52.301
+L’écoute.
+
+11:52.561 --> 11:53.396
+La ponctualité.
+
+11:53.656 --> 11:54.901
+Et la clarté du discours.
+
+11:55.401 --> 11:58.721
+Les questions types sont dans le cours, donc on peut les préparer.
+
+11:58.981 --> 11:59.702
+Présentez-vous.
+
+11:59.962 --> 12:00.684
+Pourquoi ce poste ?
+
+12:00.944 --> 12:03.099
+Quelles compétences souhaitez-vous développer ?
+
+12:03.359 --> 12:05.605
+Décrivez une situation de travail en équipe.
+
+12:05.865 --> 12:07.381
+Comment gérez-vous une difficulté ?
+
+12:07.881 --> 12:10.776
+Les deux dernières demandent de raconter une situation.
+
+12:11.036 --> 12:13.011
+On les appelle des questions comportementales.
+
+12:13.271 --> 12:14.414
+Pour elles, il y a une méthode.
+
+12:15.750 --> 12:18.571
+STAR : situation, tâche, action, résultat.
+
+12:18.831 --> 12:21.196
+On répond comme on raconte une petite histoire.
+
+12:21.456 --> 12:24.582
+Le recruteur demande : comment gérez-vous une difficulté ?
+
+12:25.082 --> 12:26.390
+Situation : le contexte.
+
+12:26.650 --> 12:31.257
+Trois jours avant la remise de notre projet, l’application ne se connectait plus à
+
+12:31.257 --> 12:32.325
+la base de données.
+
+12:32.585 --> 12:33.835
+Tâche : ce qu’on attendait de moi.
+
+12:34.095 --> 12:37.493
+J’étais responsable de la partie technique, je devais la réparer.
+
+12:37.993 --> 12:39.231
+Action : ce que j’ai fait, moi.
+
+12:39.491 --> 12:43.771
+J’ai lu les messages d’erreur, j’ai trouvé un mauvais paramètre après une mise à
+
+12:43.771 --> 12:47.034
+jour, je l’ai corrigé, et j’ai écrit une fiche pour l’équipe.
+
+12:47.534 --> 12:48.949
+Résultat : ce qui a changé.
+
+12:49.209 --> 12:52.963
+L’application a marché le lendemain, et le projet a été remis à temps.
+
+12:53.463 --> 12:55.394
+Le point qui rapporte le plus est l’action.
+
+12:55.654 --> 12:56.419
+Dites je, pas nous.
+
+12:56.679 --> 12:59.809
+Le recruteur n’embauche pas votre équipe, il vous embauche, vous.
+
+13:00.069 --> 13:02.737
+Et finissez toujours par un résultat vérifiable.
+
+13:04.083 --> 13:08.888
+Voyons la différence sur la question la plus posée : décrivez une situation de
+
+13:08.888 --> 13:09.997
+travail en équipe.
+
+13:10.497 --> 13:11.354
+Première réponse.
+
+13:11.614 --> 13:15.632
+J’aime beaucoup le travail en équipe, je suis sociable et je m’entends bien avec
+
+13:15.632 --> 13:16.335
+tout le monde.
+
+13:16.595 --> 13:17.525
+C’est une affirmation.
+
+13:17.785 --> 13:20.094
+N’importe qui peut la dire, et rien ne la prouve.
+
+13:20.594 --> 13:21.505
+Deuxième réponse.
+
+13:21.765 --> 13:26.714
+Situation : un projet à quatre, et deux semaines avant la remise, la base de
+
+13:26.714 --> 13:28.277
+données était en retard.
+
+13:28.537 --> 13:30.658
+Tâche : j’étais chargé d’assembler les parties.
+
+13:30.918 --> 13:35.768
+Action : j’ai proposé un point de dix minutes chaque jour, et j’ai pris une partie
+
+13:35.768 --> 13:37.128
+des requêtes en retard.
+
+13:37.388 --> 13:41.028
+Résultat : remis à temps, et l’équipe a gardé cette méthode ensuite.
+
+13:41.528 --> 13:44.188
+La deuxième réponse ne dit jamais « je suis organisé ».
+
+13:44.448 --> 13:45.252
+Mais on le comprend.
+
+13:45.512 --> 13:48.297
+C’est la force de STAR : le recruteur conclut lui-même.
+
+13:48.797 --> 13:53.847
+Préparez trois histoires avant l’entretien : une équipe, une difficulté, une
+
+13:53.847 --> 13:54.445
+réussite.
+
+13:54.705 --> 13:56.806
+Elles suffisent pour presque toutes les questions.
+
+13:58.150 --> 13:58.665
+Question.
+
+13:58.925 --> 14:01.002
+Dans la méthode STAR, le A désigne…
+
+14:06.652 --> 14:07.355
+Réponse B.
+
+14:07.615 --> 14:09.342
+L’action menée par le candidat lui-même.
+
+14:09.602 --> 14:11.299
+Situation, tâche, action, résultat.
+
+14:12.900 --> 14:13.809
+Chapitre six.
+
+14:14.069 --> 14:15.007
+Amine a son stage.
+
+14:15.267 --> 14:17.719
+Il faut maintenant bien travailler avec les autres.
+
+14:18.983 --> 14:23.461
+La communication professionnelle consiste à transmettre une information claire,
+
+14:23.461 --> 14:25.105
+adaptée et utile à quelqu’un.
+
+14:25.365 --> 14:27.850
+Trois adjectifs : claire, adaptée, utile.
+
+14:28.350 --> 14:29.804
+À l’écrit, quatre choses comptent.
+
+14:30.064 --> 14:33.617
+La structure, la précision, la politesse, et la traçabilité.
+
+14:33.877 --> 14:38.067
+Traçabilité veut dire qu’on garde une trace : on peut retrouver qui a dit quoi, et
+
+14:38.067 --> 14:38.374
+quand.
+
+14:38.874 --> 14:39.917
+À l’oral, quatre autres.
+
+14:40.177 --> 14:44.511
+La préparation, la structure du message, l’écoute, et l’adaptation au public.
+
+14:45.011 --> 14:47.634
+Une présentation orale suit toujours le même plan.
+
+14:47.894 --> 14:48.912
+On annonce l’objectif.
+
+14:49.172 --> 14:51.574
+On développe quelques idées essentielles, pas quinze.
+
+14:51.834 --> 14:52.836
+Et on conclut clairement.
+
+14:53.336 --> 14:54.433
+Un exemple d’adaptation.
+
+14:54.693 --> 14:55.564
+Une panne du serveur.
+
+14:55.824 --> 14:59.882
+À son responsable technique, Amine dit : la base de données est saturée.
+
+15:00.142 --> 15:03.431
+Au client, il dit : votre site sera de retour à quinze heures.
+
+15:03.691 --> 15:05.560
+L’information est la même, mais pas les mots.
+
+15:06.917 --> 15:11.016
+Travailler en équipe, c’est coordonner plusieurs personnes autour d’un objectif
+
+15:11.016 --> 15:11.379
+commun.
+
+15:11.879 --> 15:14.059
+Une équipe efficace repose sur quatre piliers.
+
+15:14.319 --> 15:16.430
+Des rôles compris : chacun sait ce qu’il fait.
+
+15:16.690 --> 15:17.943
+Des objectifs partagés.
+
+15:18.203 --> 15:19.593
+Une communication régulière.
+
+15:19.853 --> 15:21.185
+Et des règles de fonctionnement.
+
+15:21.685 --> 15:23.578
+Regardez ce qui arrive quand un pilier manque.
+
+15:23.838 --> 15:28.060
+Sans rôles, deux personnes font la même chose, et personne ne fait le reste.
+
+15:28.320 --> 15:31.304
+Sans communication, on découvre le retard la veille.
+
+15:31.804 --> 15:32.636
+Et le leadership ?
+
+15:32.896 --> 15:36.897
+C’est la capacité à mobiliser et à orienter un groupe vers un objectif.
+
+15:37.397 --> 15:40.006
+Le piège est de le confondre avec l’autorité hiérarchique.
+
+15:40.266 --> 15:43.129
+Un directeur a l’autorité, parce que son poste la lui donne.
+
+15:43.389 --> 15:48.004
+Un étudiant qui organise le groupe de projet a du leadership, sans être le chef de
+
+15:48.004 --> 15:48.511
+personne.
+
+15:49.850 --> 15:51.830
+Dans une équipe, il y aura des désaccords.
+
+15:52.090 --> 15:53.405
+Le cours donne quatre étapes.
+
+15:53.665 --> 15:54.197
+Écouter.
+
+15:54.457 --> 15:55.389
+Clarifier les faits.
+
+15:55.649 --> 15:56.933
+Chercher les intérêts communs.
+
+15:57.193 --> 15:58.317
+Formuler des solutions.
+
+15:58.817 --> 16:01.135
+Et une règle : ne pas personnaliser le conflit.
+
+16:01.395 --> 16:03.226
+On parle du problème, pas de la personne.
+
+16:03.726 --> 16:04.280
+Exemple.
+
+16:04.540 --> 16:06.925
+Tu ne fais jamais ton travail : c’est une attaque.
+
+16:07.185 --> 16:09.548
+Le module n’est pas prêt, et la remise est vendredi.
+
+16:09.808 --> 16:10.703
+De quoi as-tu besoin ?
+
+16:10.963 --> 16:13.375
+C’est un fait, un intérêt commun, et une ouverture.
+
+16:13.875 --> 16:16.577
+Dernier chapitre du cours : l’éthique professionnelle.
+
+16:16.837 --> 16:21.445
+La définition : les principes qui orientent les comportements dans le cadre du
+
+16:21.445 --> 16:21.918
+travail.
+
+16:22.418 --> 16:26.274
+Le document que nous avons reçu s’arrête là, au milieu de la phrase suivante.
+
+16:26.534 --> 16:31.000
+Retenez donc la définition, et demandez la suite du chapitre à votre enseignant.
+
+16:31.500 --> 16:36.746
+Et un exemple, déjà vu dans le chapitre du CV : ne pas mentir sur ses compétences.
+
+16:37.006 --> 16:38.018
+C’est une règle éthique.
+
+16:39.633 --> 16:40.381
+Chapitre sept.
+
+16:40.641 --> 16:43.909
+L’examen joue beaucoup sur les méthodes, parce qu’elles se ressemblent.
+
+16:44.169 --> 16:45.298
+On les sépare une bonne fois.
+
+16:46.550 --> 16:48.253
+Cinq méthodes, cinq moments différents.
+
+16:48.513 --> 16:50.425
+Je donne la situation, vous donnez l’outil.
+
+16:50.925 --> 16:52.220
+Je veux faire le point sur moi.
+
+16:52.480 --> 16:53.091
+La SWOT.
+
+16:53.351 --> 16:54.801
+Je veux fixer un objectif.
+
+16:55.061 --> 16:55.643
+SMART.
+
+16:55.903 --> 16:58.357
+Je veux transformer une expérience en argument.
+
+16:58.617 --> 17:01.299
+Expérience, tâche, compétence, résultat, preuve.
+
+17:01.799 --> 17:02.640
+J’écris une lettre.
+
+17:02.900 --> 17:03.559
+Vous, moi, nous.
+
+17:03.819 --> 17:05.547
+Je réponds à une question en entretien.
+
+17:05.807 --> 17:06.302
+STAR.
+
+17:06.802 --> 17:11.009
+Regardez deux méthodes qui se ressemblent : celle de l’expérience, et STAR.
+
+17:11.269 --> 17:12.536
+Les deux ont un résultat.
+
+17:12.796 --> 17:16.709
+Mais la première sert à préparer le CV, et elle finit par une preuve.
+
+17:16.969 --> 17:19.599
+STAR sert à parler, et commence par une situation.
+
+17:20.099 --> 17:23.358
+Dans un QCM, c’est exactement ce mélange qu’on vous propose.
+
+17:23.618 --> 17:25.961
+Cherchez le moment : j’écris mon CV, ou je parle ?
+
+17:27.317 --> 17:27.832
+Question.
+
+17:28.092 --> 17:31.294
+Quelle est la méthode du cours pour valoriser une expérience ?
+
+17:36.944 --> 17:37.647
+Réponse B.
+
+17:37.907 --> 17:40.589
+Expérience, tâche, compétence, résultat, preuve.
+
+17:40.849 --> 17:41.915
+La réponse A, c’est STAR.
+
+17:42.175 --> 17:43.046
+La C, la lettre.
+
+17:43.306 --> 17:44.323
+Et la D, la SWOT.
+
+17:45.683 --> 17:46.499
+On récapitule.
+
+17:46.759 --> 17:48.652
+Interne : ce que l’organisation possède.
+
+17:48.912 --> 17:49.927
+Externe : ce qui l’entoure.
+
+17:50.187 --> 17:54.029
+Compétence : savoir, savoir-faire et savoir-être, en situation.
+
+17:54.529 --> 17:56.803
+SWOT : forces et faiblesses, internes.
+
+17:57.063 --> 17:58.752
+Opportunités et menaces, externes.
+
+17:59.012 --> 18:03.522
+SMART : spécifique, mesurable, atteignable, réaliste, dans le temps.
+
+18:03.782 --> 18:06.861
+Recherche : cible, canaux, adapter, suivre, relancer.
+
+18:07.361 --> 18:08.777
+CV : obtenir un entretien.
+
+18:09.037 --> 18:09.975
+Lettre : vous, moi, nous.
+
+18:10.235 --> 18:13.242
+E-mail : objet, appel, message, demande, signature.
+
+18:13.502 --> 18:16.322
+STAR : situation, tâche, action, résultat.
+
+18:16.582 --> 18:18.272
+Et le leadership n’est pas l’autorité.
+
+18:19.617 --> 18:21.589
+Pour vous entraîner, travaillez sur vous.
+
+18:21.849 --> 18:25.470
+Faites votre SWOT, un objectif SMART, et une ligne de CV.
+
+18:25.730 --> 18:28.659
+Puis racontez une difficulté à voix haute, avec STAR.
+
+18:29.159 --> 18:32.721
+Vous révisez l’examen, et en même temps vous préparez votre stage.
+
+18:32.981 --> 18:33.658
+Bon courage.

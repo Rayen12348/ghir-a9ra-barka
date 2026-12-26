@@ -1,0 +1,1486 @@
+WEBVTT
+
+00:00.550 --> 00:01.137
+Bonjour.
+
+00:01.397 --> 00:04.369
+On révise tout le cours de virtualisation et de cloud.
+
+00:04.629 --> 00:08.714
+Beaucoup de mots, beaucoup de sigles, et des tableaux qui se ressemblent.
+
+00:08.974 --> 00:11.033
+On va les remplacer par des images simples.
+
+00:11.533 --> 00:16.346
+À la fin, on corrige ensemble les exercices du TD : classer des services,
+
+00:16.346 --> 00:20.170
+reconnaître une caractéristique, choisir un type de cloud.
+
+00:21.767 --> 00:22.421
+Chapitre un.
+
+00:22.681 --> 00:25.653
+Comment faire tourner dix serveurs, sur une seule machine.
+
+00:26.917 --> 00:29.438
+Imaginez une entreprise, avec trois serveurs.
+
+00:29.698 --> 00:33.228
+Un pour le site web, un pour le mail, un pour la base de données.
+
+00:33.488 --> 00:38.032
+Une application, un système, un serveur : c’est l’architecture traditionnelle.
+
+00:38.532 --> 00:42.087
+Le problème : chaque serveur n’est utilisé qu’à dix, quinze pour cent.
+
+00:42.347 --> 00:46.547
+Mais on paie l’électricité, la climatisation et la place, pour les trois.
+
+00:47.047 --> 00:50.371
+La virtualisation met les trois sur une seule machine physique.
+
+00:50.631 --> 00:52.494
+Chaque système croit qu’il a sa propre machine.
+
+00:52.754 --> 00:53.811
+En réalité, il partage.
+
+00:54.071 --> 00:55.594
+La machine unique travaille enfin.
+
+00:56.094 --> 01:01.274
+La définition à retenir : faire fonctionner, sur une seule machine physique,
+
+01:01.274 --> 01:06.387
+plusieurs systèmes ou applications, séparément, comme s’ils étaient sur des
+
+01:06.387 --> 01:07.750
+machines distinctes.
+
+01:08.010 --> 01:12.524
+En une phrase : faire croire qu’une ressource virtuelle est une ressource réelle.
+
+01:13.883 --> 01:16.598
+Trois mots de vocabulaire, qu’il ne faut jamais inverser.
+
+01:16.858 --> 01:18.183
+L’hôte, c’est ce qui est physique.
+
+01:18.443 --> 01:20.479
+La machine hôte, et son système, l’OS hôte.
+
+01:20.739 --> 01:22.292
+Pensez à quelqu’un qui reçoit chez lui.
+
+01:22.792 --> 01:24.385
+L’invité, c’est ce qui est virtuel.
+
+01:24.645 --> 01:27.248
+La machine virtuelle, et son système, l’OS invité.
+
+01:27.508 --> 01:32.418
+Et entre les deux, l’hyperviseur : la couche logicielle qui fait la virtualisation.
+
+01:32.678 --> 01:35.485
+On l’appelle aussi VMM, virtual machine monitor.
+
+01:35.985 --> 01:41.002
+Son travail : il distribue les ressources, il isole les machines virtuelles les
+
+01:41.002 --> 01:45.575
+unes des autres, et il contrôle ce qui passe entre elles et le matériel.
+
+01:46.075 --> 01:47.591
+On peut virtualiser cinq choses.
+
+01:47.851 --> 01:48.580
+Le matériel.
+
+01:48.840 --> 01:51.287
+Les applications, qu’on utilise sans les installer.
+
+01:51.547 --> 01:54.732
+Le stockage : plusieurs disques deviennent un seul espace.
+
+01:54.992 --> 01:55.734
+Les serveurs.
+
+01:55.994 --> 01:58.765
+Et les réseaux, avec les VLAN et les VPN.
+
+02:00.117 --> 02:03.609
+Une seule question pour les distinguer : qu’y a-t-il sous l’hyperviseur ?
+
+02:04.109 --> 02:05.770
+Type 1 : le matériel, directement.
+
+02:06.030 --> 02:07.423
+On dit natif, ou bare metal.
+
+02:07.683 --> 02:11.240
+Il est léger, rapide, et on le trouve dans les centres de données.
+
+02:11.500 --> 02:13.221
+Xen, ESXi, Hyper-V.
+
+02:13.721 --> 02:15.407
+Type 2 : un système d’exploitation.
+
+02:15.667 --> 02:17.936
+L’hyperviseur est une application, comme une autre.
+
+02:18.196 --> 02:21.294
+C’est VirtualBox sur votre PC, au-dessus de Windows.
+
+02:21.554 --> 02:24.512
+VMware Workstation, QEMU, VirtualBox.
+
+02:25.012 --> 02:25.949
+Comptez les étages.
+
+02:26.209 --> 02:29.424
+En type 1, l’OS invité est juste au-dessus de l’hyperviseur.
+
+02:29.684 --> 02:33.502
+En type 2, il y a deux systèmes d’exploitation l’un au-dessus de l’autre.
+
+02:33.762 --> 02:36.386
+Donc plus simple à installer, mais moins performant.
+
+02:36.886 --> 02:38.267
+Un cas discuté : KVM.
+
+02:38.527 --> 02:39.814
+Le cours le classe type 2.
+
+02:40.074 --> 02:43.684
+D’autres sources le classent type 1, parce qu’il est dans le noyau Linux.
+
+02:43.944 --> 02:45.684
+À l’examen, donnez la réponse du cours.
+
+02:47.050 --> 02:50.772
+Quatre techniques, et une seule idée pour les retenir : qui fait l’effort ?
+
+02:51.032 --> 02:54.919
+Prenons un étranger qui arrive dans un pays, et qui ne parle pas la langue.
+
+02:55.419 --> 02:56.676
+Virtualisation complète.
+
+02:56.936 --> 02:59.088
+L’invité ne sait rien, et on lui traduit tout.
+
+02:59.348 --> 03:01.096
+L’hyperviseur simule une machine entière.
+
+03:01.356 --> 03:02.898
+L’OS invité n’est pas modifié.
+
+03:03.158 --> 03:04.892
+C’est l’hyperviseur qui fait tout le travail.
+
+03:05.392 --> 03:06.445
+Para-virtualisation.
+
+03:06.705 --> 03:07.905
+L’invité a appris la langue.
+
+03:08.165 --> 03:11.419
+L’OS est modifié, il sait qu’il est virtualisé, et il coopère.
+
+03:11.679 --> 03:12.956
+Résultat : plus rapide.
+
+03:13.216 --> 03:14.182
+L’exemple, c’est Xen.
+
+03:14.682 --> 03:15.975
+Assistée par le matériel.
+
+03:16.235 --> 03:17.663
+C’est le processeur qui traduit.
+
+03:17.923 --> 03:20.712
+L’OS n’est pas modifié, et les performances sont bonnes.
+
+03:20.972 --> 03:23.705
+Aujourd’hui, presque tous les processeurs savent le faire.
+
+03:24.205 --> 03:24.975
+Et le cloisonnement.
+
+03:25.235 --> 03:26.327
+Là, il n’y a pas d’étranger.
+
+03:26.587 --> 03:29.633
+Tout le monde partage le même noyau, dans des pièces séparées.
+
+03:29.893 --> 03:32.739
+C’est la technique la plus légère, et l’ancêtre des conteneurs.
+
+03:34.083 --> 03:35.875
+Côté avantages, la liste est facile.
+
+03:36.135 --> 03:39.017
+Moins de serveurs, donc moins d’argent, d’énergie et de place.
+
+03:39.277 --> 03:40.924
+Des serveurs prêts en quelques minutes.
+
+03:41.184 --> 03:43.316
+Une migration et une sauvegarde faciles.
+
+03:43.576 --> 03:45.497
+Et on peut tester sur plusieurs systèmes.
+
+03:45.997 --> 03:46.774
+Les inconvénients.
+
+03:47.034 --> 03:49.299
+Le plus important : le point unique de panne.
+
+03:49.559 --> 03:53.695
+Si la machine physique tombe, toutes ses machines virtuelles tombent avec elle.
+
+03:53.955 --> 03:58.141
+Il faut aussi des machines puissantes, et on perd un peu de performance.
+
+03:58.641 --> 04:00.655
+Pour répondre à la panne, deux mécanismes.
+
+04:00.915 --> 04:05.584
+La répartition de charge : plusieurs serveurs se partagent les utilisateurs.
+
+04:05.844 --> 04:08.031
+Et la reprise automatique, le failover.
+
+04:08.291 --> 04:09.794
+Regardez : trois serveurs.
+
+04:10.054 --> 04:11.175
+Le deuxième tombe en panne.
+
+04:11.435 --> 04:14.191
+Ses machines virtuelles sont relancées sur les autres.
+
+04:15.550 --> 04:19.003
+Question très classique : qui la machine virtuelle peut-elle joindre ?
+
+04:19.503 --> 04:20.265
+Bridge, le pont.
+
+04:20.525 --> 04:24.798
+La VM est branchée sur le réseau de la maison, comme un PC de plus.
+
+04:25.058 --> 04:26.499
+Elle reçoit une adresse de la box.
+
+04:26.759 --> 04:28.499
+Elle voit tout, et tout le monde la voit.
+
+04:28.999 --> 04:29.490
+NAT.
+
+04:29.750 --> 04:31.203
+La VM est cachée derrière l’hôte.
+
+04:31.463 --> 04:33.542
+Elle sort sur Internet avec l’adresse de l’hôte.
+
+04:33.802 --> 04:36.291
+Mais depuis l’extérieur, on ne peut pas la joindre.
+
+04:36.551 --> 04:41.313
+C’est comme un poste dans une entreprise : on appelle vers l’extérieur, avec le
+
+04:41.313 --> 04:42.459
+numéro du standard.
+
+04:42.959 --> 04:44.303
+Host-only : l’hôte seulement.
+
+04:44.563 --> 04:46.184
+Pas d’Internet, pas de réseau local.
+
+04:46.444 --> 04:47.678
+Juste la VM, et l’hôte.
+
+04:48.178 --> 04:51.171
+LAN segment : un réseau privé entre machines virtuelles.
+
+04:51.431 --> 04:52.387
+Elles se voient entre elles.
+
+04:52.647 --> 04:53.716
+Même l’hôte ne les voit pas.
+
+04:53.976 --> 04:55.969
+Et aucune adresse n’est donnée automatiquement.
+
+04:56.469 --> 05:00.677
+Du plus ouvert au plus fermé : bridge, NAT, host-only, LAN segment.
+
+05:02.017 --> 05:02.532
+Question.
+
+05:02.792 --> 05:05.085
+Internet oui, mais invisible pour les autres.
+
+05:05.345 --> 05:06.050
+Quel mode réseau ?
+
+05:11.700 --> 05:12.808
+Réponse B, le NAT.
+
+05:13.068 --> 05:16.530
+La VM sort avec l’adresse de l’hôte, et reste cachée derrière lui.
+
+05:18.133 --> 05:18.886
+Chapitre deux.
+
+05:19.146 --> 05:21.528
+Une machine virtuelle, ce n’est qu’un ensemble de fichiers.
+
+05:21.788 --> 05:24.924
+On peut donc la déplacer, la photographier, et la copier.
+
+05:26.183 --> 05:30.307
+La migration, c’est déplacer une machine virtuelle, d’un serveur physique à un
+
+05:30.307 --> 05:30.624
+autre.
+
+05:30.884 --> 05:34.812
+Pour éviter une surcharge, ou pour réparer un serveur sans tout couper.
+
+05:35.312 --> 05:37.762
+À froid : la VM est éteinte, ou suspendue.
+
+05:38.022 --> 05:40.652
+On déplace ses fichiers, et on la rallume ailleurs.
+
+05:40.912 --> 05:42.820
+Simple, mais le service est interrompu.
+
+05:43.320 --> 05:46.636
+À chaud : elle continue de fonctionner pendant le déménagement.
+
+05:46.896 --> 05:48.282
+Les utilisateurs ne voient rien.
+
+05:48.542 --> 05:50.622
+Chez VMware, cela s’appelle vMotion.
+
+05:50.882 --> 05:54.128
+Ce qu’on déplace, c’est son état : la mémoire, et le processeur.
+
+05:54.628 --> 05:58.286
+Pour que ce soit possible, le disque doit être sur un stockage partagé.
+
+05:58.546 --> 05:59.983
+Ainsi, seule la mémoire voyage.
+
+06:00.243 --> 06:01.594
+Le disque, lui, ne bouge pas.
+
+06:02.094 --> 06:07.413
+Et les problèmes à citer : le temps de copie, l’adressage IP et MAC, la bande
+
+06:07.413 --> 06:12.247
+passante consommée, et la sécurité de la mémoire pendant le transfert.
+
+06:13.583 --> 06:15.051
+À chaud, il y a deux stratégies.
+
+06:15.311 --> 06:18.916
+Imaginez que vous déménagez votre bureau, pendant que vous travaillez.
+
+06:19.416 --> 06:20.610
+Pre-copy : on copie avant.
+
+06:20.870 --> 06:24.755
+La VM tourne encore sur A, et on envoie toute sa mémoire vers B.
+
+06:25.015 --> 06:27.458
+Mais pendant ce temps, certaines pages ont changé.
+
+06:27.718 --> 06:29.487
+On les appelle les dirty pages.
+
+06:29.747 --> 06:30.449
+On les renvoie.
+
+06:30.709 --> 06:33.141
+Puis on recommence, avec de moins en moins de pages.
+
+06:33.401 --> 06:37.951
+Quand il en reste peu, on suspend un instant, on envoie les dernières, et B prend
+
+06:37.951 --> 06:38.513
+la relève.
+
+06:39.013 --> 06:40.387
+Post-copy : on copie après.
+
+06:40.647 --> 06:45.286
+On suspend tout de suite, on envoie seulement l’état du processeur, et B démarre
+
+06:45.286 --> 06:45.807
+aussitôt.
+
+06:46.067 --> 06:49.994
+Ensuite, il va chercher les pages dont il a besoin, au fur et à mesure.
+
+06:50.494 --> 06:51.072
+Comparez.
+
+06:51.332 --> 06:54.766
+Pre-copy : une page peut voyager plusieurs fois, c’est plus long.
+
+06:55.026 --> 06:57.154
+Mais si B tombe en panne, A est toujours là.
+
+06:57.414 --> 06:59.860
+Post-copy : chaque page voyage une seule fois.
+
+07:00.120 --> 07:04.054
+Mais pendant un moment, l’état est coupé en deux, entre les deux machines.
+
+07:04.314 --> 07:05.651
+Si l’une tombe, on perd tout.
+
+07:07.017 --> 07:10.691
+Dans un grand centre de données, personne ne surveille chaque serveur.
+
+07:10.951 --> 07:12.602
+Il faut un gestionnaire automatique.
+
+07:12.862 --> 07:15.105
+Le cours en présente un : Sandpiper.
+
+07:15.605 --> 07:19.990
+Sur chaque machine physique, un petit agent, le Nucleus, collecte les mesures.
+
+07:20.250 --> 07:25.491
+Le Profiling Engine établit le profil : combien de processeur, de mémoire, de
+
+07:25.491 --> 07:25.967
+réseau.
+
+07:26.227 --> 07:29.013
+Le Hotspot Detector repère les machines surchargées.
+
+07:29.273 --> 07:31.675
+On les appelle des hotspots, des points chauds.
+
+07:31.935 --> 07:35.183
+Et le Migration Manager décide quelle VM déplacer, et où.
+
+07:35.683 --> 07:39.186
+Trois modules, trois verbes : mesurer, détecter, migrer.
+
+07:39.446 --> 07:45.781
+Le résultat du cours, sur 16 serveurs et 35 VM : tous les points chauds ont
+
+07:45.781 --> 07:49.244
+disparu, avec 61 % de surcharge en moins.
+
+07:50.583 --> 07:52.748
+Trois façons de copier, à ne pas confondre.
+
+07:53.008 --> 07:55.858
+Le snapshot, c’est le point de sauvegarde d’un jeu vidéo.
+
+07:56.118 --> 07:58.876
+Avant une mise à jour risquée, on prend un instantané.
+
+07:59.136 --> 08:00.275
+Si ça casse, on revient.
+
+08:00.775 --> 08:03.545
+Techniquement : le disque d’origine passe en lecture seule.
+
+08:03.805 --> 08:07.779
+Tout ce qui change ensuite est écrit dans un petit fichier à part, le delta.
+
+08:08.039 --> 08:08.816
+D’où deux limites.
+
+08:09.076 --> 08:10.622
+Le delta grossit avec le temps.
+
+08:10.882 --> 08:14.332
+Et si le disque d’origine est perdu, le snapshot ne sert à rien.
+
+08:14.592 --> 08:15.937
+Ce n’est donc pas une sauvegarde.
+
+08:16.437 --> 08:18.860
+Le clone : une vraie copie, une nouvelle VM.
+
+08:19.120 --> 08:21.059
+Full clone, complètement indépendante.
+
+08:21.319 --> 08:24.791
+Linked clone, plus légère, mais elle dépend du disque d’origine.
+
+08:25.291 --> 08:26.418
+Et le template : un moule.
+
+08:26.678 --> 08:29.839
+Une VM toute préparée, en lecture seule, qu’on n’allume jamais.
+
+08:30.099 --> 08:32.519
+Elle sert à fabriquer cinquante machines identiques.
+
+08:33.019 --> 08:36.267
+En trois verbes : revenir, dupliquer, fabriquer en série.
+
+08:37.617 --> 08:38.579
+Pensez à un immeuble.
+
+08:38.839 --> 08:43.352
+La machine virtuelle, c’est une maison complète : ses murs, sa chaudière, son
+
+08:43.352 --> 08:43.880
+compteur.
+
+08:44.140 --> 08:46.712
+Chaque VM contient un système d’exploitation entier.
+
+08:46.972 --> 08:49.172
+Des gigaoctets, et une minute pour démarrer.
+
+08:49.672 --> 08:51.170
+Le conteneur, c’est un appartement.
+
+08:51.430 --> 08:53.633
+Il a ses meubles, mais la chaudière est commune.
+
+08:53.893 --> 08:57.285
+La chaudière, c’est le noyau du système : il est partagé avec l’hôte.
+
+08:57.545 --> 09:00.975
+Le conteneur contient seulement l’application, et ses dépendances.
+
+09:01.235 --> 09:02.714
+Des mégaoctets, et une seconde.
+
+09:03.214 --> 09:04.768
+La couche du dessous change aussi.
+
+09:05.028 --> 09:06.407
+Pour les VM, un hyperviseur.
+
+09:06.667 --> 09:10.816
+Pour les conteneurs, un moteur de conteneurs, comme Docker, ou Podman.
+
+09:11.316 --> 09:12.823
+Le prix à payer : l’isolation.
+
+09:13.083 --> 09:14.567
+Entre deux maisons, elle est forte.
+
+09:14.827 --> 09:17.622
+Entre deux appartements, elle dépend du noyau commun.
+
+09:18.983 --> 09:20.759
+Comment le noyau isole-t-il un conteneur ?
+
+09:21.019 --> 09:22.107
+Avec deux mécanismes.
+
+09:22.367 --> 09:23.399
+La question tombe souvent.
+
+09:23.899 --> 09:25.946
+Les namespaces : ce que le conteneur voit.
+
+09:26.206 --> 09:31.073
+À l’intérieur, il ne voit que ses propres processus, ses fichiers, son réseau, son
+
+09:31.073 --> 09:31.963
+nom de machine.
+
+09:32.223 --> 09:33.125
+Il croit être seul.
+
+09:33.385 --> 09:35.572
+Les cgroups : ce que le conteneur consomme.
+
+09:35.832 --> 09:40.960
+On lui fixe une limite : 512 mégaoctets de mémoire, un demi-processeur.
+
+09:41.220 --> 09:42.665
+Il ne peut pas étouffer les autres.
+
+09:43.165 --> 09:44.160
+Voir, et consommer.
+
+09:44.420 --> 09:45.638
+Ces deux verbes suffisent.
+
+09:46.138 --> 09:49.264
+Le conteneur est créé à partir d’une image, un modèle figé.
+
+09:49.524 --> 09:50.977
+La même image fonctionne partout.
+
+09:51.237 --> 09:56.208
+Son cycle de vie : on télécharge l’image depuis un registre, on crée, on exécute,
+
+09:56.208 --> 09:58.234
+on arrête, sans toucher à l’hôte.
+
+09:58.734 --> 09:59.887
+Et pour en gérer plusieurs ?
+
+10:00.147 --> 10:02.037
+Docker Compose, sur une seule machine.
+
+10:02.297 --> 10:07.819
+Kubernetes, sur tout un ensemble de machines : il répare, il multiplie, et il met à
+
+10:07.819 --> 10:09.349
+jour sans interruption.
+
+10:10.683 --> 10:13.269
+Une VM, ce sont des ressources, et des données.
+
+10:13.529 --> 10:14.460
+Où met-on les données ?
+
+10:14.720 --> 10:15.443
+Trois réponses.
+
+10:15.943 --> 10:17.718
+DAS, stockage directement attaché.
+
+10:17.978 --> 10:19.200
+Le disque est dans le serveur.
+
+10:19.460 --> 10:22.600
+Si le serveur tombe, plus personne ne peut lire les VM.
+
+10:22.860 --> 10:24.314
+Il faut attendre la réparation.
+
+10:24.814 --> 10:26.541
+SAN : un réseau dédié au stockage.
+
+10:26.801 --> 10:30.233
+Les serveurs y accèdent par blocs, comme si c’était un disque local.
+
+10:30.493 --> 10:33.241
+Si un serveur tombe, un autre reprend ses VM.
+
+10:33.741 --> 10:36.763
+NAS : un serveur de fichiers, sur le réseau normal.
+
+10:37.023 --> 10:40.065
+On y accède par fichiers, avec le protocole NFS.
+
+10:40.565 --> 10:46.034
+Pour ne pas les confondre : SAN, le S est au début, storage area network, c’est un
+
+10:46.034 --> 10:47.434
+réseau, et des blocs.
+
+10:47.694 --> 10:52.965
+NAS, le N est au début, network attached storage, c’est un appareil sur le réseau,
+
+10:52.965 --> 10:53.994
+et des fichiers.
+
+10:54.494 --> 10:58.983
+Et c’est le stockage partagé, SAN ou NAS, qui rend possible la migration à chaud.
+
+11:00.317 --> 11:00.832
+Question.
+
+11:01.092 --> 11:03.124
+Il veut pouvoir revenir en arrière, très vite.
+
+11:03.384 --> 11:04.005
+Que fait-il ?
+
+11:09.655 --> 11:11.165
+Réponse C, un snapshot.
+
+11:11.425 --> 11:13.232
+C’est exactement son rôle : revenir.
+
+11:13.492 --> 11:16.899
+Pour une vraie sauvegarde, il faudrait une copie indépendante.
+
+11:18.500 --> 11:19.265
+Chapitre trois.
+
+11:19.525 --> 11:22.192
+Cinq caractéristiques, trois services, quatre types.
+
+11:22.452 --> 11:24.892
+Retenez ces trois nombres : cinq, trois, quatre.
+
+11:26.150 --> 11:28.704
+L’histoire que raconte le cours commence chez Amazon.
+
+11:28.964 --> 11:30.546
+À Noël, les commandes explosent.
+
+11:30.806 --> 11:32.121
+Il faut énormément de serveurs.
+
+11:32.381 --> 11:34.853
+Mais le reste de l’année, ils ne servent presque à rien.
+
+11:35.353 --> 11:37.897
+L’idée : louer ces ressources à d’autres entreprises.
+
+11:38.157 --> 11:42.582
+En 2006, c’est la naissance d’AWS, le premier cloud public.
+
+11:43.082 --> 11:44.683
+La définition à savoir par cœur.
+
+11:44.943 --> 11:49.554
+Le cloud est un ensemble de services à la demande, consolidés, virtualisés,
+
+11:49.554 --> 11:53.058
+partagés, alloués automatiquement, et facturés à l’usage.
+
+11:53.318 --> 11:54.818
+Il est standardisé par le NIST.
+
+11:55.318 --> 11:56.475
+Pensez à l’électricité.
+
+11:56.735 --> 11:58.290
+Vous n’avez pas de centrale chez vous.
+
+11:58.550 --> 12:01.411
+Vous vous branchez, et vous payez ce que vous consommez.
+
+12:02.750 --> 12:03.919
+Cinq caractéristiques.
+
+12:04.179 --> 12:06.025
+Dans un énoncé, un mot-clé les trahit.
+
+12:06.285 --> 12:07.662
+Le libre-service à la demande.
+
+12:07.922 --> 12:11.608
+Vous créez un serveur à minuit, tout seul, sans appeler personne.
+
+12:12.108 --> 12:13.512
+La mise en commun des ressources.
+
+12:13.772 --> 12:15.821
+Plusieurs clients partagent les mêmes machines.
+
+12:16.081 --> 12:17.916
+On dit multi-tenancy, multi-locataire.
+
+12:18.176 --> 12:20.657
+Vous ne savez pas exactement où sont vos données.
+
+12:21.157 --> 12:22.314
+L’élasticité rapide.
+
+12:22.574 --> 12:26.046
+Les ressources montent quand la charge monte, et redescendent ensuite.
+
+12:26.306 --> 12:27.784
+On a l’illusion qu’elles sont infinies.
+
+12:28.284 --> 12:29.093
+L’accès étendu.
+
+12:29.353 --> 12:31.817
+Partout, à tout moment, depuis n’importe quel appareil.
+
+12:32.077 --> 12:33.162
+Et le service mesuré.
+
+12:33.422 --> 12:38.398
+On compte ce que vous utilisez, et vous payez exactement cela : pay per use.
+
+12:38.898 --> 12:40.490
+Le piège, c’est le mot automatiquement.
+
+12:40.750 --> 12:43.524
+Si c’est l’utilisateur qui agit seul, c’est le libre-service.
+
+12:43.784 --> 12:47.123
+Si ce sont les ressources qui s’adaptent seules, c’est l’élasticité.
+
+12:48.483 --> 12:49.642
+Trois modèles de service.
+
+12:49.902 --> 12:52.435
+L’image classique : comment mangez-vous une pizza ?
+
+12:52.935 --> 12:55.086
+Chez vous, sans cloud : vous faites tout.
+
+12:55.346 --> 12:57.379
+IaaS, infrastructure as a service.
+
+12:57.639 --> 12:59.074
+On vous prête une cuisine équipée.
+
+12:59.334 --> 13:03.232
+Vous recevez une machine virtuelle, et vous installez le système, puis
+
+13:03.232 --> 13:04.011
+l’application.
+
+13:04.511 --> 13:06.109
+PaaS, platform as a service.
+
+13:06.369 --> 13:08.208
+La pâte est prête, et le four est chaud.
+
+13:08.468 --> 13:11.307
+Vous apportez seulement votre recette : votre code.
+
+13:11.567 --> 13:13.443
+SaaS, software as a service.
+
+13:13.703 --> 13:15.316
+Vous êtes au restaurant, vous mangez.
+
+13:15.576 --> 13:17.621
+L’application est prête, dans le navigateur.
+
+13:17.881 --> 13:19.033
+Gmail, par exemple.
+
+13:19.533 --> 13:20.684
+Regardez la frontière.
+
+13:20.944 --> 13:23.617
+Plus on va vers la droite, moins vous gérez de choses.
+
+13:23.877 --> 13:24.868
+Et moins vous contrôlez.
+
+13:25.368 --> 13:28.647
+Trois verbes en anglais, dans le cours : host, héberger.
+
+13:28.907 --> 13:29.861
+Build, construire.
+
+13:30.121 --> 13:31.119
+Consume, consommer.
+
+13:32.483 --> 13:34.616
+Voici la méthode pour l’exercice 1 du TD.
+
+13:34.876 --> 13:35.920
+Trois questions, dans l’ordre.
+
+13:36.180 --> 13:38.098
+Est-ce que j’utilise simplement une application ?
+
+13:38.358 --> 13:39.155
+Si oui, SaaS.
+
+13:39.415 --> 13:43.567
+Sinon, est-ce que j’apporte seulement mon code, ou mes données, sans voir le
+
+13:43.567 --> 13:44.058
+système ?
+
+13:44.318 --> 13:44.826
+PaaS.
+
+13:45.086 --> 13:48.497
+Sinon, est-ce que je reçois une machine dont j’administre le système ?
+
+13:48.757 --> 13:49.272
+IaaS.
+
+13:49.772 --> 13:50.382
+On applique.
+
+13:50.642 --> 13:51.410
+Cherchez avant moi.
+
+13:51.670 --> 13:52.965
+Google Docs : j’utilise.
+
+13:53.225 --> 13:53.750
+SaaS.
+
+13:54.010 --> 13:56.188
+Amazon EC2 : une machine virtuelle.
+
+13:56.448 --> 13:56.963
+IaaS.
+
+13:57.223 --> 13:58.615
+Heroku : je dépose mon code.
+
+13:58.875 --> 13:59.383
+PaaS.
+
+13:59.643 --> 14:00.657
+Dropbox : SaaS.
+
+14:00.917 --> 14:03.397
+Azure Virtual Machines, c’est dans le nom : IaaS.
+
+14:03.657 --> 14:05.236
+Google App Engine : PaaS.
+
+14:05.736 --> 14:06.905
+Trois cas plus difficiles.
+
+14:07.165 --> 14:09.729
+AWS Lambda : on dépose une fonction.
+
+14:09.989 --> 14:13.078
+Oracle Autonomous Database : on apporte ses données.
+
+14:13.338 --> 14:16.965
+Google Kubernetes Engine : on apporte ses conteneurs.
+
+14:17.225 --> 14:21.923
+Le cours ne les classe pas, mais avec trois choix, PaaS est la meilleure réponse.
+
+14:22.183 --> 14:23.394
+Justifiez en une phrase.
+
+14:24.750 --> 14:26.357
+Le même sujet, vu côté sécurité.
+
+14:26.617 --> 14:28.735
+C’est l’exercice 3 du TD, vrai ou faux.
+
+14:29.235 --> 14:32.373
+La sécurité physique du bâtiment : toujours le fournisseur.
+
+14:32.633 --> 14:33.807
+Le système d’exploitation.
+
+14:34.067 --> 14:34.928
+En IaaS, c’est vous.
+
+14:35.188 --> 14:37.428
+Vous l’avez installé, vous le mettez à jour.
+
+14:37.688 --> 14:39.524
+En PaaS et en SaaS, c’est le fournisseur.
+
+14:39.784 --> 14:42.491
+L’application : en IaaS et en PaaS, c’est la vôtre.
+
+14:42.751 --> 14:44.498
+En SaaS, c’est celle du fournisseur.
+
+14:44.758 --> 14:47.840
+Et les comptes, les clés, les accès : c’est toujours vous.
+
+14:48.100 --> 14:52.319
+Si votre mot de passe est 1 2 3 4, le fournisseur n’y peut rien.
+
+14:52.819 --> 14:55.447
+On appelle cela le modèle de responsabilité partagée.
+
+14:55.947 --> 14:56.563
+Vérifions.
+
+14:56.823 --> 15:01.821
+Le fournisseur est responsable de la sécurité des applications du client : faux.
+
+15:02.081 --> 15:04.332
+En IaaS, le client sécurise l’OS : vrai.
+
+15:04.592 --> 15:07.286
+En SaaS, le client fait les mises à jour : faux.
+
+15:08.650 --> 15:09.334
+Quatre types.
+
+15:09.594 --> 15:10.780
+La seule question : pour qui ?
+
+15:11.040 --> 15:12.162
+Public : pour tout le monde.
+
+15:12.422 --> 15:13.336
+Chez le fournisseur.
+
+15:13.596 --> 15:14.805
+AWS, Azure.
+
+15:15.065 --> 15:16.501
+Privé : pour un seul organisme.
+
+15:16.761 --> 15:19.367
+Attention, privé ne veut pas dire dans ses locaux.
+
+15:19.627 --> 15:20.638
+Un tiers peut l’héberger.
+
+15:20.898 --> 15:22.472
+Ce qui compte, c’est l’usage exclusif.
+
+15:22.972 --> 15:27.115
+Communautaire : pour plusieurs organisations, qui ont les mêmes besoins.
+
+15:27.375 --> 15:31.070
+Des hôpitaux, par exemple, avec les mêmes règles de confidentialité.
+
+15:31.570 --> 15:35.300
+Hybride : au moins deux clouds différents, reliés entre eux.
+
+15:35.560 --> 15:38.558
+Les données et les applications peuvent passer de l’un à l’autre.
+
+15:39.058 --> 15:43.964
+L’exercice 5 du TD : une banque veut garder ses données sensibles en interne, et
+
+15:43.964 --> 15:46.539
+mettre ses applications web dans le cloud.
+
+15:46.799 --> 15:47.834
+Réponse : hybride.
+
+15:48.094 --> 15:51.659
+Un cloud privé pour les comptes, un cloud public pour le web.
+
+15:51.919 --> 15:54.585
+L’avantage : la sécurité et l’élasticité à la fois.
+
+15:54.845 --> 15:58.582
+L’inconvénient : la complexité, il y a deux environnements à gérer.
+
+15:59.917 --> 16:01.524
+Le modèle d’affaires a trois acteurs.
+
+16:01.784 --> 16:05.544
+Le fournisseur de cloud possède les machines : AWS.
+
+16:05.804 --> 16:10.625
+Le fournisseur de service les loue, pour y mettre son application : Netflix.
+
+16:10.885 --> 16:12.799
+Et l’utilisateur final regarde son film.
+
+16:13.059 --> 16:15.038
+Il ne sait même pas qu’AWS existe.
+
+16:15.538 --> 16:20.209
+Les avantages : pas de matériel à acheter, on paie à l’usage, on y accède de
+
+16:20.209 --> 16:22.237
+partout, et on grandit à volonté.
+
+16:22.737 --> 16:25.421
+Les inconvénients, et ils sont importants à l’examen.
+
+16:25.681 --> 16:27.866
+Un : aucune garantie totale de performance.
+
+16:28.126 --> 16:32.998
+Quand AWS tombe, comme en septembre 2015, Netflix tombe aussi.
+
+16:33.258 --> 16:34.514
+Deux : la perte de maîtrise.
+
+16:34.774 --> 16:39.432
+Le vendor lock-in : chaque fournisseur a ses propres API, et changer coûte très
+
+16:39.432 --> 16:39.727
+cher.
+
+16:39.987 --> 16:44.066
+C’est comme changer de système de téléphone, quand toutes vos applications sont
+
+16:44.066 --> 16:44.788
+dans l’ancien.
+
+16:45.048 --> 16:48.462
+Trois : la sécurité des données, qui passent par Internet.
+
+16:49.817 --> 16:50.332
+Question.
+
+16:50.592 --> 16:53.000
+Quelle caractéristique du cloud est décrite ici ?
+
+16:58.650 --> 17:00.423
+Réponse D, l’élasticité rapide.
+
+17:00.683 --> 17:03.606
+Les ressources montent, puis redescendent avec la charge.
+
+17:05.200 --> 17:06.010
+Dernier chapitre.
+
+17:06.270 --> 17:09.400
+Beaucoup de sigles, mais chacun répond à une question simple.
+
+17:10.650 --> 17:12.935
+Dans le cloud, vos données sont chez quelqu’un d’autre.
+
+17:13.195 --> 17:14.298
+Trois questions se posent.
+
+17:14.558 --> 17:16.379
+Qui, chez le prestataire, peut y accéder ?
+
+17:16.639 --> 17:19.138
+Comment s’authentifie-t-on, puisqu’on passe par Internet ?
+
+17:19.398 --> 17:21.070
+Et surtout, de quel pays dépendent-elles ?
+
+17:21.330 --> 17:22.245
+C’est la souveraineté.
+
+17:22.745 --> 17:24.640
+La méthode : réfléchir, avant d’agir.
+
+17:24.900 --> 17:29.638
+On analyse les risques, on regarde la loi, on fixe les exigences, et on écrit la
+
+17:29.638 --> 17:30.941
+politique de sécurité.
+
+17:31.201 --> 17:32.571
+Ensuite seulement, les mesures.
+
+17:32.831 --> 17:36.712
+De trois natures : l’organisation, le facteur humain, et la technique.
+
+17:36.972 --> 17:38.848
+Le chiffrement seul ne suffit donc jamais.
+
+17:39.348 --> 17:40.906
+Deux pratiques propres au cloud.
+
+17:41.166 --> 17:46.389
+L’isolation des locataires : chaque client dans son réseau privé virtuel, un VPC.
+
+17:46.649 --> 17:50.473
+Et la reprise après sinistre : des copies dans plusieurs régions.
+
+17:50.733 --> 17:52.964
+Si un centre brûle, un autre prend la suite.
+
+17:54.317 --> 17:55.536
+Quatre sigles, quatre phrases.
+
+17:55.796 --> 17:57.529
+IAM : qui a le droit de faire quoi.
+
+17:57.789 --> 18:01.774
+C’est la gestion des utilisateurs, des rôles, des permissions et des clés.
+
+18:02.274 --> 18:05.516
+RBAC : on donne les droits à un rôle, pas à une personne.
+
+18:05.776 --> 18:07.512
+Le rôle comptable peut lire les factures.
+
+18:07.772 --> 18:09.053
+Un nouveau comptable arrive ?
+
+18:09.313 --> 18:10.816
+On lui donne le rôle, et c’est fini.
+
+18:11.316 --> 18:15.205
+SSO : on se connecte une seule fois, et on entre partout.
+
+18:15.465 --> 18:20.165
+Comme le bracelet d’un festival : on vous contrôle à l’entrée, ensuite vous montrez
+
+18:20.165 --> 18:20.845
+le bracelet.
+
+18:21.345 --> 18:26.792
+SAML : le langage qui transporte votre identité, de façon sécurisée, entre les
+
+18:26.792 --> 18:27.700
+applications.
+
+18:27.960 --> 18:29.318
+C’est lui qui permet le SSO.
+
+18:29.818 --> 18:33.793
+Donc le SSO est le résultat, et SAML est un moyen d’y arriver.
+
+18:35.150 --> 18:37.308
+Avant, deux équipes se renvoyaient la balle.
+
+18:37.568 --> 18:39.709
+Les développeurs veulent changer le logiciel.
+
+18:39.969 --> 18:41.451
+L’exploitation veut qu’il ne bouge pas.
+
+18:41.711 --> 18:46.285
+DevOps, c’est une culture, qui réunit les deux : développement, et opérations.
+
+18:46.545 --> 18:49.678
+Pas un logiciel, pas un métier : une façon de travailler.
+
+18:50.178 --> 18:51.252
+Le cycle est une boucle.
+
+18:51.512 --> 18:53.331
+Planifier, coder, construire, tester.
+
+18:53.591 --> 18:56.149
+Puis livrer, déployer, exploiter, surveiller.
+
+18:56.409 --> 18:59.259
+Et ce qu’on observe en production sert à planifier la suite.
+
+18:59.759 --> 19:01.049
+Deux sigles à distinguer.
+
+19:01.309 --> 19:06.252
+CI, l’intégration continue : à chaque modification, le code est testé et intégré
+
+19:06.252 --> 19:07.241
+automatiquement.
+
+19:07.501 --> 19:12.578
+CD, la livraison continue : les mises à jour partent automatiquement en production.
+
+19:13.078 --> 19:18.204
+Précision : ailleurs, on distingue la livraison continue, avec une validation
+
+19:18.204 --> 19:21.665
+humaine, et le déploiement continu, sans validation.
+
+19:21.925 --> 19:24.070
+La définition du cours correspond au second.
+
+19:24.330 --> 19:25.623
+À l’examen, suivez le cours.
+
+19:26.983 --> 19:28.731
+Azure, AWS, Google.
+
+19:28.991 --> 19:33.762
+Le tableau du cours fait peur, mais il dit toujours la même chose : trois noms,
+
+19:33.762 --> 19:35.030
+pour un seul service.
+
+19:35.530 --> 19:36.505
+La machine virtuelle.
+
+19:36.765 --> 19:39.804
+Azure Virtual Machines, EC2, Compute Engine.
+
+19:40.064 --> 19:42.678
+Le réseau privé : VNet, VPC, VPC.
+
+19:42.938 --> 19:46.502
+Le pare-feu : NSG, security groups, firewall.
+
+19:46.762 --> 19:52.278
+La montée en charge automatique : scale sets, auto scaling groups, instance groups.
+
+19:52.538 --> 19:55.585
+Le disque : disque managé, EBS, persistent disk.
+
+19:56.085 --> 19:58.123
+Et si on veut construire son propre cloud ?
+
+19:58.383 --> 20:00.181
+OpenStack, un logiciel libre.
+
+20:00.441 --> 20:01.798
+Cinq composants à connaître.
+
+20:02.058 --> 20:03.377
+Nova : les machines virtuelles.
+
+20:03.637 --> 20:06.120
+Cinder : le stockage en blocs, des disques.
+
+20:06.380 --> 20:08.674
+Swift : le stockage objet, des fichiers.
+
+20:08.934 --> 20:09.934
+Neutron : le réseau.
+
+20:10.194 --> 20:11.453
+Horizon : l’interface web.
+
+20:11.953 --> 20:13.483
+Le piège : Cinder ou Swift.
+
+20:13.743 --> 20:15.953
+Cinder, c’est un disque qu’on branche à une VM.
+
+20:16.213 --> 20:19.642
+Swift, ce sont des fichiers entiers, qu’on lit par HTTP.
+
+20:20.983 --> 20:21.920
+Exercice 4.
+
+20:22.180 --> 20:23.456
+Une entreprise paie trop cher.
+
+20:23.716 --> 20:27.249
+Ses serveurs sont toujours allumés, et du stockage ne sert à rien.
+
+20:27.509 --> 20:28.204
+Trois actions.
+
+20:28.704 --> 20:31.266
+Éteindre ce qui ne sert pas : la nuit, le week-end.
+
+20:31.526 --> 20:35.496
+La montée en charge automatique : le nombre de serveurs suit la demande.
+
+20:35.756 --> 20:39.695
+Et nettoyer le stockage : disques non attachés, vieux snapshots.
+
+20:40.195 --> 20:43.026
+Ensuite, la question : payer à la demande, ou réserver ?
+
+20:43.286 --> 20:47.247
+À la demande : aucun engagement, mais le prix de l’heure est plus élevé.
+
+20:47.507 --> 20:50.811
+Réservé : on s’engage un an ou trois ans, et le prix baisse.
+
+20:51.071 --> 20:52.648
+Mais on paie même si on n’utilise pas.
+
+20:53.148 --> 20:54.888
+Un calcul, avec des prix inventés.
+
+20:55.148 --> 20:56.672
+À la demande, 10 centimes de l’heure.
+
+20:56.932 --> 20:59.060
+Réservé, 6 centimes, pour toute l’année.
+
+20:59.320 --> 21:08.047
+Un serveur allumé en permanence, 8760 heures : 876 euros à la demande, 525 euros
+
+21:08.047 --> 21:08.919
+réservé.
+
+21:09.179 --> 21:09.872
+On réserve.
+
+21:10.132 --> 21:15.919
+Un serveur de test, 2080 heures par an : 208 euros à la demande.
+
+21:16.179 --> 21:16.977
+On ne réserve pas.
+
+21:17.477 --> 21:25.588
+Le seuil : 525,60, divisé par 0,10, cela fait 5256 heures.
+
+21:25.848 --> 21:27.413
+Soit 60 % de l’année.
+
+21:28.750 --> 21:29.265
+Question.
+
+21:29.525 --> 21:31.455
+Quel composant d’OpenStack fournit les disques ?
+
+21:37.105 --> 21:38.173
+Réponse C, Cinder.
+
+21:38.433 --> 21:42.021
+Swift, lui, stocke des objets, c’est-à-dire des fichiers entiers.
+
+21:43.383 --> 21:44.199
+On récapitule.
+
+21:44.459 --> 21:45.688
+Type 1 : sur le matériel.
+
+21:45.948 --> 21:47.102
+Type 2 : sur un OS.
+
+21:47.362 --> 21:48.746
+Complète : OS intact.
+
+21:49.006 --> 21:50.060
+Para : OS modifié.
+
+21:50.320 --> 21:51.916
+Matérielle : le processeur aide.
+
+21:52.176 --> 21:53.479
+Cloisonnement : un seul noyau.
+
+21:53.739 --> 21:58.026
+Bridge, NAT, host-only, LAN segment : du plus ouvert au plus fermé.
+
+21:58.526 --> 22:00.983
+Pre-copy : avant, plusieurs fois, mais sûr.
+
+22:01.243 --> 22:03.136
+Post-copy : après, une seule fois.
+
+22:03.396 --> 22:04.450
+Snapshot : revenir.
+
+22:04.710 --> 22:05.511
+Clone : dupliquer.
+
+22:05.771 --> 22:06.867
+Template : fabriquer.
+
+22:07.127 --> 22:08.285
+Namespaces : voir.
+
+22:08.545 --> 22:09.637
+Cgroups : consommer.
+
+22:10.137 --> 22:12.804
+Cinq caractéristiques, trois services, quatre types.
+
+22:13.064 --> 22:14.375
+IaaS : l’OS est à vous.
+
+22:14.635 --> 22:15.370
+PaaS : le code.
+
+22:15.630 --> 22:17.191
+SaaS : rien, sauf vos comptes.
+
+22:17.451 --> 22:19.727
+Nova, Cinder, Swift, Neutron, Horizon.
+
+22:21.083 --> 22:26.312
+Pour vous entraîner : dessinez de mémoire les piles du type 1, du type 2, et du
+
+22:26.312 --> 22:26.974
+conteneur.
+
+22:27.234 --> 22:29.037
+Remplissez le tableau des modes réseau.
+
+22:29.297 --> 22:31.215
+Et refaites les cinq exercices du TD.
+
+22:31.715 --> 22:36.250
+Si vous savez expliquer chaque schéma à voix haute, vous pouvez entrer à l’examen
+
+22:36.250 --> 22:37.090
+avec confiance.
+
+22:37.350 --> 22:38.027
+Bon courage.

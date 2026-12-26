@@ -1,0 +1,1171 @@
+WEBVTT
+
+00:00.550 --> 00:01.137
+Bonjour.
+
+00:01.397 --> 00:06.440
+On révise tout le cours de sécurité informatique : le vocabulaire, qui tombe
+
+00:06.440 --> 00:11.483
+toujours en QCM, puis la cryptographie, où il faut savoir faire les calculs.
+
+00:11.983 --> 00:12.847
+Prenez une feuille.
+
+00:13.107 --> 00:18.210
+On va chiffrer un message avec César, puis avec Vigenère, et on va lire une boîte S
+
+00:18.210 --> 00:19.747
+de DES, comme à l’examen.
+
+00:21.333 --> 00:21.987
+Chapitre un.
+
+00:22.247 --> 00:23.790
+Du vocabulaire, mais très précis.
+
+00:24.050 --> 00:27.703
+La plupart des erreurs en QCM viennent de deux mots qu’on confond.
+
+00:28.950 --> 00:31.140
+Imaginez une maison, dont la porte ferme mal.
+
+00:31.400 --> 00:35.439
+La porte qui ferme mal, c’est la vulnérabilité : une faiblesse, une faille.
+
+00:35.699 --> 00:38.512
+En informatique, un mot de passe trop simple, ou un bug.
+
+00:39.012 --> 00:40.460
+Un voleur traîne dans le quartier.
+
+00:40.720 --> 00:42.318
+C’est la menace : un danger possible.
+
+00:42.578 --> 00:45.158
+Attention, une menace n’est pas toujours une personne.
+
+00:45.418 --> 00:48.328
+Une coupure de courant, une panne, c’est aussi une menace.
+
+00:48.828 --> 00:51.663
+Et le jour où le voleur entre par cette porte, c’est l’attaque.
+
+00:51.923 --> 00:53.419
+Celui qui la commet s’appelle l’intrus.
+
+00:53.679 --> 00:56.968
+S’il est spécialisé dans les mots de passe, on dit un cracker.
+
+00:57.468 --> 00:58.815
+Deux phrases à savoir par cœur.
+
+00:59.075 --> 01:01.104
+Une attaque est la réalisation d’une menace.
+
+01:01.364 --> 01:05.740
+Et une vulnérabilité est exploitée par une menace, pour engendrer une attaque.
+
+01:07.083 --> 01:08.548
+La sécurité se joue en trois temps.
+
+01:08.808 --> 01:10.423
+Avant : la prévention, on empêche.
+
+01:10.683 --> 01:13.902
+Pendant : la détection, on découvre quand, comment, et par qui.
+
+01:14.162 --> 01:17.667
+Après : la réaction, on restaure, et on limite les dégâts.
+
+01:18.167 --> 01:19.940
+Ensuite, trois mots qu’on mélange souvent.
+
+01:20.200 --> 01:21.742
+L’attaque compromet la sécurité.
+
+01:22.002 --> 01:26.025
+Le service, c’est ce qu’on veut garantir : par exemple, la confidentialité.
+
+01:26.285 --> 01:30.912
+Et le mécanisme, c’est l’outil concret qui permet de le garantir : par exemple, le
+
+01:30.912 --> 01:31.589
+chiffrement.
+
+01:32.089 --> 01:36.950
+Retenez l’ordre : un service s’oppose à une attaque, en utilisant un ou plusieurs
+
+01:36.950 --> 01:37.610
+mécanismes.
+
+01:38.110 --> 01:39.424
+Pourquoi tout cela est nécessaire ?
+
+01:39.684 --> 01:41.789
+Parce que le réseau n’est pas sûr par construction.
+
+01:42.049 --> 01:44.183
+TCP/IP envoie les données en clair.
+
+01:44.443 --> 01:46.685
+Une carte réseau peut écouter tout ce qui passe.
+
+01:46.945 --> 01:50.561
+Et une adresse IP source, cela se falsifie : c’est le spoofing.
+
+01:51.917 --> 01:54.432
+La norme X.800 définit cinq services.
+
+01:54.692 --> 01:57.366
+Apprenez-les avec la question à laquelle chacun répond.
+
+01:57.866 --> 01:59.657
+Authentification : est-ce vraiment lui ?
+
+01:59.917 --> 02:00.961
+On vérifie l’origine.
+
+02:01.221 --> 02:02.802
+Contrôle d’accès : a-t-il le droit ?
+
+02:03.062 --> 02:04.635
+Confidentialité : qui peut lire ?
+
+02:04.895 --> 02:06.660
+Seulement l’émetteur et le récepteur.
+
+02:06.920 --> 02:09.198
+Intégrité : est-ce que le message a été modifié ?
+
+02:09.458 --> 02:12.888
+Non-répudiation : peut-il nier l’avoir envoyé, ou l’avoir reçu ?
+
+02:13.388 --> 02:14.480
+Et la disponibilité ?
+
+02:14.740 --> 02:20.274
+Elle n’est pas dans la liste de X.800, mais le cours et le TD la comptent parmi les
+
+02:20.274 --> 02:23.875
+objectifs de sécurité : le service est-il accessible ?
+
+02:24.135 --> 02:25.673
+C’est elle que vise le déni de service.
+
+02:26.173 --> 02:27.322
+Ces services s’emboîtent.
+
+02:27.582 --> 02:31.197
+Pour prouver qui a envoyé un message, il faut d’abord être sûr qu’il n’a pas
+
+02:31.197 --> 02:31.530
+changé.
+
+02:31.790 --> 02:35.010
+Et pour empêcher quelqu’un de nier, il faut d’abord l’avoir authentifié.
+
+02:36.350 --> 02:37.810
+Alice envoie un message à Bob.
+
+02:38.070 --> 02:39.316
+Un intrus est sur le chemin.
+
+02:39.576 --> 02:43.397
+Il a quatre possibilités, et le cours demande de ne pas les confondre.
+
+02:43.897 --> 02:45.504
+L’interruption : il coupe la liaison.
+
+02:45.764 --> 02:46.960
+Le message n’arrive jamais.
+
+02:47.220 --> 02:48.847
+C’est une atteinte à la disponibilité.
+
+02:49.347 --> 02:50.503
+L’interception : il écoute.
+
+02:50.763 --> 02:53.598
+Le message arrive quand même, et personne ne remarque rien.
+
+02:53.858 --> 02:55.639
+C’est la confidentialité qui est touchée.
+
+02:56.139 --> 03:00.644
+La modification : il se place au milieu, et Bob reçoit un message changé.
+
+03:00.904 --> 03:01.740
+C’est l’intégrité.
+
+03:02.240 --> 03:05.538
+La fabrication : il envoie un message qu’Alice n’a jamais écrit.
+
+03:05.798 --> 03:06.713
+C’est l’authenticité.
+
+03:07.213 --> 03:11.357
+Une astuce pour l’examen : regardez si le message arrive, et s’il est le même.
+
+03:12.717 --> 03:14.587
+On classe les attaques en deux familles.
+
+03:14.847 --> 03:17.779
+Les passives : l’intrus observe, sans rien modifier.
+
+03:18.039 --> 03:19.391
+L’interception, par exemple.
+
+03:19.651 --> 03:21.700
+Et une plus subtile : l’analyse de trafic.
+
+03:21.960 --> 03:26.093
+Même si tout est chiffré, il regarde qui parle à qui, à quelle fréquence, et la
+
+03:26.093 --> 03:27.244
+longueur des messages.
+
+03:27.744 --> 03:31.177
+Comme rien ne change, une attaque passive est difficile à détecter.
+
+03:31.437 --> 03:34.298
+Mais on s’en protège assez simplement, avec le chiffrement.
+
+03:34.798 --> 03:37.175
+Les actives : l’intrus modifie, ou perturbe.
+
+03:37.435 --> 03:39.890
+La mascarade : se faire passer pour un autre.
+
+03:40.150 --> 03:45.327
+Le rejeu : capturer un message valide, par exemple un virement, et le renvoyer plus
+
+03:45.327 --> 03:45.639
+tard.
+
+03:45.899 --> 03:50.754
+La modification, la fabrication, et le déni de service, qui surcharge le système.
+
+03:51.254 --> 03:55.016
+Le piège : le chiffrement seul ne protège pas de l’analyse de trafic.
+
+03:55.276 --> 03:59.401
+Pour cela, on ajoute de faux bits dans le flux : c’est le traffic padding.
+
+04:00.750 --> 04:02.293
+Voici les mécanismes à connaître.
+
+04:02.553 --> 04:05.167
+Le chiffrement rend le message illisible sans la clé.
+
+04:05.427 --> 04:08.258
+La signature numérique prouve la source, et l’intégrité.
+
+04:08.518 --> 04:11.431
+La notarisation fait intervenir un tiers de confiance.
+
+04:11.691 --> 04:13.911
+L’horodatage ajoute une date et une heure sûres.
+
+04:14.171 --> 04:18.983
+Et les mécanismes non cryptographiques : pare-feu, détection d’intrusion, traffic
+
+04:18.983 --> 04:19.458
+padding.
+
+04:19.958 --> 04:24.618
+Le risque naît de trois choses réunies : des biens qui ont de la valeur, des
+
+04:24.618 --> 04:26.519
+vulnérabilités, et des menaces.
+
+04:26.779 --> 04:28.312
+On y répond par des contre-mesures.
+
+04:28.572 --> 04:31.914
+Attention : on ne supprime jamais un risque, on le réduit.
+
+04:32.414 --> 04:37.360
+La politique de sécurité, enfin : un ensemble de règles qui dit ce qui est permis,
+
+04:37.360 --> 04:38.747
+et ce qui est interdit.
+
+04:39.007 --> 04:43.268
+Elle est en partie automatisée, mais elle concerne tout le monde dans l’entreprise.
+
+04:44.617 --> 04:47.051
+Le TD insiste sur trois notions qui se suivent.
+
+04:47.311 --> 04:48.747
+L’authentification : qui es-tu ?
+
+04:49.007 --> 04:50.648
+Le mot de passe, le certificat.
+
+04:50.908 --> 04:52.538
+L’autorisation : que peux-tu faire ?
+
+04:52.798 --> 04:54.188
+Lire, modifier, administrer.
+
+04:54.448 --> 04:57.270
+La responsabilisation, ou traçabilité : qu’as-tu fait ?
+
+04:57.530 --> 04:58.664
+C’est le journal des actions.
+
+04:59.164 --> 05:01.711
+L’authentification vient toujours avant l’autorisation.
+
+05:01.971 --> 05:04.022
+On ne peut pas donner des droits à un inconnu.
+
+05:04.522 --> 05:08.215
+Et voici le tableau du TD : quel service protège contre quelle attaque ?
+
+05:08.475 --> 05:13.541
+La mascarade, c’est se faire passer pour un autre : donc authentification, contrôle
+
+05:13.541 --> 05:15.189
+d’accès et non-répudiation.
+
+05:15.449 --> 05:17.659
+Le rejeu et la modification : intégrité.
+
+05:17.919 --> 05:20.022
+L’analyse de trafic : confidentialité.
+
+05:20.282 --> 05:22.064
+Le déni de service : disponibilité.
+
+05:22.564 --> 05:26.717
+Ne l’apprenez pas par cœur : posez-vous la question, qu’est-ce que l’attaque abîme
+
+05:26.717 --> 05:26.768
+?
+
+05:28.117 --> 05:29.643
+Garantir l’accès à un service.
+
+05:29.903 --> 05:31.081
+De quel objectif parle-t-on ?
+
+05:36.731 --> 05:38.303
+Réponse C, la disponibilité.
+
+05:38.563 --> 05:40.736
+C’est exactement ce que casse un déni de service.
+
+05:40.996 --> 05:45.921
+Attention, le corrigé du TD coche une autre réponse : posez la question à votre
+
+05:45.921 --> 05:46.670
+enseignante.
+
+05:48.017 --> 05:49.798
+Le cours cite quatre attaques concrètes.
+
+05:50.058 --> 05:55.223
+Le rançongiciel : une pièce jointe chiffre vos fichiers, puis ceux du réseau, et on
+
+05:55.223 --> 05:56.716
+vous demande une rançon.
+
+05:56.976 --> 06:07.323
+En France, l’ANSSI en a traité 54 en 2019, et 192 en 2020 : 255 % de plus.
+
+06:07.823 --> 06:12.739
+Le phishing, ou hameçonnage : un email qui imite une banque ou une administration,
+
+06:12.739 --> 06:14.537
+pour voler votre mot de passe.
+
+06:14.797 --> 06:17.477
+Il réussit entre 12 et 25 fois sur cent.
+
+06:17.977 --> 06:22.871
+Le DDoS : des milliers de machines envoient des requêtes en même temps vers la même
+
+06:22.871 --> 06:24.757
+cible, qui devient inaccessible.
+
+06:25.257 --> 06:30.603
+Et la fuite de données, qui vient souvent de l’intérieur : un salarié malveillant,
+
+06:30.603 --> 06:34.384
+ou simplement négligent, avec une session laissée ouverte.
+
+06:36.000 --> 06:36.753
+Chapitre deux.
+
+06:37.013 --> 06:39.011
+Avant l’ordinateur, on chiffrait à la main.
+
+06:39.271 --> 06:41.370
+Et ces méthodes tombent toujours en exercice.
+
+06:42.617 --> 06:44.297
+Un crypto-système, c’est cinq éléments.
+
+06:44.557 --> 06:45.565
+P, les textes clairs.
+
+06:45.825 --> 06:47.075
+C, les textes chiffrés.
+
+06:47.335 --> 06:48.876
+K, l’ensemble des clés possibles.
+
+06:49.136 --> 06:49.885
+E, le chiffrement.
+
+06:50.145 --> 06:51.114
+D, le déchiffrement.
+
+06:51.374 --> 06:56.007
+Avec une seule règle : si on déchiffre ce qu’on a chiffré, avec la bonne clé, on
+
+06:56.007 --> 06:57.745
+retrouve le message de départ.
+
+06:58.245 --> 07:01.518
+La cryptanalyse, c’est retrouver le message sans connaître la clé.
+
+07:01.778 --> 07:04.088
+On classe les attaques selon ce que l’intrus possède.
+
+07:04.348 --> 07:06.772
+Texte chiffré seul : il n’a que le message chiffré.
+
+07:07.032 --> 07:08.486
+C’est le cas le plus dur pour lui.
+
+07:08.746 --> 07:12.318
+Texte clair connu : il a aussi quelques couples, clair et chiffré.
+
+07:12.578 --> 07:15.775
+Texte clair choisi : il fait chiffrer les messages qu’il veut.
+
+07:16.275 --> 07:19.072
+Un bon chiffrement doit résister même dans ce dernier cas.
+
+07:19.332 --> 07:23.401
+Et l’espace des clés doit être assez grand pour décourager la force brute,
+
+07:23.401 --> 07:25.600
+c’est-à-dire l’essai de toutes les clés.
+
+07:26.950 --> 07:28.082
+Le plus ancien : César.
+
+07:28.342 --> 07:29.968
+On décale chaque lettre de trois rangs.
+
+07:30.228 --> 07:30.851
+A devient D.
+
+07:31.111 --> 07:31.751
+B devient E.
+
+07:32.011 --> 07:35.083
+Et quand on arrive au bout, on recommence : X devient A.
+
+07:35.583 --> 07:37.300
+Chiffrons AVE CAESAR.
+
+07:37.560 --> 07:38.049
+A donne D.
+
+07:38.309 --> 07:39.185
+V donne Y.
+
+07:39.445 --> 07:40.087
+E donne H.
+
+07:40.347 --> 07:44.306
+Et ainsi de suite : on obtient D Y H, F D H V D U.
+
+07:44.566 --> 07:47.489
+La formule : c égale m plus 3, modulo 26.
+
+07:47.749 --> 07:49.172
+Pour déchiffrer, on enlève 3.
+
+07:49.672 --> 07:50.376
+Est-ce solide ?
+
+07:50.636 --> 07:51.153
+Pas du tout.
+
+07:51.413 --> 07:52.998
+Il n’y a que 26 clés possibles.
+
+07:53.258 --> 07:57.965
+Dans l’exemple du cours, on intercepte un message, et on essaie tous les décalages.
+
+07:58.225 --> 08:00.816
+Au treizième, on lit : tous les chemins mènent à Rome.
+
+08:01.076 --> 08:02.377
+C’est l’attaque par force brute.
+
+08:03.717 --> 08:07.573
+Améliorons : au lieu de décaler, on mélange complètement l’alphabet.
+
+08:07.833 --> 08:10.411
+Chaque lettre est remplacée par une autre, au hasard.
+
+08:10.671 --> 08:11.358
+Combien de clés ?
+
+08:11.618 --> 08:16.307
+Avec 27 symboles, factorielle 27 : dix puissance 28.
+
+08:16.567 --> 08:18.138
+La force brute devient impossible.
+
+08:18.638 --> 08:20.678
+Et pourtant, cela se casse en quelques minutes.
+
+08:20.938 --> 08:21.347
+Pourquoi ?
+
+08:21.607 --> 08:23.930
+Parce qu’une lettre est toujours remplacée par la même.
+
+08:24.190 --> 08:27.849
+Or, en français, certaines lettres sont beaucoup plus fréquentes.
+
+08:28.109 --> 08:29.674
+L’espace, 19 %.
+
+08:29.934 --> 08:31.044
+Le E, presque 14.
+
+08:31.544 --> 08:33.925
+On compte alors les symboles du message chiffré.
+
+08:34.185 --> 08:36.641
+Le plus fréquent est le P : c’est sans doute l’espace.
+
+08:36.901 --> 08:38.270
+Ensuite le K : c’est le E.
+
+08:38.530 --> 08:44.338
+On remplace, des petits mots apparaissent, LA, LES, DES, et on devine la suite.
+
+08:44.838 --> 08:46.182
+C’est l’analyse de fréquences.
+
+08:46.442 --> 08:50.030
+La leçon est importante : un grand nombre de clés ne suffit pas.
+
+08:51.383 --> 08:53.559
+Polybe remplace chaque lettre par deux chiffres.
+
+08:53.819 --> 08:56.342
+On range l’alphabet dans une grille de cinq sur cinq.
+
+08:56.602 --> 09:00.948
+Comme il y a 26 lettres pour 25 cases, I et J partagent la même.
+
+09:01.448 --> 09:03.402
+On lit d’abord la ligne, ensuite la colonne.
+
+09:03.662 --> 09:05.146
+Prenons B, O, N, N, E.
+
+09:05.406 --> 09:07.582
+B : ligne 1, colonne 2, donc 12.
+
+09:07.842 --> 09:10.528
+O : ligne 3, colonne 4, donc 34.
+
+09:10.788 --> 09:11.845
+N : 33.
+
+09:12.105 --> 09:13.046
+Encore 33.
+
+09:13.306 --> 09:14.061
+Et E : 15.
+
+09:14.561 --> 09:16.495
+Le piège, c’est l’ordre : ligne puis colonne.
+
+09:16.755 --> 09:20.481
+Si vous inversez, B devient 21, et 21, c’est F.
+
+09:20.981 --> 09:21.660
+Est-ce plus sûr ?
+
+09:21.920 --> 09:22.190
+Non.
+
+09:22.450 --> 09:26.228
+Une lettre donne toujours le même nombre, donc l’analyse de fréquences marche
+
+09:26.228 --> 09:26.571
+encore.
+
+09:27.917 --> 09:32.276
+Vigenère règle enfin ce défaut : la même lettre ne sera pas toujours chiffrée
+
+09:32.276 --> 09:32.673
+pareil.
+
+09:32.933 --> 09:37.279
+Le principe : chaque lettre a son propre décalage, donné par un mot-clé.
+
+09:37.779 --> 09:40.822
+Le message : HELLO WORLD.
+
+09:41.082 --> 09:44.745
+La clé, ECS, qu’on répète sous le message, autant de fois qu’il faut.
+
+09:45.245 --> 09:48.867
+On remplace les lettres par leur rang, en partant de A égale 0.
+
+09:49.127 --> 09:50.004
+H, c’est 7.
+
+09:50.264 --> 09:50.959
+E, c’est 4.
+
+09:51.219 --> 09:52.856
+7 plus 4, 11 : c’est L.
+
+09:53.116 --> 09:55.153
+E plus C : 4 plus 2, 6 : G.
+
+09:55.413 --> 09:58.077
+L plus S : 11 plus 18, 29.
+
+09:58.337 --> 10:02.783
+On dépasse 26, donc on enlève 26 : il reste 3, c’est D.
+
+10:03.043 --> 10:04.340
+On continue ainsi jusqu’au bout.
+
+10:04.840 --> 10:07.048
+Regardez les deux L de HELLO.
+
+10:07.308 --> 10:09.163
+Le premier donne D, le second donne P.
+
+10:09.423 --> 10:14.103
+La même lettre, deux résultats : l’analyse de fréquences simple ne marche plus.
+
+10:14.603 --> 10:16.314
+Pour déchiffrer, on soustrait la clé.
+
+10:16.574 --> 10:18.908
+Et le piège le plus courant : compter A comme 1.
+
+10:19.168 --> 10:19.734
+A vaut zéro.
+
+10:21.083 --> 10:21.450
+À vous.
+
+10:21.710 --> 10:24.102
+Le message est BAC, la clé est CLE.
+
+10:24.362 --> 10:25.187
+Quel est le résultat ?
+
+10:25.447 --> 10:27.686
+Mettez en pause si vous avez besoin de temps.
+
+10:38.336 --> 10:39.652
+Réponse A : D, L, G.
+
+10:39.912 --> 10:41.215
+1 plus 2, 3, donc D.
+
+10:41.475 --> 10:43.115
+0 plus 11, 11, donc L.
+
+10:43.375 --> 10:44.863
+2 plus 4, 6, donc G.
+
+10:45.123 --> 10:48.995
+Si vous avez trouvé E, M, H, vous avez compté A comme 1.
+
+10:50.600 --> 10:51.365
+Chapitre trois.
+
+10:51.625 --> 10:53.286
+On passe à l’ordinateur, donc aux bits.
+
+10:54.550 --> 10:58.219
+Symétrique veut dire : la même clé pour chiffrer et pour déchiffrer.
+
+10:58.479 --> 11:00.421
+Alice et Bob la connaissent tous les deux.
+
+11:00.681 --> 11:04.951
+Le problème est évident : il faut se la transmettre avant, par un canal sûr.
+
+11:05.451 --> 11:07.630
+Première famille : le chiffrement par flux.
+
+11:07.890 --> 11:09.658
+On chiffre bit après bit, sans attendre.
+
+11:09.918 --> 11:12.498
+C’est idéal pour le temps réel : la voix, la vidéo.
+
+11:12.758 --> 11:17.476
+Exemples : RC4, E0 dans le Bluetooth, et A5 dans le GSM.
+
+11:17.976 --> 11:20.201
+Deuxième famille : le chiffrement par blocs.
+
+11:20.461 --> 11:24.536
+On découpe en blocs de taille fixe, 64 ou 128 bits.
+
+11:24.796 --> 11:26.630
+Exemples : DES et AES.
+
+11:27.130 --> 11:29.174
+L’opération de base du flux, c’est le XOR.
+
+11:29.434 --> 11:30.329
+Même bit : zéro.
+
+11:30.589 --> 11:31.648
+Bits différents : un.
+
+11:31.908 --> 11:37.092
+Un générateur fabrique une suite pseudo-aléatoire à partir de la clé, et on fait un
+
+11:37.092 --> 11:38.342
+XOR avec le message.
+
+11:38.602 --> 11:43.713
+Et si on refait le même XOR, on retrouve le message : c’est la même opération dans
+
+11:43.713 --> 11:44.585
+les deux sens.
+
+11:45.950 --> 11:47.980
+Un algorithme par blocs ne chiffre qu’un bloc.
+
+11:48.240 --> 11:49.547
+Comment chiffrer un long message ?
+
+11:49.807 --> 11:51.376
+C’est le rôle du mode opératoire.
+
+11:51.876 --> 11:53.087
+Le plus simple : ECB.
+
+11:53.347 --> 11:55.832
+Chaque bloc est chiffré tout seul, avec la même clé.
+
+11:56.092 --> 11:59.408
+Voici une image, et je l’ai réellement chiffrée avec AES.
+
+11:59.668 --> 12:03.022
+En mode ECB, regardez : on reconnaît encore la montagne !
+
+12:03.522 --> 12:03.931
+Pourquoi ?
+
+12:04.191 --> 12:07.600
+Parce que deux blocs identiques donnent toujours le même bloc chiffré.
+
+12:07.860 --> 12:09.870
+Les zones de même couleur restent visibles.
+
+12:10.370 --> 12:15.098
+Avec le mode CBC, sur la même image, avec la même clé : plus rien, que du bruit.
+
+12:15.598 --> 12:20.826
+ECB garde un avantage : il est simple, et on peut modifier un bloc sans refaire
+
+12:20.826 --> 12:21.753
+tout le reste.
+
+12:22.013 --> 12:23.606
+Mais pour la sécurité, on l’évite.
+
+12:24.950 --> 12:26.685
+CBC, c’est l’enchaînement des blocs.
+
+12:26.945 --> 12:31.267
+Avant de chiffrer un bloc, on fait un XOR avec le bloc chiffré précédent.
+
+12:31.527 --> 12:35.309
+Et pour le premier, qui n’a pas de précédent, on utilise un vecteur
+
+12:35.309 --> 12:36.608
+d’initialisation, l’IV.
+
+12:37.108 --> 12:42.389
+Faisons un petit exercice, avec un chiffrement jouet : chiffrer, c’est faire un XOR
+
+12:42.389 --> 12:43.471
+avec la clé 0110.
+
+12:43.731 --> 12:44.764
+L’IV vaut 1010.
+
+12:45.024 --> 12:46.776
+Et on a deux blocs identiques : 0011.
+
+12:47.276 --> 12:47.837
+Bloc 1.
+
+12:48.097 --> 12:49.460
+IV XOR message : 1001.
+
+12:49.720 --> 12:51.717
+On chiffre avec la clé : 1111.
+
+12:51.977 --> 12:52.579
+Bloc 2.
+
+12:52.839 --> 12:57.278
+On prend le chiffré précédent, 1111, XOR le message : 1100.
+
+12:57.538 --> 12:58.634
+On chiffre : 1010.
+
+12:58.894 --> 13:01.522
+Deux blocs identiques, deux résultats différents.
+
+13:01.782 --> 13:03.980
+En ECB, on aurait eu 0101 deux fois.
+
+13:04.480 --> 13:09.207
+Pour déchiffrer, on déchiffre d’abord, puis on fait le XOR avec le bloc chiffré
+
+13:09.207 --> 13:09.805
+précédent.
+
+13:10.065 --> 13:13.166
+Son défaut, selon le cours : les erreurs se propagent.
+
+13:14.517 --> 13:16.174
+À quoi sert l’IV, dans le mode CBC ?
+
+13:21.824 --> 13:22.526
+Réponse B.
+
+13:22.786 --> 13:25.220
+Le premier bloc n’a pas de bloc chiffré avant lui.
+
+13:25.480 --> 13:26.593
+L’IV prend sa place.
+
+13:28.200 --> 13:31.464
+Chapitre quatre : DES, 3DES et AES.
+
+13:31.724 --> 13:33.034
+Ici, il y a beaucoup de nombres.
+
+13:33.294 --> 13:35.372
+Retenez-les bien, ce sont des points faciles.
+
+13:36.617 --> 13:39.257
+DES chiffre des blocs de 64 bits.
+
+13:39.517 --> 13:43.975
+La clé fait aussi 64 bits, mais 8 servent au contrôle de parité.
+
+13:44.235 --> 13:47.574
+Il reste 56 bits utiles : c’est le nombre à retenir.
+
+13:48.074 --> 13:48.889
+Suivons un bloc.
+
+13:49.149 --> 13:53.453
+Il passe d’abord par une permutation initiale, IP, qui mélange l’ordre des bits.
+
+13:53.713 --> 13:55.475
+Puis il traverse seize tours identiques.
+
+13:55.735 --> 14:00.058
+Chaque tour utilise sa propre sous-clé, de 48 bits, de K1 à K16.
+
+14:00.318 --> 14:02.840
+Et enfin, la permutation inverse, IP moins 1.
+
+14:03.340 --> 14:04.799
+Comment fabrique-t-on les sous-clés ?
+
+14:05.059 --> 14:08.522
+PC-1 enlève les 8 bits de parité : il reste 56.
+
+14:08.782 --> 14:10.563
+On coupe en deux moitiés de 28.
+
+14:10.823 --> 14:14.197
+À chaque tour, chaque moitié tourne d’un ou deux bits vers la gauche.
+
+14:14.457 --> 14:16.377
+Et PC-2 choisit 48 bits.
+
+14:16.877 --> 14:21.574
+Pour déchiffrer, c’est très élégant : on garde le même circuit, et on donne les
+
+14:21.574 --> 14:23.596
+sous-clés à l’envers, de K16 à K1.
+
+14:24.950 --> 14:26.095
+Que se passe-t-il dans un tour ?
+
+14:26.355 --> 14:31.963
+On coupe le bloc en deux moitiés de 32 bits : la gauche L, et la droite R.
+
+14:32.463 --> 14:34.741
+La nouvelle gauche, c’est simplement l’ancienne droite.
+
+14:35.001 --> 14:39.540
+La nouvelle droite, c’est l’ancienne gauche, XOR le résultat de la fonction f,
+
+14:39.540 --> 14:41.343
+appliquée à R et à la sous-clé.
+
+14:41.603 --> 14:42.110
+C’est tout.
+
+14:42.610 --> 14:44.394
+La fonction f se fait en quatre étapes.
+
+14:44.654 --> 14:50.768
+Expansion : on passe de 32 à 48 bits, en recopiant certains bits, pour avoir la
+
+14:50.768 --> 14:52.936
+même taille que la sous-clé.
+
+14:53.196 --> 14:54.347
+XOR avec la sous-clé.
+
+14:54.607 --> 14:58.152
+Les huit boîtes S : chacune prend 6 bits, et en rend 4.
+
+14:58.412 --> 14:59.517
+On revient à 32.
+
+14:59.777 --> 15:03.990
+C’est la seule partie non linéaire : le cœur de la sécurité de DES.
+
+15:04.250 --> 15:06.474
+Et une permutation P, pour finir le mélange.
+
+15:06.974 --> 15:09.974
+La question classique : faut-il inverser f pour déchiffrer ?
+
+15:10.234 --> 15:10.854
+Non, jamais.
+
+15:11.114 --> 15:13.408
+Grâce au XOR, il suffit de la recalculer.
+
+15:14.750 --> 15:15.861
+L’exercice classique.
+
+15:16.121 --> 15:20.895
+On donne six bits, 0 1 1 0 1 1, et on demande la sortie de la boîte S5.
+
+15:21.395 --> 15:26.608
+Les deux bits des extrémités donnent la ligne : 0 et 1, donc 01 : la ligne 1.
+
+15:26.868 --> 15:30.832
+Les quatre bits du milieu donnent la colonne : 1101, donc 13.
+
+15:31.332 --> 15:33.527
+On lit la case : ligne 1, colonne 13.
+
+15:33.787 --> 15:34.566
+On trouve 9.
+
+15:34.826 --> 15:36.654
+Et on l’écrit sur quatre bits : 1001.
+
+15:36.914 --> 15:37.746
+C’est la réponse.
+
+15:38.246 --> 15:39.294
+Deux erreurs fréquentes.
+
+15:39.554 --> 15:44.072
+Prendre les deux premiers bits pour la ligne : non, c’est le premier et le dernier.
+
+15:44.332 --> 15:48.012
+Et commencer à compter à un : lignes et colonnes commencent à zéro.
+
+15:49.350 --> 15:54.011
+56 bits de clé, cela fait 72 millions de milliards de clés.
+
+15:54.271 --> 15:56.902
+Cela semblait énorme en 1975.
+
+15:57.162 --> 16:02.985
+Mais en 1998, une machine construite pour cela, Deep Crack, retrouve la clé en
+
+16:02.985 --> 16:05.449
+quelques jours, en essayant tout.
+
+16:05.949 --> 16:08.978
+Première idée : chiffrer deux fois, avec deux clés.
+
+16:09.238 --> 16:10.044
+C’est 2DES.
+
+16:10.304 --> 16:12.162
+On espère 112 bits de sécurité.
+
+16:12.422 --> 16:14.081
+Mais il existe l’attaque par le milieu.
+
+16:14.341 --> 16:18.255
+L’attaquant chiffre d’un côté, déchiffre de l’autre, et cherche où les deux se
+
+16:18.255 --> 16:18.857
+rencontrent.
+
+16:19.117 --> 16:21.244
+Cela lui coûte à peine le double de DES.
+
+16:21.744 --> 16:23.828
+Donc on passe à trois : 3DES.
+
+16:24.088 --> 16:26.982
+On chiffre, on déchiffre, on chiffre, avec trois clés.
+
+16:27.242 --> 16:28.440
+Pourquoi déchiffrer au milieu ?
+
+16:28.700 --> 16:34.784
+Pour la compatibilité : si les trois clés sont égales, 3DES redevient un simple
+
+16:34.784 --> 16:35.092
+DES.
+
+16:35.592 --> 16:37.244
+C’est robuste, mais trois fois plus lent.
+
+16:37.504 --> 16:39.957
+Une solution temporaire, en attendant AES.
+
+16:41.317 --> 16:42.694
+AES remplace DES.
+
+16:42.954 --> 16:45.086
+Comparez-les, c’est la question la plus fréquente.
+
+16:45.346 --> 16:50.264
+L’architecture : DES est un réseau de Feistel, AES est un réseau de
+
+16:50.264 --> 16:52.099
+substitution-permutation.
+
+16:52.359 --> 16:56.865
+Le bloc : 64 bits pour DES, 128 pour AES.
+
+16:57.125 --> 17:03.190
+La clé : 56 bits contre 128, 192 ou 256.
+
+17:03.690 --> 17:12.427
+Le nombre de tours d’AES dépend de la clé : 10 tours pour 128 bits, 12 pour 192, 14
+
+17:12.427 --> 17:13.374
+pour 256.
+
+17:13.634 --> 17:15.212
+DES en a toujours 16.
+
+17:15.712 --> 17:21.646
+Côté sécurité, 2 puissance 128 clés : la recherche exhaustive est impossible.
+
+17:21.906 --> 17:26.277
+Et il a été conçu pour résister aux cryptanalyses linéaire et différentielle.
+
+17:26.537 --> 17:30.299
+Il est même 2,7 fois plus rapide que 3DES.
+
+17:30.799 --> 17:37.672
+Un détail : le tableau du cours donne aussi des blocs de 192 et 256 bits.
+
+17:37.932 --> 17:39.808
+Cela, c’est Rijndael, l’algorithme d’origine.
+
+17:40.068 --> 17:43.062
+La norme AES, elle, fixe le bloc à 128.
+
+17:44.417 --> 17:46.504
+Pourquoi 2DES n’apporte-t-il presque rien ?
+
+17:52.154 --> 17:53.960
+Réponse B : l’attaque par le milieu.
+
+17:54.220 --> 17:59.975
+Au lieu de 2 puissance 112 essais, il en suffit de 2 puissance 57 environ.
+
+18:01.317 --> 18:02.132
+On récapitule.
+
+18:02.392 --> 18:05.648
+Une attaque réalise une menace, qui exploite une vulnérabilité.
+
+18:05.908 --> 18:11.197
+Cinq services : authentification, contrôle d’accès, confidentialité, intégrité,
+
+18:11.197 --> 18:12.268
+non-répudiation.
+
+18:12.528 --> 18:13.653
+Plus la disponibilité.
+
+18:13.913 --> 18:14.994
+Passive : on observe.
+
+18:15.254 --> 18:16.199
+Active : on modifie.
+
+18:16.699 --> 18:18.702
+César : plus 3, 26 clés.
+
+18:18.962 --> 18:20.946
+Substitution : cassée par les fréquences.
+
+18:21.206 --> 18:25.049
+Vigenère : clair plus clé, modulo 26, avec A égale zéro.
+
+18:25.549 --> 18:27.201
+ECB : même bloc, même chiffré.
+
+18:27.461 --> 18:31.195
+CBC : XOR avec le bloc précédent, et l’IV au départ.
+
+18:31.455 --> 18:35.486
+DES : 64, 56, 16, 48.
+
+18:35.746 --> 18:37.490
+2DES : attaque par le milieu.
+
+18:37.750 --> 18:39.766
+3DES : trois fois plus lent.
+
+18:40.026 --> 18:43.718
+AES : 128 bits, 10, 12 ou 14 tours.
+
+18:45.083 --> 18:49.585
+Pour vous entraîner : chiffrez votre prénom avec César, puis avec Vigenère.
+
+18:49.845 --> 18:51.371
+Relisez une case de la boîte S5.
+
+18:51.631 --> 18:54.506
+Et refaites le petit exemple de CBC sur quatre bits.
+
+18:55.006 --> 18:59.267
+Si ces trois exercices passent, vous pouvez entrer à l’examen avec confiance.
+
+18:59.527 --> 19:00.204
+Bon courage.

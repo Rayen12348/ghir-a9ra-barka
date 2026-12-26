@@ -12,7 +12,7 @@ ordre: 12
 
 Même UE que IoT.
 
-Pour commencer : [[Vidéo - Analyse de données avec R, tout le cours en 6 minutes]].
+Pour commencer : [[Vidéo - Analyse de données avec R, tout le cours expliqué]] (19 min).
 
 ## Plan du cours
 

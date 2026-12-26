@@ -11,6 +11,8 @@ ordre: 6
 |---|---|---|---|---|---|---|---|
 | Cloud & Big Data (`573103510`) | 1,5 | 3 | Mixte | 21 h | — | 21 h | 42 h |
 
+Pour commencer : [[Vidéo - Virtualisation et Cloud, tout le cours expliqué]] (23 min).
+
 ## Le guide complet
 
 [[Virtualisation et Cloud - Guide complet.pdf]] (43 pages) reprend les quatre chapitres en mots simples, avec des croquis et des astuces pour retenir. Puis une méthode pour chaque type de question (p. 22), trois QCM de 20 questions (p. 24), trois examens blancs (p. 30, corrigés p. 36) et une synthèse à relire la veille (p. 42).

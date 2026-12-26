@@ -11,6 +11,8 @@ ordre: 2
 |---|---|---|---|---|---|---|---|
 | Développement d'applications (`573103520`) | 1 | 2 | Mixte | 10,5 h | — | 21 h | 31,5 h |
 
+Pour commencer : [[Vidéo - Développement Mobile, tout le cours expliqué]] (23 min).
+
 ## Le guide complet
 
 [[Développement mobile - Guide complet.pdf]] (48 pages) reprend tout en mots simples, avec des croquis : les bases (p. 4), les styles et Flexbox (p. 9), la navigation (p. 15) et Redux (p. 18). Puis une méthode pour chaque type de question (p. 23), deux QCM de 20 questions (p. 25), trois examens blancs (p. 29, corrigés p. 37) et une synthèse à relire la veille (p. 47).

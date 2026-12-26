@@ -11,6 +11,8 @@ ordre: 9
 |---|---|---|---|---|---|---|---|
 | Langue et Entreprenariat (`573103550`, transversale) | 1 | 2 | Contrôle continu | 21 h | — | — | 21 h |
 
+Pour commencer : [[Vidéo - Entreprenariat, tout le cours expliqué]] (28 min).
+
 Le cours cherche à **comprendre le phénomène entrepreneurial**, autour de deux grands axes : la notion d'entrepreneuriat et sa conceptualisation, puis le processus entrepreneurial.
 
 ## Le guide complet
