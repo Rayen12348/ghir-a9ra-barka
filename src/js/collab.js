@@ -63,6 +63,13 @@ export const collab = {
   get enabled() {
     return Boolean(base());
   },
+  // Who is online, on the whole site or on one matière: the class (green) and the moderation (red).
+  who(matiere) {
+    const o = this.online;
+    const all = (matiere ? o.pages?.[matiere] : o.total) ?? 0;
+    const mods = Math.min(all, (matiere ? o.modPages?.[matiere] : o.mods) ?? 0);
+    return { all, mods, others: all - mods };
+  },
   get me() {
     return me;
   },
@@ -369,7 +376,7 @@ function hello(since) {
 // The key was typed, changed or removed (here or in another tab).
 function checkAdmin() {
   collab.moderator = null;
-  if (collab.admin && ws?.readyState === WebSocket.OPEN) hello(collab.v);
+  if (ws?.readyState === WebSocket.OPEN) hello(collab.v);
   collab.status.emit();
 }
 

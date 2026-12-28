@@ -14,7 +14,8 @@
 //
 // WebSocket messages (JSON, plus the text heartbeat 'ping' → 'pong'):
 //   → { t: 'hello', cid, page, since, admin? }   then ← { t: 'change', nodes } … ← { t: 'synced', v, epoch, needsCode, admin, online }
-//     (admin: true only for the right moderation key; told to that browser alone)
+//     (admin: true only for the right moderation key)
+//     online: { total, pages: { matière: n }, mods, modPages }   mods: how many of them have the key, shown in red
 //   → { t: 'here', cid, page }           which matière this browser is looking at
 //   → { t: 'put', op, node, secret, code?, admin? }   ← { t: 'ack', op, node } | { t: 'nack', op, error, retry }
 //   → { t: 'del', op, id, secret, code?, admin? }     (same answers)
@@ -306,9 +307,10 @@ export class ClassRoom extends DurableObject {
     if (msg.t === 'hello' || msg.t === 'here') {
       const cid = typeof msg.cid === 'string' ? msg.cid.slice(0, 40) : att.cid;
       const page = typeof msg.page === 'string' ? msg.page.slice(0, LIMITS.matiere) : null;
-      ws.serializeAttachment({ ...att, cid, page });
+      const mod = msg.t === 'hello' ? this.isAdmin(msg.admin) : Boolean(att.mod);
+      ws.serializeAttachment({ ...att, cid, page, mod });
       this.schedulePresence();
-      if (msg.t === 'hello') this.sendSync(ws, Math.max(0, Number(msg.since) || 0), this.isAdmin(msg.admin));
+      if (msg.t === 'hello') this.sendSync(ws, Math.max(0, Number(msg.since) || 0), mod);
       return;
     }
     if (msg.t === 'put' || msg.t === 'del') {
@@ -356,14 +358,17 @@ export class ClassRoom extends DurableObject {
   // ── Presence: unique browsers online, per matière ──────────────────
   online() {
     const all = new Set();
+    const mods = new Set();
     const pages = {};
     for (const ws of this.ctx.getWebSockets()) {
       const att = ws.deserializeAttachment();
       if (!att?.cid) continue;
       all.add(att.cid);
+      if (att.mod) mods.add(att.cid);
       if (att.page) (pages[att.page] ??= new Set()).add(att.cid);
     }
-    return { total: all.size, pages: Object.fromEntries(Object.entries(pages).map(([k, s]) => [k, s.size])) };
+    const sizes = (keep) => Object.fromEntries(Object.entries(pages).map(([k, s]) => [k, [...s].filter(keep).length]).filter(([, n]) => n));
+    return { total: all.size, pages: sizes(() => true), mods: mods.size, modPages: mods.size ? sizes((cid) => mods.has(cid)) : {} };
   }
 
   schedulePresence() {

@@ -430,16 +430,20 @@ export function quickAdd({ parent, matiere, x, y }) {
 }
 
 // ── "En ligne" indicator in the bar + its popover ────────────────────
+// The same for everyone: the class in green, whoever has the moderation key in red.
+export const lights = ({ others, mods }) => [
+  others || !mods ? `<span class="live-dot"></span><span class="live-n">${others}</span>` : '',
+  mods ? `<span class="live-dot is-moderator"></span><span class="live-n">${mods}</span>` : '',
+].join('');
+
 export function mountPresence(el) {
   const paint = () => {
     const s = collab.state;
-    const n = collab.online.total;
+    const { all: n, mods } = collab.who();
     const pending = collab.pending;
     el.dataset.state = s;
-    // Red lights instead of green ones, only in the moderator's own browser.
-    document.documentElement.toggleAttribute('data-moderator', collab.moderator === true);
-    el.title = s === 'online' ? `${n} personne${n > 1 ? 's' : ''} en ligne${collab.moderator ? ' · mode modération' : ''}` : s === 'polling' ? 'Connecté (mode lent : le réseau bloque le temps réel)' : s === 'connecting' ? 'Connexion…' : 'Hors ligne : tes ajouts attendent ici';
-    el.innerHTML = `<span class="live-dot"></span><span class="live-n">${s === 'online' ? n : s === 'polling' ? icon('users') : s === 'connecting' ? '…' : 'hors ligne'}</span>${pending ? `<span class="live-pending" title="${pending} ajout(s) pas encore envoyé(s)">${pending}</span>` : ''}`;
+    el.title = s === 'online' ? `${n} personne${n > 1 ? 's' : ''} en ligne${mods ? `, dont ${mods} à la modération (en rouge)` : ''}` : s === 'polling' ? 'Connecté (mode lent : le réseau bloque le temps réel)' : s === 'connecting' ? 'Connexion…' : 'Hors ligne : tes ajouts attendent ici';
+    el.innerHTML = `${s === 'online' ? lights(collab.who()) : `<span class="live-dot"></span><span class="live-n">${s === 'polling' ? icon('users') : s === 'connecting' ? '…' : 'hors ligne'}</span>`}${pending ? `<span class="live-pending" title="${pending} ajout(s) pas encore envoyé(s)">${pending}</span>` : ''}`;
   };
   paint();
   return collab.status.on(paint);
@@ -449,14 +453,15 @@ export function presencePanel(el, keep) {
   const render = () => {
     const s = collab.state;
     const adminOpen = el.querySelector('.live-admin')?.open;
+    const who = collab.who();
     const pages = Object.entries(collab.online.pages ?? {}).map(([id, n]) => [matieres.get(id), n]).filter(([m]) => m).sort((a, b) => b[1] - a[1]);
     const label = { online: 'connecté en temps réel', polling: 'connecté (mode lent)', connecting: 'connexion…', offline: 'hors ligne', off: 'désactivé' }[s];
     el.innerHTML = `
       <div class="pop-title">${icon('users')} la classe <span class="pop-sub">${label}</span></div>
-      ${s === 'online' ? `<p class="live-big"><b>${collab.online.total}</b> en ligne en ce moment</p>` : ''}
+      ${s === 'online' ? `<p class="live-big">${who.others || !who.mods ? `<b>${who.others}</b> en ligne en ce moment` : ''}${who.mods ? `<span class="live-mod"><b class="is-moderator">${who.mods}</b> modération</span>` : ''}</p>` : ''}
       ${s === 'offline' ? '<p class="muted small">Pas de connexion au serveur des ajouts. Tout le reste du site marche, et ce que tu ajoutes est gardé ici puis envoyé tout seul.</p>' : ''}
       ${s === 'polling' ? '<p class="muted small">Ce réseau bloque le temps réel : les ajouts passent quand même, avec quelques secondes de retard.</p>' : ''}
-      ${pages.length ? `<div class="live-pages">${pages.slice(0, 8).map(([m, n]) => `<a class="live-page" href="#/m/${m.id}" style="--c:var(--${m.color})"><span>${esc(m.name)}</span><b>${n}</b></a>`).join('')}</div>` : ''}
+      ${pages.length ? `<div class="live-pages">${pages.slice(0, 8).map(([m]) => `<a class="live-page" href="#/m/${m.id}" style="--c:var(--${m.color})"><span>${esc(m.name)}</span><span class="live-count">${lights(collab.who(m.id))}</span></a>`).join('')}</div>` : ''}
       ${collab.pending ? `<div class="live-wait">${icon('clock')} ${collab.pending} ajout${collab.pending > 1 ? 's' : ''} en attente d’envoi <button class="btn sm" data-retry>réessayer</button></div>` : ''}
       <label class="live-field">${icon('type')}<input class="field" data-name placeholder="ton prénom" maxlength="40" value="${esc(store.get('name', ''))}"></label>
       ${collab.needsCode ? `<label class="live-field">${icon('shield')}<input class="field" data-code placeholder="code de la classe" value="${esc(collab.code)}" autocomplete="off"></label>${collab.codeRejected ? '<p class="composer-err">Ce code n’est pas le bon.</p>' : ''}` : ''}
@@ -472,7 +477,7 @@ export function presencePanel(el, keep) {
     const answer = collab.state === 'online' ? collab.moderator : null;
     p.className = answer === false ? 'composer-err' : 'muted small';
     p.textContent = answer === false ? 'Cette clé n’est pas la bonne.'
-      : answer ? 'Clé acceptée : ton voyant est rouge, pour toi seulement, et tu peux supprimer n’importe quel ajout.'
+      : answer ? 'Clé acceptée : tout le monde te voit en rouge, et tu peux supprimer n’importe quel ajout.'
         : 'Avec la clé, tu peux supprimer n’importe quel ajout.';
   };
   render();

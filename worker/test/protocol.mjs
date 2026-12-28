@@ -210,7 +210,7 @@ await test('export needs the admin key', async () => {
   assert.ok(ok.body.nodes.length > 5);
 });
 
-await test('only the right moderation key is confirmed, and only to its owner', async () => {
+await test('only the right moderation key is confirmed, and everyone sees who has it counted apart', async () => {
   const mod = await new Client({ name: 'mod', admin: ADMIN }).connect();
   const wrong = await new Client({ name: 'wrong', admin: `${ADMIN}x` }).connect();
   const odd = await new Client({ name: 'odd', admin: { toString: ADMIN } }).connect();
@@ -219,8 +219,22 @@ await test('only the right moderation key is confirmed, and only to its owner', 
   assert.equal(wrong.moderator, false);
   assert.equal(odd.moderator, false);
   assert.equal(none.moderator, false);
+  assert.equal(none.presence.mods, 1, 'known as soon as someone connects');
+  const tab2 = await new Client({ cid: mod.cid, admin: ADMIN, page: 'big-data' }).connect();
+  mod.here(M);
   await sleep(1600);
-  assert.deepEqual(Object.keys(none.presence).sort(), ['pages', 'total'], 'presence says nothing about the moderator');
+  for (const c of [mod, wrong, none, alice]) {
+    assert.equal(c.presence.mods, 1, 'one moderator, however many tabs');
+    assert.deepEqual(c.presence.modPages, { [M]: 1, 'big-data': 1 });
+    assert.ok(c.presence.total >= 6, 'the moderator is in the total too');
+  }
+  assert.ok(!JSON.stringify(none.presence).includes(mod.cid), 'never says which browser');
+  tab2.close();
+  mod.admin = undefined;
+  mod.ws.send(JSON.stringify({ t: 'hello', cid: mod.cid, page: M, since: mod.since }));
+  await sleep(1600);
+  assert.equal(none.presence.mods, 0, 'key removed: back to green');
+  assert.deepEqual(none.presence.modPages, {});
   for (const c of [mod, wrong, odd, none]) c.close();
 });
 

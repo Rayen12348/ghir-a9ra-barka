@@ -6,7 +6,7 @@ import { esc, store, fmtDate, isMobile } from '../util.js';
 import { enhance } from '../enhance.js';
 import { notFound } from './notfound.js';
 import { collab } from '../collab.js';
-import { mountThread } from '../contribs.js';
+import { lights, mountThread } from '../contribs.js';
 
 export function docCard(it) {
   const corr = it.corrections.map((id) => items.get(id)).filter(Boolean);
@@ -59,9 +59,9 @@ export function renderMatiere(view, { params: [id], query }) {
   const live = view.querySelector('.m-live');
   const paintLive = () => {
     if (!live) return;
-    const here = collab.online.pages?.[m.id] ?? 0;
+    const here = collab.who(m.id);
     const adds = collab.count(`m:${m.id}`) + itemsOf(m).reduce((n, it) => n + collab.count(it.id), 0);
-    live.innerHTML = [collab.state === 'online' && here ? `<span class="live-dot"></span>${here} ici` : '', adds ? `${adds} ajout${adds > 1 ? 's' : ''} de la classe` : ''].filter(Boolean).join(' · ');
+    live.innerHTML = [collab.state === 'online' && here.all ? `${lights(here)} ici` : '', adds ? `${adds} ajout${adds > 1 ? 's' : ''} de la classe` : ''].filter(Boolean).join(' · ');
   };
   paintLive();
   const offLive = [collab.status.on(paintLive), collab.events.on(paintLive)];
