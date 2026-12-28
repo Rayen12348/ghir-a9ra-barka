@@ -1,0 +1,1210 @@
+WEBVTT
+
+00:00:02.301 --> 00:00:07.855
+Chapitre 3 : CORBA. Appeler un objet distant, même s’il est écrit dans un autre
+
+00:00:07.855 --> 00:00:08.417
+langage.
+
+00:00:10.618 --> 00:00:16.288
+Une banque a un vieux serveur, écrit en C++, sous Linux. Une agence développe un
+
+00:00:16.288 --> 00:00:20.045
+client, en Java, sous Windows. Ils doivent se parler.
+
+00:00:20.465 --> 00:00:24.196
+RMI ? Impossible : il ne relie que deux programmes Java.
+
+00:00:24.616 --> 00:00:30.234
+Et le problème est général. Il n’y a pas de consensus : ni sur les langages, ni sur
+
+00:00:30.234 --> 00:00:35.650
+les plateformes, ni sur les systèmes, ni sur les protocoles, ni sur les formats.
+
+00:00:35.650 --> 00:00:38.290
+CORBA est la recherche de ce consensus.
+
+00:00:39.984 --> 00:00:45.680
+CORBA veut dire Common Object Request Broker Architecture. C’est un middleware, qui
+
+00:00:45.680 --> 00:00:51.513
+permet de créer des applications réparties, multi langages, et multi plateformes. Ces
+
+00:00:51.513 --> 00:00:56.934
+deux mots sont votre signal : si un sujet d’examen les contient, la réponse est
+
+00:00:56.934 --> 00:00:57.346
+CORBA.
+
+00:00:57.766 --> 00:01:00.936
+C’est une architecture ouverte, indépendante du constructeur.
+
+00:01:01.356 --> 00:01:03.055
+Elle est essentiellement orientée objet.
+
+00:01:03.475 --> 00:01:08.901
+Et ce n’est pas un logiciel. C’est une norme, écrite par l’OMG, l’Object Management
+
+00:01:08.901 --> 00:01:13.804
+Group. Plusieurs éditeurs la réalisent, et leurs produits savent se parler.
+
+00:01:15.501 --> 00:01:21.787
+Niveau trois : CORBA. Et si le client est en C plus plus, et le serveur en Java ? On
+
+00:01:21.787 --> 00:01:24.856
+ne peut plus partager une interface Java.
+
+00:01:25.276 --> 00:01:30.507
+Alors on écrit le contrat dans un langage neutre : l’IDL. Ce n’est pas un langage de
+
+00:01:30.507 --> 00:01:32.936
+programmation. Il ne fait que déclarer.
+
+00:01:33.356 --> 00:01:39.187
+Au centre, l’ORB : un bus virtuel qui transporte les requêtes, sans que le client
+
+00:01:39.187 --> 00:01:44.513
+connaisse l’adresse du serveur. Sur le réseau, les ORB se parlent en IIOP.
+
+00:01:44.933 --> 00:01:51.016
+Chaque objet a une identité unique : son IOR. Et côté serveur, un adaptateur, le POA,
+
+00:01:51.016 --> 00:01:54.237
+branche le vrai code, le servant, sur le bus.
+
+00:01:55.934 --> 00:02:01.443
+Voici le schéma à savoir redessiner de mémoire. Aux deux extrémités : l’objet client,
+
+00:02:01.443 --> 00:02:04.229
+et le servant, l’objet qui fait le travail.
+
+00:02:04.649 --> 00:02:09.886
+Entre eux, un contrat, écrit en IDL. À partir de lui, on génère la souche, côté
+
+00:02:09.886 --> 00:02:15.387
+client, et le squelette, côté serveur. Le client peut être en C++, et le serveur en
+
+00:02:15.387 --> 00:02:17.972
+Java : ils ne partagent que ce contrat.
+
+00:02:18.392 --> 00:02:25.133
+De chaque côté, un ORB, le bus de communication. Et entre les deux ORB, un protocole
+
+00:02:25.133 --> 00:02:28.022
+: IIOP, Internet Inter-ORB Protocol.
+
+00:02:28.442 --> 00:02:34.107
+Côté serveur, il y a une pièce de plus : l’adaptateur d’objets. Il fait le lien entre
+
+00:02:34.107 --> 00:02:35.573
+l’ORB et les servants.
+
+00:02:35.993 --> 00:02:41.089
+Un appel part du client, descend vers la souche, puis l’ORB, traverse le réseau en
+
+00:02:41.089 --> 00:02:45.315
+IIOP, et remonte par l’adaptateur et le squelette, jusqu’au servant.
+
+00:02:47.018 --> 00:02:49.469
+La souche et le squelette font un travail symétrique.
+
+00:02:49.889 --> 00:02:52.973
+La souche est chez le client. Le squelette, chez le serveur.
+
+00:02:53.393 --> 00:02:56.652
+Chacun sert d’interface entre l’ORB, et le code de son côté.
+
+00:02:57.072 --> 00:03:01.567
+À l’aller, la souche transforme l’appel en message : c’est le marshalling. Le
+
+00:03:01.567 --> 00:03:05.362
+squelette transforme le message en appel : c’est l’unmarshalling.
+
+00:03:05.782 --> 00:03:11.140
+Au retour, les rôles s’inversent. Au TP2, vous faisiez ce travail à la main, avec une
+
+00:03:11.140 --> 00:03:12.337
+chaîne et un split.
+
+00:03:14.034 --> 00:03:17.010
+Trois mots se ressemblent, et il ne faut pas les confondre.
+
+00:03:17.430 --> 00:03:23.092
+L’objet CORBA est une vue logique. Le cours dit : une variable globale au réseau,
+
+00:03:23.092 --> 00:03:28.683
+localisée par un ORB. C’est ce que voit le client. Pensez au poste de directeur.
+
+00:03:29.103 --> 00:03:33.947
+Le servant est l’objet concret, écrit dans un vrai langage, dans la mémoire du
+
+00:03:33.947 --> 00:03:39.040
+serveur. C’est la personne qui occupe le poste. La personne peut changer, le poste
+
+00:03:39.040 --> 00:03:39.413
+reste.
+
+00:03:39.833 --> 00:03:44.706
+L’IOR est la référence, l’identité de l’objet. C’est le numéro de téléphone du poste.
+
+00:03:46.401 --> 00:03:51.807
+Voici une vraie IOR, celle de l’annuaire du TP6. Une longue suite de chiffres
+
+00:03:51.807 --> 00:03:52.719
+hexadécimaux.
+
+00:03:53.139 --> 00:03:57.709
+Une fois décodée, elle contient le type de l’objet, l’adresse de la machine, et le
+
+00:03:57.709 --> 00:04:02.335
+port. Tout ce qu’il faut pour l’appeler. Vous n’aurez jamais à la lire : l’annuaire
+
+00:04:02.335 --> 00:04:03.004
+s’en charge.
+
+00:04:04.701 --> 00:04:10.080
+Cette définition est tombée à l’examen de janvier 2025. L’ORB est un ensemble de
+
+00:04:10.080 --> 00:04:15.257
+fonctions, des classes Java ou des bibliothèques C++, qui implémentent un bus
+
+00:04:15.257 --> 00:04:20.972
+virtuel, par lequel les objets envoient et reçoivent des requêtes et des réponses, de
+
+00:04:20.972 --> 00:04:23.191
+manière transparente et portable.
+
+00:04:23.611 --> 00:04:28.651
+Broker veut dire courtier, ou médiateur. Il localise les objets, relie les souches
+
+00:04:28.651 --> 00:04:31.293
+aux squelettes, et transporte les messages.
+
+00:04:31.713 --> 00:04:35.960
+Il isole le client du serveur. Le client ne connaît ni son adresse, ni son
+
+00:04:35.960 --> 00:04:36.820
+fonctionnement.
+
+00:04:37.240 --> 00:04:41.763
+Conséquence : on peut ajouter des clients et des serveurs, sans toucher à ce qui
+
+00:04:41.763 --> 00:04:42.441
+existe déjà.
+
+00:04:44.134 --> 00:04:50.423
+L’adaptateur d’objets utilisé en Java s’appelle le POA, Portable Object Adapter. Il a
+
+00:04:50.423 --> 00:04:56.638
+quatre rôles. Il génère les références, les IOR, à partir des servants. Il active et
+
+00:04:56.638 --> 00:05:02.631
+désactive les objets. Il aiguille chaque requête vers le bon servant. Et il donne
+
+00:05:02.631 --> 00:05:08.475
+accès aux services de l’ORB. Tout serveur en contient au moins un : le RootPOA.
+
+00:05:08.895 --> 00:05:13.745
+Devant lui, il y a un robinet : le POAManager. Tant qu’il est fermé, les requêtes
+
+00:05:13.745 --> 00:05:14.344
+attendent.
+
+00:05:14.764 --> 00:05:19.557
+Il faut donc l’activer. Oublier cette ligne est un piège terrible : le serveur
+
+00:05:19.557 --> 00:05:23.368
+démarre, sans aucune erreur, mais les clients restent bloqués.
+
+00:05:25.068 --> 00:05:30.386
+IDL veut dire Interface Definition Language. C’est un langage neutre, de définition
+
+00:05:30.386 --> 00:05:35.832
+des services proposés par un objet serveur. C’est un langage de spécification, et pas
+
+00:05:35.832 --> 00:05:37.626
+un langage de programmation.
+
+00:05:38.046 --> 00:05:41.162
+L’interface IDL est le contrat entre le client et le serveur.
+
+00:05:41.582 --> 00:05:45.125
+Seules les méthodes qui y figurent pourront être appelées à distance.
+
+00:05:45.545 --> 00:05:51.281
+Sa syntaxe ressemble au C++. Mais vous n’y trouverez ni if, ni boucle, ni calcul :
+
+00:05:51.281 --> 00:05:53.170
+seulement des déclarations.
+
+00:05:54.868 --> 00:05:59.744
+Lisons l’exemple du cours. Le module est un espace de définitions. En Java, il
+
+00:05:59.744 --> 00:06:01.057
+deviendra un package.
+
+00:06:01.477 --> 00:06:06.679
+Une struct est un groupe de champs, sans méthodes. Ici, un compte : un code, et un
+
+00:06:06.679 --> 00:06:07.060
+solde.
+
+00:06:07.480 --> 00:06:12.603
+Typedef crée un alias, un deuxième nom. Cpt et Compte désignent la même chose. En
+
+00:06:12.603 --> 00:06:15.891
+Java, cpt disparaît : il n’y aura pas de classe cpt.
+
+00:06:16.311 --> 00:06:21.570
+Une séquence est un tableau de taille variable. On lui donne un nom : tabComptes. En
+
+00:06:21.570 --> 00:06:23.761
+Java, ce sera un tableau de Compte.
+
+00:06:24.181 --> 00:06:28.415
+Et l’interface regroupe les services. C’est la seule chose que le client pourra
+
+00:06:28.415 --> 00:06:28.844
+appeler.
+
+00:06:29.264 --> 00:06:34.939
+Chaque opération a un type de retour, un nom, et des paramètres. Et chaque paramètre
+
+00:06:34.939 --> 00:06:39.128
+a trois parties : un modificateur, ici in, un type, et un nom.
+
+00:06:39.548 --> 00:06:41.319
+La liste des paramètres peut être vide.
+
+00:06:41.739 --> 00:06:46.933
+Et surtout, chaque accolade fermante est suivie d’un point-virgule. En Java, on ne le
+
+00:06:46.933 --> 00:06:49.500
+met jamais. En IDL, on ne l’oublie jamais.
+
+00:06:51.201 --> 00:06:54.474
+Quatre règles. Un : les mots-clés s’écrivent en minuscules.
+
+00:06:54.894 --> 00:06:57.696
+Deux : le point-virgule après chaque accolade fermante.
+
+00:06:58.116 --> 00:07:04.252
+Trois : une interface peut hériter de plusieurs autres. On l’écrit avec deux-points,
+
+00:07:04.252 --> 00:07:05.202
+comme en C++.
+
+00:07:05.622 --> 00:07:10.482
+Quatre : chaque paramètre doit indiquer son sens. Sans lui, le compilateur refuse.
+
+00:07:12.184 --> 00:07:17.665
+Les trois modificateurs. In : la valeur va du client vers l’objet. En Java, c’est un
+
+00:07:17.665 --> 00:07:18.775
+paramètre normal.
+
+00:07:19.195 --> 00:07:23.874
+Out : la valeur va de l’objet vers le client. C’est une façon de renvoyer un deuxième
+
+00:07:23.874 --> 00:07:24.370
+résultat.
+
+00:07:24.790 --> 00:07:29.821
+Inout : elle fait l’aller, puis le retour. Le cours dit : équivalent à un passage par
+
+00:07:29.821 --> 00:07:30.294
+adresse.
+
+00:07:30.714 --> 00:07:36.103
+Mais Java ne sait pas passer un paramètre par adresse. Le compilateur idlj génère
+
+00:07:36.103 --> 00:07:41.559
+donc une classe Holder : une petite boîte, avec un champ value. Le client donne la
+
+00:07:41.559 --> 00:07:47.081
+boîte, le serveur met la valeur dedans. Retenez : Holder, c’est pour out, et inout.
+
+00:07:48.784 --> 00:07:53.999
+Le mapping est l’ensemble des règles de traduction de l’IDL vers un langage. Il fait
+
+00:07:53.999 --> 00:07:59.214
+partie de la norme : tous les éditeurs traduisent de la même façon, et le code reste
+
+00:07:59.214 --> 00:07:59.773
+portable.
+
+00:08:00.193 --> 00:08:03.697
+Un module devient un package. Une interface reste une interface.
+
+00:08:04.117 --> 00:08:08.973
+Une struct devient une classe finale, à champs publics. Une séquence devient un
+
+00:08:08.973 --> 00:08:11.063
+tableau. Un octet devient un byte.
+
+00:08:11.483 --> 00:08:16.786
+Et voici le piège numéro 1 de l’examen. Le long de l’IDL tient sur 32 bits. Il
+
+00:08:16.786 --> 00:08:22.430
+devient donc un int, en Java. Et pour avoir un long Java, il faut écrire long long,
+
+00:08:22.430 --> 00:08:22.906
+en IDL.
+
+00:08:23.326 --> 00:08:27.990
+Les autres types gardent leur nom. Et les versions unsigned donnent le même type Java
+
+00:08:27.990 --> 00:08:28.813
+que les autres.
+
+00:08:30.518 --> 00:08:33.054
+Passons aux pièges de CORBA qui tombent à l’examen.
+
+00:08:33.474 --> 00:08:39.200
+En IDL, un long fait trente-deux bits. En Java, il devient donc un int ! Le long de
+
+00:08:39.200 --> 00:08:41.201
+Java, c’est long long en IDL.
+
+00:08:41.621 --> 00:08:46.320
+Le fichier qui commence par un tiret bas et finit par Stub, c’est le client. Celui
+
+00:08:46.320 --> 00:08:48.383
+qui finit par POA, c’est le serveur.
+
+00:08:48.803 --> 00:08:53.216
+Helper sert à caster, avec narrow. Holder sert aux paramètres out et inout.
+
+00:08:53.636 --> 00:08:58.147
+Et l’ordre de lancement, toujours le même : l’annuaire, puis le serveur, puis le
+
+00:08:58.147 --> 00:08:58.542
+client.
+
+00:09:00.234 --> 00:09:05.643
+Le compilateur s’appelle idlj. L’option f all demande de tout générer, côté client et
+
+00:09:05.643 --> 00:09:10.988
+côté serveur. L’option v affiche des messages. Pour chaque interface, on obtient six
+
+00:09:10.988 --> 00:09:11.560
+fichiers.
+
+00:09:11.980 --> 00:09:14.000
+Operations contient la liste des méthodes.
+
+00:09:14.420 --> 00:09:19.751
+IBanqueRemote est le type de l’objet distant. Il réunit les opérations et le type
+
+00:09:19.751 --> 00:09:20.607
+CORBA Object.
+
+00:09:21.027 --> 00:09:24.747
+Le nom qui commence par un tiret bas, et finit par Stub : la souche.
+
+00:09:25.167 --> 00:09:30.272
+Le nom qui finit par POA : le squelette. C’est de lui que votre servant va hériter.
+
+00:09:30.692 --> 00:09:32.707
+Helper contient narrow, l’équivalent du cast.
+
+00:09:33.127 --> 00:09:34.902
+Et Holder est la boîte, pour out et inout.
+
+00:09:36.601 --> 00:09:42.180
+Attention à un piège de vocabulaire. Il existe deux classes Object. Celle de Java, et
+
+00:09:42.180 --> 00:09:44.806
+celle de CORBA. Elles n’ont rien à voir.
+
+00:09:45.226 --> 00:09:50.653
+Pour convertir une référence CORBA vers le bon type, on n’utilise pas un simple cast.
+
+00:09:50.653 --> 00:09:56.017
+On appelle la méthode statique narrow, de la classe Helper. Elle vérifie le type, et
+
+00:09:56.017 --> 00:09:57.230
+fabrique la souche.
+
+00:09:58.934 --> 00:10:04.555
+Le servant hérite du squelette, la classe qui finit par POA. En RMI, on héritait de
+
+00:10:04.555 --> 00:10:08.890
+UnicastRemoteObject. Ici, d’une classe générée exprès pour nous.
+
+00:10:09.310 --> 00:10:14.455
+Les types doivent être exactement ceux de l’IDL. D’ailleurs, une diapositive de la
+
+00:10:14.455 --> 00:10:19.413
+séance 10 écrit double dans l’IDL, et float dans le servant. Ensemble, ces deux
+
+00:10:19.413 --> 00:10:21.045
+versions ne compilent pas.
+
+00:10:21.465 --> 00:10:27.319
+Le corps ne contient que du métier. Et remarquez : pas de throws RemoteException. Les
+
+00:10:27.319 --> 00:10:31.588
+exceptions de CORBA ne sont pas contrôlées par le compilateur.
+
+00:10:33.284 --> 00:10:39.712
+Voici les cinq étapes du serveur, à connaître par cœur : en janvier 2025, elles
+
+00:10:39.712 --> 00:10:44.431
+valaient plus de cinq points. Étape 1 : initialiser l’ORB.
+
+00:10:44.851 --> 00:10:50.742
+Étape 2 : récupérer le RootPOA. On le demande par son nom, on le convertit avec
+
+00:10:50.742 --> 00:10:53.427
+narrow, et on active son POAManager.
+
+00:10:53.847 --> 00:10:59.562
+Étape 3 : ouvrir l’annuaire, avec JNDI. Son adresse est dans un fichier,
+
+00:10:59.562 --> 00:11:00.832
+jndi.properties.
+
+00:11:01.252 --> 00:11:06.704
+Étape 4 : créer le servant, et enregistrer sa référence. On ne publie pas l’objet
+
+00:11:06.704 --> 00:11:12.359
+lui-même. L’annuaire stocke des IOR, pas des objets Java. C’est servant to reference
+
+00:11:12.359 --> 00:11:13.907
+qui fait la conversion.
+
+00:11:14.327 --> 00:11:20.687
+Étape 5 : mettre l’ORB en attente. Run bloque, et le serveur reste en vie. Pour
+
+00:11:20.687 --> 00:11:24.148
+retenir : ORB, POA, annuaire, servant, run.
+
+00:11:25.851 --> 00:11:29.253
+Le client n’a que quatre étapes. Étape 1 : ouvrir l’annuaire.
+
+00:11:29.673 --> 00:11:32.174
+Étape 2 : chercher la référence, par son nom.
+
+00:11:32.594 --> 00:11:38.770
+Étape 3 : la convertir. D’abord un cast vers le type Object de CORBA, puis narrow. On
+
+00:11:38.770 --> 00:11:39.933
+obtient le stub.
+
+00:11:40.353 --> 00:11:46.431
+Étape 4 : appeler. Le client n’a ni ORB à créer, ni POA à activer. Tout cela est
+
+00:11:46.431 --> 00:11:46.887
+caché.
+
+00:11:48.584 --> 00:11:53.569
+Regardons tout le film. Le serveur publie la référence sous le nom BK, puis attend.
+
+00:11:53.989 --> 00:11:56.155
+Le client cherche BK, et reçoit l’IOR.
+
+00:11:56.575 --> 00:11:58.425
+Narrow transforme l’IOR en souche.
+
+00:11:58.845 --> 00:12:03.712
+L’appel part directement vers le serveur. L’annuaire n’intervient plus. Le POA
+
+00:12:03.712 --> 00:12:05.959
+aiguille la requête vers le servant.
+
+00:12:06.379 --> 00:12:08.239
+Et le résultat revient, par le même chemin.
+
+00:12:09.934 --> 00:12:14.014
+Dernier point, l’ordre de lancement. Toujours le même. D’abord l’annuaire.
+
+00:12:14.434 --> 00:12:17.100
+Puis le serveur, qui a besoin de l’annuaire pour publier.
+
+00:12:17.520 --> 00:12:19.000
+Puis le client, qui a besoin des deux.
+
+00:12:19.420 --> 00:12:25.854
+L’annuaire de CORBA s’appelle tnameserv. C’est l’équivalent de rmiregistry. Son port
+
+00:12:25.854 --> 00:12:31.981
+par défaut est 900. Et il a disparu à partir de Java 11 : il faut donc un JDK 8.
+
+00:12:33.684 --> 00:12:38.128
+Voici le tableau de l’examen de janvier 2025, rempli. Huit lignes.
+
+00:12:38.548 --> 00:12:39.236
+Les acronymes.
+
+00:12:39.656 --> 00:12:43.935
+Le protocole : JRMP pour RMI, IIOP pour CORBA.
+
+00:12:44.355 --> 00:12:48.892
+La référence : portée par le stub en RMI, une IOR en CORBA.
+
+00:12:49.312 --> 00:12:54.983
+Multiplateforme : oui, pour les deux. Attention, RMI est multiplateforme, mais pas
+
+00:12:54.983 --> 00:12:55.951
+multi-langage.
+
+00:12:56.371 --> 00:12:58.611
+Niveau d’abstraction : élevé, pour les deux.
+
+00:12:59.031 --> 00:13:00.904
+Langage d’interface : Java, ou IDL.
+
+00:13:01.324 --> 00:13:03.633
+Paradigme : orienté objet, pour les deux.
+
+00:13:04.053 --> 00:13:09.135
+Et langage des objets : Java seulement, ou plusieurs. C’est la grande différence.
+
+00:13:10.834 --> 00:13:15.535
+Question. En IDL, on écrit : in long code. Que devient ce paramètre en Java ?
+
+00:13:19.735 --> 00:13:25.094
+Int code. Le long de l’IDL tient sur 32 bits, comme un int. Et pas de Holder, puisque
+
+00:13:25.094 --> 00:13:26.481
+c’est un paramètre in.
+
+00:13:29.567 --> 00:13:34.756
+TP6 : la banque, refaite en CORBA. C’est le TP le plus long, et le plus proche de
+
+00:13:34.756 --> 00:13:35.333
+l’examen.
+
+00:13:37.534 --> 00:13:42.492
+Le serveur gère des comptes. Un client peut créer un compte, verser, retirer,
+
+00:13:42.492 --> 00:13:47.900
+consulter un compte, consulter la liste, et convertir des euros en dinars. Tout part
+
+00:13:47.900 --> 00:13:48.995
+d’un fichier IDL.
+
+00:13:49.415 --> 00:13:52.113
+Le compilateur idlj en tire onze fichiers Java.
+
+00:13:52.533 --> 00:13:54.920
+On écrit ensuite le servant, qui hérite de l’un d’eux.
+
+00:13:55.340 --> 00:13:59.137
+Puis le serveur, qui publie le servant dans l’annuaire, sous le nom BK.
+
+00:13:59.557 --> 00:14:04.268
+Et enfin le client, qui cherche BK. L’énoncé conseille d’écrire une méthode, de la
+
+00:14:04.268 --> 00:14:06.393
+tester, puis de passer à la suivante.
+
+00:14:08.100 --> 00:14:15.007
+Première étape : l’environnement. CORBA a été retiré du JDK à partir de Java 11. Avec
+
+00:14:15.007 --> 00:14:21.670
+Java 17, vous lirez : package org.omg.CORBA does not exist. Il faut donc un JDK 8.
+
+00:14:22.090 --> 00:14:27.832
+Dans Eclipse : Window, Preferences, Java, Installed JREs, Add, et choisissez le
+
+00:14:27.832 --> 00:14:29.068
+dossier du JDK 8.
+
+00:14:29.488 --> 00:14:32.268
+Créez ensuite le projet, en choisissant ce JRE.
+
+00:14:32.688 --> 00:14:37.693
+Et créez deux outils externes, dans le menu Run, External Tools. L’un pour compiler
+
+00:14:37.693 --> 00:14:39.985
+l’IDL, l’autre pour lancer l’annuaire.
+
+00:14:41.684 --> 00:14:42.615
+Voici leur contenu.
+
+00:14:43.035 --> 00:14:47.141
+Location : le programme à lancer, dans le dossier bin du JDK 8.
+
+00:14:47.561 --> 00:14:52.161
+Le dossier de travail d’idlj doit être le dossier src. C’est là qu’il lira l’IDL, et
+
+00:14:52.161 --> 00:14:53.476
+qu’il créera le package.
+
+00:14:53.896 --> 00:14:59.726
+Et les arguments. Le port 1050, on en reparle dans un instant. Après la compilation,
+
+00:14:59.726 --> 00:15:05.348
+pensez à rafraîchir le projet : sinon, Eclipse ne voit pas les nouveaux fichiers.
+
+00:15:07.050 --> 00:15:12.193
+Étape 2 : le contrat. Clic droit sur src, New, File, et on l’appelle Banque.idl.
+
+00:15:12.193 --> 00:15:15.858
+Ligne 1, le module corbaBanque, qui deviendra le package.
+
+00:15:16.278 --> 00:15:21.744
+Lignes 2 à 5, la structure Compte. Un code, de type long, donc int en Java. Et un
+
+00:15:21.744 --> 00:15:27.481
+solde, de type float. Remarquez : pas de date cette fois. L’IDL n’a pas de type date.
+
+00:15:27.901 --> 00:15:30.299
+Ligne 6, tabComptes, un tableau de comptes.
+
+00:15:30.719 --> 00:15:34.963
+Ligne 7, l’interface. Son nom commence par I, et finit par Remote. C’est la
+
+00:15:34.963 --> 00:15:38.019
+convention du cours, et celle qu’on attend à l’examen.
+
+00:15:38.439 --> 00:15:41.058
+Ligne 8, creerCompte reçoit un compte, en entrée.
+
+00:15:41.478 --> 00:15:46.125
+Lignes 9 et 10, verser et retirer. Un code, un montant, et rien en retour.
+
+00:15:46.545 --> 00:15:48.518
+Ligne 11, getCompte renvoie un compte.
+
+00:15:48.938 --> 00:15:53.801
+Ligne 12, getComptes, avec un s, les renvoie tous. C’est ici que l’alias est
+
+00:15:53.801 --> 00:15:58.919
+obligatoire : l’IDL interdit d’écrire directement sequence comme type de retour.
+
+00:15:59.339 --> 00:16:00.650
+Ligne 13, la conversion.
+
+00:16:01.070 --> 00:16:04.481
+Et les deux accolades fermantes, avec leurs points-virgules.
+
+00:16:06.184 --> 00:16:07.899
+On compile, avec idlj, f all, v.
+
+00:16:08.319 --> 00:16:13.508
+Onze fichiers apparaissent. Trois pour la struct : la classe Compte, son Helper, et
+
+00:16:13.508 --> 00:16:18.635
+son Holder. Deux pour l’alias. Il n’y a pas de classe tabComptes, puisque c’est un
+
+00:16:18.635 --> 00:16:19.573
+simple tableau.
+
+00:16:19.993 --> 00:16:25.437
+Et six pour l’interface. Ne les modifiez jamais : ils seront réécrits à la prochaine
+
+00:16:25.437 --> 00:16:30.621
+compilation. Mais on va les ouvrir, et les lire, parce que c’est là que se cache
+
+00:16:30.621 --> 00:16:31.594
+toute la magie.
+
+00:16:33.300 --> 00:16:37.612
+Premier fichier : Operations. Le commentaire rappelle qu’il est généré.
+
+00:16:38.032 --> 00:16:43.123
+C’est une interface Java ordinaire, avec nos six méthodes. C’est la traduction exacte
+
+00:16:43.123 --> 00:16:43.662
+de l’IDL.
+
+00:16:44.082 --> 00:16:48.851
+Vérifions le piège : le paramètre code, long dans l’IDL, est bien devenu un int.
+
+00:16:49.271 --> 00:16:51.384
+Et tabComptes est devenu un tableau de Compte.
+
+00:16:51.804 --> 00:16:56.417
+Aucune méthode ne déclare d’exception. Voici ce que vous devrez écrire dans le
+
+00:16:56.417 --> 00:16:56.890
+servant.
+
+00:16:58.584 --> 00:17:04.129
+Compte. Une classe finale : on ne peut pas en hériter. IDLEntity est un marqueur, qui
+
+00:17:04.129 --> 00:17:05.368
+étend Serializable.
+
+00:17:05.788 --> 00:17:11.461
+Lignes 13 et 14, des champs publics, initialisés à zéro. Il n’y a pas d’accesseurs.
+
+00:17:11.461 --> 00:17:14.741
+On écrira directement c point solde. Retenez-le.
+
+00:17:15.161 --> 00:17:16.114
+Un constructeur vide.
+
+00:17:16.534 --> 00:17:21.099
+Et un constructeur avec tous les champs, dans l’ordre de l’IDL. C’est celui que le
+
+00:17:21.099 --> 00:17:22.046
+client utilisera.
+
+00:17:23.750 --> 00:17:30.417
+IBanqueRemote est vide. Elle réunit trois interfaces. Operations : nos méthodes.
+
+00:17:30.417 --> 00:17:37.084
+CORBA Object : elle est une référence CORBA. Et IDLEntity : elle vient d’un IDL.
+
+00:17:37.504 --> 00:17:42.194
+C’est le type que le client utilise pour sa variable. L’équivalent de l’interface qui
+
+00:17:42.194 --> 00:17:43.353
+étend Remote, en RMI.
+
+00:17:45.050 --> 00:17:49.868
+Voici la souche. Elle implémente IBanqueRemote : elle a donc les six méthodes.
+
+00:17:49.868 --> 00:17:51.844
+Regardons ce qu’elle met dedans.
+
+00:17:52.264 --> 00:17:56.568
+Prenons verser. Le client appelle cette méthode, en croyant parler à la banque.
+
+00:17:56.988 --> 00:18:02.899
+Ligne 37, request prépare un message, et y écrit le nom de la méthode : verser. True
+
+00:18:02.899 --> 00:18:05.292
+veut dire : j’attends une réponse.
+
+00:18:05.712 --> 00:18:11.283
+Lignes 38 et 39, on écrit les paramètres dans le message. Le code, puis le montant.
+
+00:18:11.283 --> 00:18:14.976
+Voilà le marshalling. Ce mot compliqué, c’est juste ça.
+
+00:18:15.396 --> 00:18:19.707
+Ligne 40, invoke envoie le message par l’ORB, et attend la réponse.
+
+00:18:20.127 --> 00:18:25.202
+Lignes 42 à 45, le cas où le serveur renvoie une exception déclarée.
+
+00:18:25.622 --> 00:18:30.789
+Lignes 46 et 47, un cas curieux. Si l’objet a changé d’adresse, la méthode se
+
+00:18:30.789 --> 00:18:34.815
+rappelle elle-même, pour renvoyer le message au bon endroit.
+
+00:18:35.235 --> 00:18:37.043
+Et le bloc finally libère la réponse.
+
+00:18:37.463 --> 00:18:42.747
+GetCompte fait un pas de plus. Après invoke, ligne 80, elle lit un compte dans la
+
+00:18:42.747 --> 00:18:47.770
+réponse. C’est l’unmarshalling. Toutes les autres méthodes suivent ce modèle.
+
+00:18:48.190 --> 00:18:52.746
+Plus bas, l’identité de l’interface, sous forme de texte. Elle sert à vérifier les
+
+00:18:52.746 --> 00:18:53.080
+types.
+
+00:18:53.500 --> 00:18:58.522
+Et deux méthodes techniques, qui permettent de sérialiser la souche elle-même. Elle
+
+00:18:58.522 --> 00:19:00.458
+s’écrit sous la forme d’une IOR.
+
+00:19:02.150 --> 00:19:07.786
+De l’autre côté du réseau, le squelette. C’est une classe abstraite. Elle promet les
+
+00:19:07.786 --> 00:19:11.812
+six méthodes, mais ne les écrit pas : ce sera votre travail.
+
+00:19:12.232 --> 00:19:18.209
+Lignes 17 à 26, une table associe un numéro à chaque nom de méthode. Verser porte le
+
+00:19:18.209 --> 00:19:18.850
+numéro 1.
+
+00:19:19.270 --> 00:19:24.747
+Lignes 28 à 30, la méthode invoke. Le POA l’appelle à chaque requête. Elle reçoit le
+
+00:19:24.747 --> 00:19:26.899
+nom de la méthode, et le message.
+
+00:19:27.319 --> 00:19:33.090
+Lignes 33 à 35, elle cherche le numéro. Si le nom est inconnu, elle lève BAD
+
+00:19:33.090 --> 00:19:39.393
+OPERATION. Cela arrive quand le client et le serveur n’ont pas compilé le même IDL.
+
+00:19:39.813 --> 00:19:43.566
+Ligne 37, un switch. Voilà l’aiguillage dont parle le cours.
+
+00:19:43.986 --> 00:19:48.776
+Le cas 1, verser. On lit le code, puis le montant, exactement dans l’ordre où la
+
+00:19:48.776 --> 00:19:49.973
+souche les a écrits.
+
+00:19:50.393 --> 00:19:55.225
+Ligne 51, this point verser. Voilà l’endroit précis où votre code est appelé.
+
+00:19:55.645 --> 00:20:00.442
+Ligne 52, on prépare la réponse, vide ici, puisque verser ne renvoie rien.
+
+00:20:00.862 --> 00:20:06.702
+Le cas 5, la conversion, écrit en plus le résultat dans la réponse, ligne 90. C’est
+
+00:20:06.702 --> 00:20:08.461
+le marshalling du retour.
+
+00:20:08.881 --> 00:20:13.631
+La fin est technique : l’identité de l’interface, et la méthode this, qui permet au
+
+00:20:13.631 --> 00:20:15.806
+servant d’obtenir sa propre référence.
+
+00:20:17.500 --> 00:20:22.083
+Mettons les deux face à face. La souche écrit le nom. Le squelette s’en sert pour
+
+00:20:22.083 --> 00:20:23.157
+choisir le bon cas.
+
+00:20:23.577 --> 00:20:26.126
+La souche écrit un long. Le squelette lit un long.
+
+00:20:26.546 --> 00:20:28.646
+Elle écrit un float. Il lit un float.
+
+00:20:29.066 --> 00:20:34.723
+Elle attend. Il appelle votre méthode, puis répond. Au TP2, vous écriviez tout cela à
+
+00:20:34.723 --> 00:20:38.983
+la main. Ici, tout est généré, et l’ordre ne peut pas être faux.
+
+00:20:40.684 --> 00:20:43.156
+Le Helper. Ligne 13, l’identifiant du type.
+
+00:20:43.576 --> 00:20:47.992
+Insert et extract servent au type Any, qui peut contenir n’importe quoi. On ne s’en
+
+00:20:47.992 --> 00:20:48.470
+sert pas.
+
+00:20:48.890 --> 00:20:50.945
+Type et id décrivent l’interface à l’ORB.
+
+00:20:51.365 --> 00:20:54.741
+Read et write lisent et écrivent une référence dans un message.
+
+00:20:55.161 --> 00:21:01.335
+Et voici narrow, ligne 53. Premier cas : null. On renvoie null. Deuxième cas :
+
+00:21:01.335 --> 00:21:05.451
+l’objet est déjà du bon type. Un simple cast suffit.
+
+00:21:05.871 --> 00:21:12.001
+Lignes 59 et 60, on demande à l’objet : es-tu bien une banque ? Sinon, BAD PARAM.
+
+00:21:12.421 --> 00:21:17.938
+Et lignes 63 à 66, le moment important. On crée une souche, et on lui donne l’adresse
+
+00:21:17.938 --> 00:21:23.390
+de l’objet, le delegate. C’est donc narrow qui fabrique la souche. Voilà pourquoi un
+
+00:21:23.390 --> 00:21:25.078
+simple cast ne suffit pas.
+
+00:21:26.784 --> 00:21:31.917
+CompteHelper. Une longue méthode décrit la structure : un champ code, de type long,
+
+00:21:31.917 --> 00:21:33.958
+et un champ solde, de type float.
+
+00:21:34.378 --> 00:21:41.012
+Lignes 68 à 74, read reconstruit un compte à partir d’un message : le code, puis le
+
+00:21:41.012 --> 00:21:41.491
+solde.
+
+00:21:41.911 --> 00:21:47.369
+Et write fait l’inverse. Regardez : elle lit value point code. Si la valeur est null,
+
+00:21:47.369 --> 00:21:52.634
+c’est une NullPointerException. C’est pour cela qu’on ne peut pas renvoyer null en
+
+00:21:52.634 --> 00:21:54.625
+CORBA, alors que RMI l’accepte.
+
+00:21:56.317 --> 00:22:00.549
+TabComptesHelper lit d’abord la taille du tableau, puis chaque compte, dans une
+
+00:22:00.549 --> 00:22:00.924
+boucle.
+
+00:22:01.344 --> 00:22:05.097
+Write fait la même chose dans l’autre sens. C’est ainsi qu’un tableau voyage.
+
+00:22:05.517 --> 00:22:08.699
+À droite, un Holder. Il a un seul champ utile : value.
+
+00:22:09.119 --> 00:22:14.190
+Et deux méthodes, que l’ORB appelle pour remplir la boîte, ou l’envoyer. Les deux
+
+00:22:14.190 --> 00:22:19.260
+autres Holder sont identiques, avec un autre type. Et comme notre IDL n’a que des
+
+00:22:19.260 --> 00:22:22.077
+paramètres in, ils ne servent pas dans ce TP.
+
+00:22:23.784 --> 00:22:29.167
+Étape 2d, le servant. Il importe deux classes générées : Compte, et le squelette.
+
+00:22:29.587 --> 00:22:34.907
+Ligne 9, il hérite du squelette. Dans Eclipse, indiquez IBanqueRemotePOA comme
+
+00:22:34.907 --> 00:22:40.637
+Superclass, au moment de créer la classe. Les six méthodes vides seront écrites pour
+
+00:22:40.637 --> 00:22:40.978
+vous.
+
+00:22:41.398 --> 00:22:44.636
+Ligne 11, les comptes, dans une HashMap, comme au TP5.
+
+00:22:45.056 --> 00:22:50.023
+Lignes 13 à 16, la conversion. C’est la première à écrire, parce qu’elle ne dépend de
+
+00:22:50.023 --> 00:22:50.315
+rien.
+
+00:22:50.735 --> 00:22:57.173
+Lignes 18 à 22, creerCompte. On lit directement les champs. Attention : contrairement
+
+00:22:57.173 --> 00:23:02.778
+au TP5, on ne vérifie pas si le compte existe déjà. Put remplace l’ancien.
+
+00:23:03.198 --> 00:23:09.428
+Lignes 24 à 28, verser. On récupère l’objet stocké sur le serveur, et on modifie son
+
+00:23:09.428 --> 00:23:13.804
+solde. Ici, ce n’est pas une copie : la modification reste.
+
+00:23:14.224 --> 00:23:19.662
+Lignes 30 à 34, retirer. Rien n’empêche un solde négatif. Vous pouvez l’améliorer.
+
+00:23:20.082 --> 00:23:26.227
+Lignes 36 à 39, getCompte. Avec un code inconnu, elle renvoie null, et on a vu que
+
+00:23:26.227 --> 00:23:27.951
+CORBA ne l’accepte pas.
+
+00:23:28.371 --> 00:23:34.526
+Lignes 41 à 44, getComptes. Values donne tous les comptes, et toArray les transforme
+
+00:23:34.526 --> 00:23:37.310
+en tableau, le type demandé par l’IDL.
+
+00:23:37.730 --> 00:23:43.136
+Et comme au TP5, synchronized protège la HashMap : l’ORB peut servir plusieurs
+
+00:23:43.136 --> 00:23:44.592
+clients en parallèle.
+
+00:23:46.300 --> 00:23:53.039
+Étape 2e. Un petit fichier texte, jndi.properties. Ligne 1 : quelle sorte d’annuaire
+
+00:23:53.039 --> 00:23:56.087
+? CNCtxFactory désigne celui de CORBA.
+
+00:23:56.507 --> 00:24:01.455
+Ligne 2 : où est-il ? En IIOP, sur la machine locale, port 1050.
+
+00:24:01.875 --> 00:24:07.125
+Ce fichier doit être placé directement dans src, pas dans un package. Sinon :
+
+00:24:07.125 --> 00:24:08.898
+NoInitialContextException.
+
+00:24:09.318 --> 00:24:14.860
+Pourquoi 1050, alors que l’énoncé dit 900 ? Parce que sous Linux, les ports
+
+00:24:14.860 --> 00:24:20.550
+inférieurs à 1024 sont réservés à l’administrateur. Sous Windows, gardez 900.
+
+00:24:20.550 --> 00:24:23.284
+L’important : le même numéro partout.
+
+00:24:24.984 --> 00:24:30.829
+Le serveur. Deux familles d’imports : javax.naming pour l’annuaire, et org.omg pour
+
+00:24:30.829 --> 00:24:31.252
+CORBA.
+
+00:24:31.672 --> 00:24:34.188
+Étape 1, ligne 15 : initialiser l’ORB.
+
+00:24:34.608 --> 00:24:40.935
+Étape 2, ligne 16 : on demande à l’ORB son RootPOA, par son nom. La méthode renvoie
+
+00:24:40.935 --> 00:24:46.499
+un Object de CORBA, qu’on convertit avec narrow, mais celui de POAHelper.
+
+00:24:46.919 --> 00:24:52.642
+Ligne 17, on active le POAManager. Sans elle, tout semble marcher, mais aucun client
+
+00:24:52.642 --> 00:24:53.459
+n’est servi.
+
+00:24:53.879 --> 00:24:59.187
+Étape 3, ligne 18 : on ouvre l’annuaire. InitialContext lit le fichier
+
+00:24:59.187 --> 00:25:01.158
+jndi.properties tout seul.
+
+00:25:01.578 --> 00:25:04.251
+Étape 4, ligne 19 : on crée le servant.
+
+00:25:04.671 --> 00:25:10.110
+Ligne 20, on publie sa référence, sous le nom BK. Le piège classique est de publier
+
+00:25:10.110 --> 00:25:11.093
+od directement.
+
+00:25:11.513 --> 00:25:17.334
+Étape 5, ligne 22 : on attend. Le message de la ligne 21 est placé avant, parce que
+
+00:25:17.334 --> 00:25:19.929
+rien de ce qui suit run ne s’exécute.
+
+00:25:20.349 --> 00:25:24.942
+Et un seul catch, qui couvre toutes les exceptions possibles : il y en a cinq
+
+00:25:24.942 --> 00:25:25.658
+différentes.
+
+00:25:27.350 --> 00:25:32.634
+Étape 3, le client. On crée un deuxième projet, et on y copie deux fichiers : le
+
+00:25:32.634 --> 00:25:35.011
+contrat, et l’adresse de l’annuaire.
+
+00:25:35.431 --> 00:25:40.668
+On recompile l’IDL. Chaque côté génère son propre code. C’est ce qui permettrait au
+
+00:25:40.668 --> 00:25:44.896
+client d’être écrit en C++. C’est aussi l’équivalent du jar du TP5.
+
+00:25:45.316 --> 00:25:46.887
+Il reste une seule classe à écrire.
+
+00:25:48.584 --> 00:25:50.768
+Trois imports, tous générés par idlj.
+
+00:25:51.188 --> 00:25:52.948
+Étape 1, ligne 13 : l’annuaire.
+
+00:25:53.368 --> 00:25:58.394
+Étape 2, ligne 14 : on cherche BK. La méthode renvoie un Object de Java.
+
+00:25:58.814 --> 00:26:04.317
+Étape 3, ligne 15. Deux conversions à la suite : un cast vers le type Object de
+
+00:26:04.317 --> 00:26:07.313
+CORBA, puis narrow, qui fabrique la souche.
+
+00:26:07.733 --> 00:26:11.991
+Étape 4 : les appels. Ligne 17, la conversion de cent euros.
+
+00:26:12.411 --> 00:26:17.036
+Lignes 19 et 20, on crée deux comptes, avec le constructeur généré.
+
+00:26:17.456 --> 00:26:23.528
+Lignes 21 et 22, on verse 300 sur le premier, on retire 200 du second.
+
+00:26:23.948 --> 00:26:29.300
+Lignes 24 et 25, on consulte le compte 1. On lit c point solde, directement.
+
+00:26:29.720 --> 00:26:34.227
+Lignes 27 à 30, on récupère le tableau, et on l’affiche avec une boucle.
+
+00:26:34.647 --> 00:26:36.278
+Et une erreur éventuelle est affichée.
+
+00:26:37.984 --> 00:26:40.648
+L’exécution. Un : l’annuaire. On attend Ready.
+
+00:26:41.068 --> 00:26:41.942
+Deux : le serveur.
+
+00:26:42.362 --> 00:26:46.510
+Trois : le client. La conversion répond trois cent quarante dinars.
+
+00:26:46.930 --> 00:26:52.114
+Regardez où s’affiche le message : compte 1 créé. Dans la console du serveur. C’est
+
+00:26:52.114 --> 00:26:55.049
+la preuve que la méthode s’est exécutée là-bas.
+
+00:26:55.469 --> 00:26:58.117
+Et les soldes sont justes : 800, et 1000.
+
+00:26:59.817 --> 00:27:03.825
+L’énoncé conseille d’avancer méthode par méthode. Voici un ordre qui marche.
+
+00:27:04.245 --> 00:27:09.673
+La conversion d’abord. Si elle répond, toute la chaîne fonctionne : IDL, ORB,
+
+00:27:09.673 --> 00:27:10.871
+annuaire, souche.
+
+00:27:11.291 --> 00:27:12.297
+Ensuite la création.
+
+00:27:12.717 --> 00:27:15.283
+Puis la consultation, pour vérifier la création.
+
+00:27:15.703 --> 00:27:16.339
+Verser.
+
+00:27:16.759 --> 00:27:17.403
+Retirer.
+
+00:27:17.823 --> 00:27:23.149
+Et la liste. À chaque tour, arrêtez le serveur, relancez-le, puis relancez le client.
+
+00:27:23.149 --> 00:27:26.031
+L’annuaire peut rester allumé, grâce à rebind.
+
+00:27:27.734 --> 00:27:29.319
+Pour finir, les erreurs du TP6.
+
+00:27:29.739 --> 00:27:33.405
+Org omg cannot be resolved : votre projet n’utilise pas Java 8.
+
+00:27:33.825 --> 00:27:37.853
+CorbaBanque cannot be resolved : lancez idlj, puis rafraîchissez.
+
+00:27:38.273 --> 00:27:41.544
+Expected point-virgule : une accolade de l’IDL n’en a pas.
+
+00:27:41.964 --> 00:27:46.452
+Cannot connect to ORB : l’annuaire n’est pas lancé, ou pas sur le bon port.
+
+00:27:46.872 --> 00:27:51.057
+NameNotFoundException : le serveur n’est pas lancé, ou les noms diffèrent.
+
+00:27:51.477 --> 00:27:55.814
+NoInitialContextException : jndi.properties n’est pas dans src.
+
+00:27:56.234 --> 00:28:01.603
+Et UNKNOWN : le servant a renvoyé null, ou une exception s’est produite chez lui.
+
+00:28:03.300 --> 00:28:07.920
+Question. Dans la machine virtuelle du serveur, qui appelle réellement votre méthode
+
+00:28:07.920 --> 00:28:08.360
+verser ?
+
+00:28:12.560 --> 00:28:17.627
+Le squelette. On a vu la ligne : this point verser. Le client, lui, n’a appelé que la
+
+00:28:17.627 --> 00:28:18.044
+souche.
