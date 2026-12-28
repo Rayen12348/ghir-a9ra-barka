@@ -1,0 +1,904 @@
+WEBVTT
+
+00:00:02.301 --> 00:00:06.493
+Chapitre 4 : JNDI. Une seule API, pour tous les annuaires.
+
+00:00:08.701 --> 00:00:14.916
+On a déjà rencontré deux annuaires : celui de RMI, et celui de CORBA. Chacun avait sa
+
+00:00:14.916 --> 00:00:20.546
+façon de faire. JNDI veut dire Java Naming and Directory Interface. C’est une
+
+00:00:20.546 --> 00:00:22.374
+télécommande universelle.
+
+00:00:22.794 --> 00:00:28.887
+Chaque annuaire est comme une télévision, d’une marque différente. RMI, CORBA, LDAP,
+
+00:00:28.887 --> 00:00:32.659
+DNS. Avec JNDI, les boutons sont toujours les mêmes.
+
+00:00:33.079 --> 00:00:37.909
+Il suffit de lui donner deux informations au départ : quelle est la marque, et où se
+
+00:00:37.909 --> 00:00:38.771
+trouve la télé.
+
+00:00:40.468 --> 00:00:41.730
+Deux notions à distinguer.
+
+00:00:42.150 --> 00:00:47.124
+Un service de nommage fait correspondre un nom à une référence sur un objet. Un
+
+00:00:47.124 --> 00:00:51.971
+service d’annuaire enrichit un service de nommage, en ajoutant des attributs.
+
+00:00:52.391 --> 00:00:57.687
+Le nommage, ce sont les pages blanches : je connais le nom, je cherche le numéro.
+
+00:00:57.687 --> 00:01:03.245
+L’annuaire, ce sont les pages jaunes : je connais une propriété, et je cherche qui la
+
+00:01:03.245 --> 00:01:03.768
+possède.
+
+00:01:04.188 --> 00:01:05.878
+Par exemple : qui est plombier, à Sfax ?
+
+00:01:06.298 --> 00:01:11.469
+Le nommage est hiérarchique, comme des dossiers. C’est plus rapide, et chaque
+
+00:01:11.469 --> 00:01:17.044
+contexte est isolé des autres. Et ne confondez pas annuaire et base de données : un
+
+00:01:17.044 --> 00:01:22.349
+annuaire est optimisé pour la lecture, une base, pour la lecture et l’écriture.
+
+00:01:24.051 --> 00:01:26.760
+JNDI a deux packages, un pour chaque fonction.
+
+00:01:27.180 --> 00:01:29.504
+Javax.naming, et javax.naming.directory.
+
+00:01:29.924 --> 00:01:34.049
+L’interface pivot du nommage est Context. Celle de l’annuaire est DirContext.
+
+00:01:34.469 --> 00:01:38.732
+Les classes qu’on crée réellement sont InitialContext, et InitialDirContext.
+
+00:01:39.152 --> 00:01:44.101
+Et les méthodes. Comme DirContext hérite de Context, un annuaire sait faire tout ce
+
+00:01:44.101 --> 00:01:46.903
+que fait un service de nommage, et plus encore.
+
+00:01:48.601 --> 00:01:51.261
+Voici ses couches. En haut, votre application.
+
+00:01:51.681 --> 00:01:53.104
+Elle ne voit que l’API JNDI.
+
+00:01:53.524 --> 00:01:58.119
+En dessous, le Naming Manager, puis le gestionnaire d’implémentations, qui charge la
+
+00:01:58.119 --> 00:01:58.447
+bonne.
+
+00:01:58.867 --> 00:02:05.142
+Et en bas, les implémentations : RMI, CORBA, LDAP, DNS, système de fichiers. Changer
+
+00:02:05.142 --> 00:02:11.119
+d’annuaire ne change pas votre code. Certaines implémentations viennent d’autres
+
+00:02:11.119 --> 00:02:15.302
+éditeurs, comme DXML, qui représente un annuaire en XML.
+
+00:02:17.001 --> 00:02:21.040
+Une implémentation est identifiée de manière unique par deux paramètres.
+
+00:02:21.460 --> 00:02:26.543
+Provider URL répond à la question : où ? C’est le point d’entrée dans la hiérarchie.
+
+00:02:26.543 --> 00:02:29.629
+Et ce point d’entrée n’est pas forcément la racine.
+
+00:02:30.049 --> 00:02:34.734
+Initial context factory répond à la question : quoi ? C’est le nom de la classe qui
+
+00:02:34.734 --> 00:02:36.033
+fabrique les contextes.
+
+00:02:36.453 --> 00:02:41.688
+Il y a trois façons de les donner : une Hashtable dans le code, le fichier
+
+00:02:41.688 --> 00:02:44.942
+jndi.properties, vu au TP6, ou une pseudo URL.
+
+00:02:46.634 --> 00:02:51.517
+Les fabriques ont des noms à rallonge. Inutile de tout apprendre : repérez le mot au
+
+00:02:51.517 --> 00:02:51.924
+milieu.
+
+00:02:52.344 --> 00:02:53.767
+Rmi : c’est l’annuaire RMI.
+
+00:02:54.187 --> 00:02:58.465
+Cosnaming : c’est CORBA. COS veut dire Common Object Services.
+
+00:02:58.885 --> 00:02:59.344
+Ldap.
+
+00:02:59.764 --> 00:03:00.235
+Dns.
+
+00:03:00.655 --> 00:03:06.383
+Et fscontext, comme file system : le système de fichiers. En janvier 2025, l’annexe
+
+00:03:06.383 --> 00:03:12.111
+donnait deux fabriques, et il fallait choisir la bonne. Attention aussi à une faute
+
+00:03:12.111 --> 00:03:16.252
+de frappe dans le support : c’est bien C T X, comme context.
+
+00:03:17.951 --> 00:03:18.882
+Six opérations.
+
+00:03:19.302 --> 00:03:23.519
+Bind associe un nom à un objet. Si le nom est pris, il lève une exception.
+
+00:03:23.939 --> 00:03:26.082
+Rebind fait la même chose, mais remplace l’ancien.
+
+00:03:26.502 --> 00:03:31.128
+Unbind défait l’association. C’est le piège : unbind ne détruit pas l’objet, il
+
+00:03:31.128 --> 00:03:32.534
+retire seulement le nom.
+
+00:03:32.954 --> 00:03:33.762
+Lookup cherche.
+
+00:03:34.182 --> 00:03:35.232
+List énumère le contenu.
+
+00:03:35.652 --> 00:03:41.079
+Et createSubcontext crée un sous-contexte, comme un sous-dossier. Attention, le
+
+00:03:41.079 --> 00:03:44.719
+registre RMI est plat : il refuse les sous-contextes.
+
+00:03:46.418 --> 00:03:51.361
+Voyons le code, d’abord avec RMI. Le serveur démarre le registre, comme d’habitude.
+
+00:03:51.781 --> 00:03:55.167
+Puis il prépare une Hashtable, un tableau de clés et de valeurs.
+
+00:03:55.587 --> 00:03:57.044
+Premier paramètre : la fabrique.
+
+00:03:57.464 --> 00:03:58.862
+Deuxième paramètre : l’adresse.
+
+00:03:59.282 --> 00:04:01.425
+On ouvre le contexte, avec ces réglages.
+
+00:04:01.845 --> 00:04:06.525
+Et on publie l’objet. Notez la majuscule de Modele : les noms sont sensibles à la
+
+00:04:06.525 --> 00:04:06.872
+casse.
+
+00:04:08.568 --> 00:04:11.864
+Côté client, surprise : InitialContext n’a aucun paramètre.
+
+00:04:12.284 --> 00:04:17.790
+Tout est dans l’adresse. C’est une pseudo URL. Le protocole, rmi, indique le type de
+
+00:04:17.790 --> 00:04:22.247
+fabrique à utiliser. Et le reste de l’URL donne le contexte initial.
+
+00:04:22.667 --> 00:04:28.385
+Et on convertit. Attention à la différence. Naming.lookup, en RMI, renvoie un Remote,
+
+00:04:28.385 --> 00:04:33.835
+et ne connaît que le registre RMI. Context.lookup, en JNDI, renvoie un Object, et
+
+00:04:33.835 --> 00:04:35.920
+marche avec tous les annuaires.
+
+00:04:37.618 --> 00:04:43.625
+Passons à CORBA. On lance d’abord un annuaire, ici orbd, sur le port 1050. Dans le
+
+00:04:43.625 --> 00:04:48.752
+serveur, seules les deux valeurs changent : la fabrique, et l’adresse.
+
+00:04:49.172 --> 00:04:52.324
+Tout le reste est identique. C’est tout l’intérêt de JNDI.
+
+00:04:52.744 --> 00:04:55.558
+Chez le client, la pseudo URL commence par i i o p.
+
+00:04:55.978 --> 00:05:00.796
+Et la conversion passe par PortableRemoteObject.narrow, avec l’objet, et la classe
+
+00:05:00.796 --> 00:05:05.731
+voulue. Pour que cela marche, l’objet doit lui-même hériter de PortableRemoteObject.
+
+00:05:07.434 --> 00:05:11.604
+Pour connaître le contenu d’un annuaire, on appelle list. Elle renvoie une
+
+00:05:11.604 --> 00:05:12.618
+NamingEnumeration.
+
+00:05:13.038 --> 00:05:16.092
+On la parcourt avec hasMore, et next, comme un itérateur.
+
+00:05:16.512 --> 00:05:19.474
+Et voici le résultat, avec un seul objet enregistré.
+
+00:05:21.168 --> 00:05:27.110
+Dernier exemple du cours : interroger le DNS. On veut des attributs, on utilise donc
+
+00:05:27.110 --> 00:05:27.889
+DirContext.
+
+00:05:28.309 --> 00:05:33.465
+GetAttributes prend une pseudo URL : le serveur DNS, puis le domaine.
+
+00:05:33.885 --> 00:05:38.667
+Et un filtre. On ne veut que l’attribut MX, c’est-à-dire les serveurs de mail.
+
+00:05:39.087 --> 00:05:43.522
+On parcourt les attributs. Chacun a un nom, et une ou plusieurs valeurs.
+
+00:05:43.942 --> 00:05:49.276
+Voici une vraie réponse. Le nombre 10 est une priorité. Le serveur DNS de la
+
+00:05:49.276 --> 00:05:54.469
+diapositive ne répondait pas à nos essais. Avec un serveur public, le code
+
+00:05:54.469 --> 00:05:55.241
+fonctionne.
+
+00:05:56.934 --> 00:05:58.467
+Les exceptions de JNDI.
+
+00:05:58.887 --> 00:06:00.736
+Nom absent : NameNotFoundException.
+
+00:06:01.156 --> 00:06:06.555
+Nom déjà pris : NameAlreadyBoundException. En RMI pur, elles s’appelaient
+
+00:06:06.555 --> 00:06:09.808
+NotBoundException, et AlreadyBoundException.
+
+00:06:10.228 --> 00:06:12.792
+Aucun réglage : NoInitialContextException.
+
+00:06:13.212 --> 00:06:17.397
+Et si l’annuaire RMI n’est pas lancé : ServiceUnavailableException.
+
+00:06:19.101 --> 00:06:22.529
+Question. Le paramètre Provider URL répond à quelle question ?
+
+00:06:26.729 --> 00:06:31.221
+Où est l’annuaire. C’est une adresse. La fabrique, elle, dit quelle implémentation
+
+00:06:31.221 --> 00:06:31.714
+utiliser.
+
+00:06:34.801 --> 00:06:40.546
+Chapitre 5 : JMS, les messages. Ce chapitre est écrit d’après la documentation
+
+00:06:40.546 --> 00:06:46.660
+officielle de Java, parce que le support du cours manquait. Mais le sujet est tombé
+
+00:06:46.660 --> 00:06:47.838
+en janvier 2025.
+
+00:06:50.034 --> 00:06:56.170
+RMI et CORBA sont des coups de téléphone : l’autre doit décrocher, et vous attendez.
+
+00:06:56.170 --> 00:06:58.362
+JMS est une boîte aux lettres.
+
+00:06:58.782 --> 00:07:03.390
+L’émetteur dépose son message, et continue son travail. Un intermédiaire le garde.
+
+00:07:03.810 --> 00:07:08.546
+Le récepteur le lira quand il pourra. Il était peut-être éteint au moment de l’envoi.
+
+00:07:08.546 --> 00:07:09.605
+Ce n’est pas grave.
+
+00:07:11.301 --> 00:07:17.197
+Deux définitions. Un MOM, Message Oriented Middleware, est un intergiciel qui fait
+
+00:07:17.197 --> 00:07:23.310
+communiquer des applications, par échange de messages. JMS, Java Message Service, est
+
+00:07:23.310 --> 00:07:28.703
+l’API standard de Java, pour créer, envoyer, recevoir et lire ces messages.
+
+00:07:29.123 --> 00:07:30.665
+Le MOM est donc le concept.
+
+00:07:31.085 --> 00:07:35.968
+Et JMS est l’API qui permet de l’utiliser en Java, un peu comme JNDI pour les
+
+00:07:35.968 --> 00:07:36.602
+annuaires.
+
+00:07:37.022 --> 00:07:42.901
+Une application JMS a quatre parties : le fournisseur, c’est-à-dire le serveur de
+
+00:07:42.901 --> 00:07:49.071
+messages, comme ActiveMQ. Les clients. Les messages. Et les objets administrés, qu’on
+
+00:07:49.071 --> 00:07:50.377
+retrouve par JNDI.
+
+00:07:52.084 --> 00:07:53.308
+Comparons les deux familles.
+
+00:07:53.728 --> 00:07:56.421
+La première est synchrone. La deuxième, asynchrone.
+
+00:07:56.841 --> 00:08:02.429
+En RMI, le couplage est fort : il faut l’interface de l’autre. En JMS, il est faible
+
+00:08:02.429 --> 00:08:04.757
+: on ne connaît que la destination.
+
+00:08:05.177 --> 00:08:10.009
+En RMI, les deux programmes doivent tourner en même temps. Pas en JMS.
+
+00:08:10.429 --> 00:08:13.517
+Et ce qui circule n’est pas un appel de méthode, mais un message.
+
+00:08:15.218 --> 00:08:19.796
+JMS a deux modes. Le premier, point à point, utilise une file, une queue.
+
+00:08:20.216 --> 00:08:25.481
+Même s’il y a deux récepteurs, un seul reçoit chaque message. Exemple : une commande,
+
+00:08:25.481 --> 00:08:30.559
+à traiter une seule fois. Et si personne n’est là, le message attend dans la file.
+
+00:08:30.979 --> 00:08:34.838
+Le deuxième, publication et abonnement, utilise un sujet, un topic.
+
+00:08:35.258 --> 00:08:40.571
+Tous les abonnés reçoivent le message. Exemple : une information à diffuser. Mais un
+
+00:08:40.571 --> 00:08:45.568
+abonné absent au moment de l’envoi ne le reçoit pas, sauf si son abonnement est
+
+00:08:45.568 --> 00:08:46.074
+durable.
+
+00:08:47.768 --> 00:08:52.838
+C’était la première question de cours de l’examen : schématisez le modèle de
+
+00:08:52.838 --> 00:08:58.376
+programmation de l’API JMS. Presque quatre points. On va le construire ensemble. On
+
+00:08:58.376 --> 00:09:00.644
+part de la fabrique de connexions.
+
+00:09:01.064 --> 00:09:06.628
+La fabrique crée une connexion. La connexion crée une session. Fabrique, connexion,
+
+00:09:06.628 --> 00:09:08.840
+session : chacun crée le suivant.
+
+00:09:09.260 --> 00:09:14.881
+Puis la session crée trois objets : un producteur de messages, un consommateur, et le
+
+00:09:14.881 --> 00:09:16.005
+message lui-même.
+
+00:09:16.425 --> 00:09:21.694
+Le producteur envoie vers une destination. Le consommateur reçoit d’une destination.
+
+00:09:21.694 --> 00:09:24.516
+Cette destination est une queue, ou un topic.
+
+00:09:24.936 --> 00:09:30.657
+Et ajoutez en légende : la fabrique et la destination sont des objets administrés. On
+
+00:09:30.657 --> 00:09:34.628
+ne les crée pas, on les cherche dans l’annuaire, avec JNDI.
+
+00:09:36.334 --> 00:09:39.718
+Le code suit exactement le schéma. On commence par l’annuaire.
+
+00:09:40.138 --> 00:09:44.606
+On y cherche les deux objets administrés : la fabrique, et la destination.
+
+00:09:45.026 --> 00:09:46.425
+La fabrique crée la connexion.
+
+00:09:46.845 --> 00:09:52.823
+La connexion crée la session. False veut dire : sans transaction. Et auto acknowledge
+
+00:09:52.823 --> 00:09:56.410
+: la bonne réception est confirmée automatiquement.
+
+00:09:56.830 --> 00:09:59.836
+La session crée le producteur, lié à la destination.
+
+00:10:00.256 --> 00:10:01.048
+Puis le message.
+
+00:10:01.468 --> 00:10:03.918
+Et on envoie. Send n’attend pas que quelqu’un lise.
+
+00:10:04.338 --> 00:10:05.364
+On ferme la connexion.
+
+00:10:07.068 --> 00:10:09.496
+Le récepteur commence exactement de la même façon.
+
+00:10:09.916 --> 00:10:12.655
+Puis il crée un consommateur, au lieu d’un producteur.
+
+00:10:13.075 --> 00:10:18.233
+Et voici le piège. Il faut démarrer la connexion, avec start. Si vous l’oubliez, le
+
+00:10:18.233 --> 00:10:23.204
+message est bien dans la file, mais vous ne recevez rien. Et pour envoyer, start
+
+00:10:23.204 --> 00:10:24.509
+n’est pas nécessaire.
+
+00:10:24.929 --> 00:10:29.084
+Receive bloque, jusqu’à l’arrivée d’un message. On le convertit en TextMessage.
+
+00:10:29.504 --> 00:10:31.094
+On affiche le texte, et on ferme.
+
+00:10:32.801 --> 00:10:34.143
+Il y a deux façons de recevoir.
+
+00:10:34.563 --> 00:10:38.670
+Receive est synchrone : on attend. Un MessageListener est asynchrone.
+
+00:10:39.090 --> 00:10:43.801
+Vous enregistrez un objet, et c’est le fournisseur qui appelle sa méthode onMessage,
+
+00:10:43.801 --> 00:10:44.754
+à chaque message.
+
+00:10:45.174 --> 00:10:49.393
+Dans un cas, vous attendez devant la boîte. Dans l’autre, le facteur sonne.
+
+00:10:51.101 --> 00:10:56.635
+Un message a trois parties : un en-tête, des propriétés, et un corps. Il en existe
+
+00:10:56.635 --> 00:10:57.378
+cinq types.
+
+00:10:57.798 --> 00:11:02.530
+Du texte, ou un objet sérialisable. À droite, les outils de fiabilité : la
+
+00:11:02.530 --> 00:11:07.647
+persistance, qui garde le message sur disque, et l’acquittement, qui confirme la
+
+00:11:07.647 --> 00:11:08.286
+réception.
+
+00:11:08.706 --> 00:11:13.594
+Des couples nom et valeur, ou des octets. Et la transaction : tout le groupe de
+
+00:11:13.594 --> 00:11:18.853
+messages passe, ou aucun. L’abonnement durable garde les messages d’un abonné absent.
+
+00:11:19.273 --> 00:11:21.057
+Et enfin, une suite de valeurs simples.
+
+00:11:22.751 --> 00:11:27.993
+Question. Trois abonnés écoutent un topic. On envoie un message. Combien le reçoivent
+
+00:11:27.993 --> 00:11:28.054
+?
+
+00:11:32.254 --> 00:11:35.431
+Les trois. Avec une queue, un seul récepteur l’aurait reçu.
+
+00:11:38.501 --> 00:11:44.524
+Synthèse. On met tout côte à côte, puis on corrige ensemble l’examen de janvier 2025.
+
+00:11:46.718 --> 00:11:48.099
+Mettons les trois face à face.
+
+00:11:48.519 --> 00:11:52.966
+Avec les sockets, vous manipulez des octets, et vous inventez votre protocole.
+
+00:11:53.386 --> 00:11:57.739
+Avec RMI, vous manipulez des objets Java. Annuaire sur le port mille
+
+00:11:57.739 --> 00:11:59.147
+quatre-vingt-dix-neuf.
+
+00:11:59.567 --> 00:12:04.042
+Avec CORBA, des objets de n’importe quel langage. Le contrat est en IDL, et
+
+00:12:04.042 --> 00:12:06.309
+l’annuaire est sur le port neuf cents.
+
+00:12:08.001 --> 00:12:09.317
+Le tableau central du cours.
+
+00:12:09.737 --> 00:12:13.475
+Le niveau : bas pour les sockets, haut pour les deux autres.
+
+00:12:13.895 --> 00:12:18.087
+Ce qu’on manipule : des octets, des objets Java, des objets de tout langage.
+
+00:12:18.507 --> 00:12:22.877
+Le contrat : un protocole qu’on invente, une interface Java, un fichier IDL.
+
+00:12:23.297 --> 00:12:25.266
+Chez le client : une socket, ou une souche.
+
+00:12:25.686 --> 00:12:30.288
+Chez le serveur : des threads, un skeleton, ou un POA et son servant.
+
+00:12:30.708 --> 00:12:34.005
+Pour retrouver le serveur : une adresse, ou un annuaire.
+
+00:12:34.425 --> 00:12:37.610
+La conversion : un cast en RMI, narrow en CORBA.
+
+00:12:38.030 --> 00:12:42.685
+Et les langages : Java seulement pour RMI, plusieurs pour CORBA.
+
+00:12:44.384 --> 00:12:45.285
+Et vos six TP.
+
+00:12:45.705 --> 00:12:46.741
+TP1 : un seul octet.
+
+00:12:47.161 --> 00:12:48.884
+TP2 : du texte, puis un objet.
+
+00:12:49.304 --> 00:12:51.311
+TP3 : plusieurs clients à la fois.
+
+00:12:51.731 --> 00:12:53.599
+TP4 : des paquets, sans connexion.
+
+00:12:54.019 --> 00:12:55.667
+TP5 : des méthodes distantes.
+
+00:12:56.087 --> 00:13:01.261
+TP6 : des méthodes distantes, dans tous les langages. C’est six fois le même
+
+00:13:01.261 --> 00:13:05.754
+problème. À chaque fois, vous écrivez un peu moins de code réseau.
+
+00:13:07.451 --> 00:13:13.147
+Les exceptions, regroupées. D’abord les sockets : aucun serveur, port occupé, machine
+
+00:13:13.147 --> 00:13:13.951
+introuvable.
+
+00:13:14.371 --> 00:13:18.699
+Puis la sérialisation : l’objet n’est pas Serializable, ou sa classe manque à
+
+00:13:18.699 --> 00:13:19.261
+l’arrivée.
+
+00:13:19.681 --> 00:13:23.952
+Puis RMI : l’appel échoue, le nom est absent, ou le nom est déjà pris.
+
+00:13:24.372 --> 00:13:25.772
+Et enfin JNDI et CORBA.
+
+00:13:27.468 --> 00:13:30.278
+Les pièges, à relire la veille. D’abord les sockets.
+
+00:13:30.698 --> 00:13:33.299
+TCP est un téléphone. UDP est une poste.
+
+00:13:33.719 --> 00:13:34.860
+Accept est chez le serveur.
+
+00:13:35.280 --> 00:13:36.781
+Trois clients : quatre sockets.
+
+00:13:37.201 --> 00:13:38.882
+C’est start qui lance un thread, pas run.
+
+00:13:39.302 --> 00:13:42.257
+En UDP, sans serveur, pas d’erreur : le client attend.
+
+00:13:42.677 --> 00:13:46.927
+Et 60 fois 5 donne 44, au TP1, puisqu’un seul octet voyage.
+
+00:13:48.634 --> 00:13:50.194
+Ensuite, middleware et RMI.
+
+00:13:50.614 --> 00:13:52.645
+N-tiers : c’est le métier qui est réparti.
+
+00:13:53.065 --> 00:13:59.355
+Java et C : un problème logiciel. X86 et SPARC : un problème matériel.
+
+00:13:59.775 --> 00:14:01.108
+JMS est un MOM.
+
+00:14:01.528 --> 00:14:02.604
+Le stub est chez le client.
+
+00:14:03.024 --> 00:14:07.439
+L’interface étend Remote. C’est l’implémentation qui hérite de UnicastRemoteObject.
+
+00:14:07.859 --> 00:14:11.035
+Et RMI est multiplateforme, mais pas multi langages.
+
+00:14:12.734 --> 00:14:14.926
+Et enfin, CORBA, JNDI et JMS.
+
+00:14:15.346 --> 00:14:16.828
+Long en IDL donne int en Java.
+
+00:14:17.248 --> 00:14:18.863
+Helper pour narrow, Holder pour out.
+
+00:14:19.283 --> 00:14:22.035
+L’objet CORBA est logique, le servant est concret.
+
+00:14:22.455 --> 00:14:23.904
+L’annuaire stocke une référence.
+
+00:14:24.324 --> 00:14:26.472
+Bind lève une exception, rebind écrase.
+
+00:14:26.892 --> 00:14:28.402
+Provider URL est une adresse.
+
+00:14:28.822 --> 00:14:30.431
+Et une queue sert un seul récepteur.
+
+00:14:33.534 --> 00:14:38.918
+Passons à l’examen du 10 janvier 2025. Une heure trente, sans documents. La
+
+00:14:38.918 --> 00:14:44.732
+correction que je vous propose vient du cours : ce n’est pas le corrigé officiel.
+
+00:14:46.934 --> 00:14:52.322
+Partie 1 : onze points. On veut une application où un client déplace un robot à
+
+00:14:52.322 --> 00:14:54.163
+distance. Il envoie x et y.
+
+00:14:54.583 --> 00:14:56.219
+Le serveur répond par un message.
+
+00:14:56.639 --> 00:15:01.894
+Le mot-clé du sujet : multi langages, et multi plateformes. C’est donc CORBA. Le
+
+00:15:01.894 --> 00:15:03.405
+sujet ne le dit jamais.
+
+00:15:03.825 --> 00:15:09.261
+Et attention à l’annexe : elle contient des intrus. Deux lignes parlent de RMI. Il
+
+00:15:09.261 --> 00:15:10.388
+faut les ignorer.
+
+00:15:12.084 --> 00:15:17.848
+Étape 1 : écrire l’interface IDL. Un module, puis une interface. Le sujet impose la
+
+00:15:17.848 --> 00:15:20.001
+convention : I, le nom, Remote.
+
+00:15:20.421 --> 00:15:26.123
+Le service : deplacer. Il renvoie un message, donc string, en minuscules. Il reçoit
+
+00:15:26.123 --> 00:15:28.390
+deux entiers en entrée : in long.
+
+00:15:28.810 --> 00:15:31.006
+Et les points-virgules, après les accolades.
+
+00:15:32.701 --> 00:15:38.698
+Étape 2 : compiler l’IDL, avec idlj. En commentaire, écrivez à quoi ça sert : générer
+
+00:15:38.698 --> 00:15:42.366
+la souche, le squelette, et les classes utilitaires.
+
+00:15:42.786 --> 00:15:45.768
+Étape 3 : le servant. Il hérite du squelette.
+
+00:15:46.188 --> 00:15:50.154
+La méthode, avec des int, et pas des long. C’est le piège de cette étape.
+
+00:15:50.574 --> 00:15:56.264
+Étape 4 : le fichier JNDI. Dans l’annexe, on choisit les lignes cosnaming, et i i o
+
+00:15:56.264 --> 00:15:56.401
+p.
+
+00:15:58.101 --> 00:16:04.173
+Étape 5 : le serveur. Plus de cinq points à elle seule. Sept instructions, et pour
+
+00:16:04.173 --> 00:16:07.727
+chacune, un commentaire. Un : initialiser l’ORB.
+
+00:16:08.147 --> 00:16:10.150
+Deux : récupérer l’adaptateur racine.
+
+00:16:10.570 --> 00:16:12.353
+Trois : activer son gestionnaire.
+
+00:16:12.773 --> 00:16:14.145
+Quatre : créer l’objet distant.
+
+00:16:14.565 --> 00:16:15.879
+Cinq : se connecter à l’annuaire.
+
+00:16:16.299 --> 00:16:18.665
+Six : enregistrer sa référence, sous un nom.
+
+00:16:19.085 --> 00:16:20.571
+Sept : attendre les requêtes.
+
+00:16:20.991 --> 00:16:26.202
+Et n’oubliez pas les commentaires : le sujet demande les instructions, et leur
+
+00:16:26.202 --> 00:16:31.746
+utilité. Sans eux, la réponse est incomplète. Ce code est le même que celui du TP6.
+
+00:16:31.746 --> 00:16:33.349
+Seuls les noms changent.
+
+00:16:35.051 --> 00:16:39.965
+Étape 6 : le client. Trois points, quatre instructions. Un : l’annuaire.
+
+00:16:40.385 --> 00:16:41.892
+Deux : la référence, par son nom.
+
+00:16:42.312 --> 00:16:44.341
+Trois : la conversion, avec le Helper.
+
+00:16:44.761 --> 00:16:46.108
+Quatre : l’appel, et l’affichage.
+
+00:16:46.528 --> 00:16:52.121
+Et voici la sortie. Ce code a été compilé et exécuté. À elles deux, les étapes 5 et 6
+
+00:16:52.121 --> 00:16:56.070
+valent plus de huit points sur vingt. Apprenez-les par cœur.
+
+00:16:57.768 --> 00:17:03.927
+Partie 2, les questions de cours. Question 1 : le modèle de JMS, qu’on a construit au
+
+00:17:03.927 --> 00:17:09.796
+chapitre 5. Dessinez les huit cadres, et surtout, nommez les sept flèches : crée,
+
+00:17:09.796 --> 00:17:11.462
+envoie vers, reçoit de.
+
+00:17:13.168 --> 00:17:18.069
+Question 2 : une définition complète de l’ORB. Un ensemble de fonctions, qui
+
+00:17:18.069 --> 00:17:23.550
+implémentent un bus virtuel, par lequel les objets envoient et reçoivent des requêtes
+
+00:17:23.550 --> 00:17:26.968
+et des réponses, de manière transparente et portable.
+
+00:17:27.388 --> 00:17:29.812
+Pour être complet, ajoutez son rôle de médiateur.
+
+00:17:31.518 --> 00:17:36.898
+Question 3 : une socket, et ses modes. D’abord la définition : un mécanisme de
+
+00:17:36.898 --> 00:17:42.761
+communication, qui permet d’utiliser l’interface de transport, TCP ou UDP, et qui est
+
+00:17:42.761 --> 00:17:44.485
+lié localement à un port.
+
+00:17:44.905 --> 00:17:50.361
+Puis les deux modes. Connecté : une liaison est ouverte avant l’échange. Non connecté
+
+00:17:50.361 --> 00:17:52.094
+: des paquets indépendants.
+
+00:17:52.514 --> 00:17:55.868
+TCP garantit tout, dans l’ordre. UDP ne garantit rien.
+
+00:17:56.288 --> 00:18:00.031
+Mais il est plus rapide. Une caractéristique par mode suffisait.
+
+00:18:01.734 --> 00:18:07.401
+Question 4 : le tableau RMI et CORBA, déjà rempli au chapitre 3. Cinq lignes de
+
+00:18:07.401 --> 00:18:13.355
+différences : l’acronyme, le protocole, la référence, le langage du contrat, et les
+
+00:18:13.355 --> 00:18:14.789
+langages des objets.
+
+00:18:15.209 --> 00:18:20.345
+Et trois ressemblances : les deux sont multiplateformes, d’un niveau d’abstraction
+
+00:18:20.345 --> 00:18:21.910
+élevé, et orientés objet.
+
+00:18:23.618 --> 00:18:28.919
+Quatre conseils. Un : trouvez la technologie grâce aux mots du sujet, et barrez les
+
+00:18:28.919 --> 00:18:29.366
+intrus.
+
+00:18:29.786 --> 00:18:35.070
+Deux : entraînez-vous à la main. Réécrivez le serveur et le client CORBA, sans
+
+00:18:35.070 --> 00:18:38.119
+regarder, jusqu’à ce que ce soit automatique.
+
+00:18:38.539 --> 00:18:40.455
+Trois : commentez chaque instruction.
+
+00:18:40.875 --> 00:18:45.948
+Quatre : surveillez l’heure. Quatre-vingt-dix minutes pour vingt points, cela fait un
+
+00:18:45.948 --> 00:18:48.156
+peu plus de quatre minutes par point.
+
+00:18:49.851 --> 00:18:55.017
+Trois dernières questions, une par partie du cours. La première. On écrit t point
+
+00:18:55.017 --> 00:18:56.547
+run. Que se passe-t-il ?
+
+00:19:00.747 --> 00:19:05.831
+Aucun nouveau thread. Run s’exécute dans le thread courant. Il fallait écrire start.
+
+00:19:07.534 --> 00:19:12.480
+Deuxième question. Le client reçoit un compte sérialisable, et met son solde à zéro.
+
+00:19:12.480 --> 00:19:13.598
+Et sur le serveur ?
+
+00:19:17.798 --> 00:19:20.266
+Rien ne change. Le client a modifié sa copie.
+
+00:19:21.968 --> 00:19:27.308
+Dernière question. Le serveur CORBA oublie d’activer le POAManager. Que fait le
+
+00:19:27.308 --> 00:19:27.849
+client ?
+
+00:19:32.049 --> 00:19:35.177
+Il reste bloqué. Sa requête attend devant un robinet fermé.
+
+00:19:36.884 --> 00:19:38.340
+On récapitule, en une minute.
+
+00:19:38.760 --> 00:19:42.778
+Répartie : des traitements coopérants, sur des données réparties.
+
+00:19:43.198 --> 00:19:45.234
+TCP est fiable. UDP est rapide.
+
+00:19:45.654 --> 00:19:47.458
+Un thread par client, lancé avec start.
+
+00:19:47.878 --> 00:19:50.994
+N-tiers : la couche métier devient plusieurs services.
+
+00:19:51.414 --> 00:19:54.536
+RMI : le stub et le skeleton, en Java seulement.
+
+00:19:54.956 --> 00:19:58.047
+CORBA : l’IDL et l’ORB, pour tous les langages.
+
+00:19:58.467 --> 00:20:01.469
+Vous savez faire parler les machines. Bonne révision.
