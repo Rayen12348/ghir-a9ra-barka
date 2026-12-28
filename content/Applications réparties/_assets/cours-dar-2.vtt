@@ -1,0 +1,1114 @@
+WEBVTT
+
+00:00:02.300 --> 00:00:07.210
+TP2 : on améliore la calculatrice. D’abord avec du texte, puis avec un objet.
+
+00:00:09.417 --> 00:00:14.070
+L’énoncé part d’un constat : l’exercice du TP1 ne permet d’échanger qu’un seul octet.
+
+00:00:14.070 --> 00:00:15.822
+Trois versions vont corriger ça.
+
+00:00:16.242 --> 00:00:20.816
+Partie A : échanger un nombre plus grand qu’un octet. L’idée : envoyer du texte.
+
+00:00:21.236 --> 00:00:27.170
+Partie B, première démarche : envoyer une opération entière, par exemple 34 fois 55,
+
+00:00:27.170 --> 00:00:29.218
+sur une seule ligne de texte.
+
+00:00:29.638 --> 00:00:34.888
+Partie B, deuxième démarche : envoyer un vrai objet Java. Chaque version a son propre
+
+00:00:34.888 --> 00:00:38.037
+port, pour pouvoir toutes les lancer en même temps.
+
+00:00:39.733 --> 00:00:44.376
+La solution, c’est d’emballer les flux. Pour envoyer, on pose un PrintWriter
+
+00:00:44.376 --> 00:00:48.042
+par-dessus l’OutputStream. Il transforme le texte en octets.
+
+00:00:48.462 --> 00:00:53.784
+Pour recevoir, il faut deux enveloppes. InputStreamReader transforme les octets en
+
+00:00:53.784 --> 00:00:59.237
+caractères. Puis BufferedReader regroupe les caractères, et permet de lire une ligne
+
+00:00:59.237 --> 00:01:00.665
+entière avec readLine.
+
+00:01:01.085 --> 00:01:07.102
+Le vocabulaire du cours : la socket fournit les flux de communication, InputStream et
+
+00:01:07.102 --> 00:01:11.562
+OutputStream. Et nous posons par-dessus des flux de traitement.
+
+00:01:13.267 --> 00:01:18.187
+Partie A, côté serveur. Les imports se sont allongés : BufferedReader,
+
+00:01:18.187 --> 00:01:22.053
+InputStreamReader et PrintWriter, nos trois enveloppes.
+
+00:01:22.473 --> 00:01:27.945
+Le début, vous le connaissez : le port, la socket d’écoute, accept. Attention aux
+
+00:01:27.945 --> 00:01:33.687
+noms : S majuscule est la socket d’écoute, s minuscule est la socket de service. Java
+
+00:01:33.687 --> 00:01:38.077
+fait la différence, mais un nom plus clair éviterait des erreurs.
+
+00:01:38.497 --> 00:01:42.139
+On récupère les deux flux de communication, l’entrée et la sortie.
+
+00:01:42.559 --> 00:01:48.975
+Lignes 25 et 26, on emballe l’entrée, en deux temps : d’abord InputStreamReader, puis
+
+00:01:48.975 --> 00:01:50.107
+BufferedReader.
+
+00:01:50.527 --> 00:01:55.336
+Ligne 28, deux actions en une. ReadLine lit une ligne complète, et bloque tant
+
+00:01:55.336 --> 00:02:00.206
+qu’elle n’est pas arrivée. Elle renvoie du texte, donc parseInt le convertit en
+
+00:02:00.206 --> 00:02:00.637
+entier.
+
+00:02:01.057 --> 00:02:02.878
+Ligne 30, le calcul ne change pas.
+
+00:02:03.298 --> 00:02:09.157
+Ligne 32, on crée le PrintWriter. Le deuxième paramètre, true, est crucial. Il active
+
+00:02:09.157 --> 00:02:15.015
+l’autoflush : à chaque println, le texte part immédiatement. Sans lui, le texte reste
+
+00:02:15.015 --> 00:02:19.219
+dans un tampon en mémoire, et le client attend pour toujours.
+
+00:02:19.639 --> 00:02:25.362
+Ligne 33, println envoie le texte 300, suivi d’un retour à la ligne. Ce retour à la
+
+00:02:25.362 --> 00:02:30.946
+ligne est indispensable : c’est lui qui dit à readLine que la ligne est terminée.
+
+00:02:30.946 --> 00:02:34.393
+Avec print tout court, le client resterait bloqué.
+
+00:02:34.813 --> 00:02:36.186
+Et on ferme les deux sockets.
+
+00:02:37.883 --> 00:02:42.590
+Le client A. Il se connecte à localhost, sur le port 8092.
+
+00:02:43.010 --> 00:02:47.020
+Il prépare les mêmes flux que le serveur, car lui aussi va lire une ligne.
+
+00:02:47.440 --> 00:02:52.911
+Ligne 28, une écriture nouvelle : try, avec le Scanner entre parenthèses. C’est un
+
+00:02:52.911 --> 00:02:58.449
+try avec ressources. À la fin du bloc, Java ferme le Scanner tout seul, même en cas
+
+00:02:58.449 --> 00:03:00.651
+d’erreur. Plus besoin de finally.
+
+00:03:01.071 --> 00:03:07.882
+Lignes 32 et 33, on envoie le nombre avec println. 60 part donc sous la forme de deux
+
+00:03:07.882 --> 00:03:11.568
+caractères, 6 et 0, puis un retour à la ligne.
+
+00:03:11.988 --> 00:03:15.526
+Ligne 35, on lit la réponse, on la convertit, et on l’affiche.
+
+00:03:15.946 --> 00:03:21.298
+Les catch sont les mêmes qu’au TP1, avec en plus printStackTrace, qui affiche toute
+
+00:03:21.298 --> 00:03:26.651
+la trace. Remarquez une petite imprécision : le message affiche toujours Connection
+
+00:03:26.651 --> 00:03:30.005
+refused, même si l’erreur est une autre IOException.
+
+00:03:31.700 --> 00:03:34.545
+On teste avec 60, la valeur qui posait problème.
+
+00:03:34.965 --> 00:03:40.242
+Le client affiche 300. Le nombre a voyagé sous forme de texte : un octet par
+
+00:03:40.242 --> 00:03:43.991
+caractère. On peut donc envoyer n’importe quel nombre.
+
+00:03:45.683 --> 00:03:51.771
+Partie B, première démarche. Tout le début est identique à ServerA, sauf le port,
+
+00:03:51.771 --> 00:03:52.147
+8093.
+
+00:03:52.567 --> 00:03:59.129
+Ligne 28, on lit une ligne entière. Mais cette fois, elle contient toute l’opération
+
+00:03:59.129 --> 00:04:01.707
+: 34, espace, étoile, espace, 55.
+
+00:04:02.127 --> 00:04:07.110
+Ligne 31, split découpe le texte à chaque espace, et renvoie un tableau de trois
+
+00:04:07.110 --> 00:04:07.671
+morceaux.
+
+00:04:08.091 --> 00:04:13.580
+La case 0 contient le premier nombre, la case 1 l’opérateur, la case 2 le deuxième
+
+00:04:13.580 --> 00:04:18.869
+nombre. On convertit les deux nombres avec parseInt, et on garde l’opérateur en
+
+00:04:18.869 --> 00:04:19.271
+texte.
+
+00:04:19.691 --> 00:04:24.877
+Puis un switch choisit le calcul selon l’opérateur. Java sait faire un switch sur du
+
+00:04:24.877 --> 00:04:26.482
+texte depuis la version 7.
+
+00:04:26.902 --> 00:04:32.147
+N’oubliez pas les break. Sans eux, Java continue dans le cas suivant : l’addition
+
+00:04:32.147 --> 00:04:37.326
+calculerait aussi la soustraction, puis la multiplication, et le résultat serait
+
+00:04:37.326 --> 00:04:37.650
+faux.
+
+00:04:38.070 --> 00:04:43.530
+Le default attrape les opérateurs inconnus. Ici, le serveur affiche un message, mais
+
+00:04:43.530 --> 00:04:48.860
+il renvoie quand même 0 au client. Une amélioration possible serait de renvoyer un
+
+00:04:48.860 --> 00:04:49.965
+message d’erreur.
+
+00:04:50.385 --> 00:04:53.734
+Enfin, le serveur renvoie le résultat, comme dans la partie A.
+
+00:04:55.433 --> 00:05:00.649
+Le client B demande trois valeurs au clavier. NextInt lit un entier, et next lit un
+
+00:05:00.649 --> 00:05:01.969
+mot, ici l’opérateur.
+
+00:05:02.389 --> 00:05:07.925
+Ligne 37, la ligne clé. On colle les trois valeurs, séparées par des espaces, et on
+
+00:05:07.925 --> 00:05:13.594
+envoie le tout en une seule ligne. Vous venez d’inventer un protocole : une règle que
+
+00:05:13.594 --> 00:05:15.728
+les deux programmes connaissent.
+
+00:05:16.148 --> 00:05:20.922
+Puis on lit la réponse, comme avant. Tout le reste du fichier est identique au client
+
+00:05:20.922 --> 00:05:21.034
+A.
+
+00:05:21.454 --> 00:05:26.281
+Ce protocole a une faiblesse. S’il manque une espace, split ne renvoie qu’un seul
+
+00:05:26.281 --> 00:05:30.988
+morceau, et le serveur lève une exception. Le texte ne protège de rien. D’où la
+
+00:05:30.988 --> 00:05:32.060
+deuxième démarche.
+
+00:05:33.767 --> 00:05:38.943
+Pour envoyer un objet, il faut le sérialiser, c’est-à-dire le transformer en flux
+
+00:05:38.943 --> 00:05:43.416
+d’octets. De l’autre côté, on le désérialise : on reconstruit l’objet.
+
+00:05:43.836 --> 00:05:49.260
+Trois conditions. Un : la classe doit implémenter Serializable. C’est une interface
+
+00:05:49.260 --> 00:05:54.553
+vide, une simple étiquette qui donne l’autorisation. Si on l’oublie, le programme
+
+00:05:54.553 --> 00:05:58.866
+compile, mais échoue à l’exécution, avec NotSerializableException.
+
+00:05:59.286 --> 00:06:03.463
+Deux : la même classe doit exister des deux côtés, avec le même package.
+
+00:06:03.883 --> 00:06:08.682
+Trois : readObject renvoie un Object. Il faut donc le caster vers le bon type.
+
+00:06:09.102 --> 00:06:13.947
+Et un point important : seules les données voyagent. Le code des méthodes doit déjà
+
+00:06:13.947 --> 00:06:15.406
+être présent à l’arrivée.
+
+00:06:17.100 --> 00:06:21.140
+Voici la classe Operation. Ligne 5, elle implémente Serializable.
+
+00:06:21.560 --> 00:06:26.982
+Ligne 6, serialVersionUID est le numéro de version de la classe. À l’arrivée, Java
+
+00:06:26.982 --> 00:06:32.007
+compare les deux numéros. S’ils sont différents, il refuse l’objet, avec une
+
+00:06:32.007 --> 00:06:33.461
+InvalidClassException.
+
+00:06:33.881 --> 00:06:39.080
+Les attributs : les deux nombres, l’opérateur, et le tableau ss qui sert au
+
+00:06:39.080 --> 00:06:44.971
+découpage. Ils n’ont pas de modificateur : ils sont donc visibles seulement dans leur
+
+00:06:44.971 --> 00:06:45.526
+package.
+
+00:06:45.946 --> 00:06:51.401
+Un premier constructeur reçoit un texte, et le découpe lui-même. On retrouve le split
+
+00:06:51.401 --> 00:06:55.701
+du serveur B, mais rangé au bon endroit : dans la classe concernée.
+
+00:06:56.121 --> 00:07:01.566
+Un deuxième constructeur reçoit directement les trois valeurs. Deux constructeurs
+
+00:07:01.566 --> 00:07:05.062
+avec des paramètres différents : c’est la surcharge.
+
+00:07:05.482 --> 00:07:10.031
+La méthode res fait le calcul. Comme chaque cas fait un return, on n’a plus besoin de
+
+00:07:10.031 --> 00:07:10.353
+break.
+
+00:07:10.773 --> 00:07:15.473
+Et pour un opérateur inconnu, on lève une exception, au lieu de renvoyer 0 en
+
+00:07:15.473 --> 00:07:16.755
+silence. C’est mieux.
+
+00:07:18.450 --> 00:07:23.664
+Côté client, ligne 13, on importe la classe Operation du package serveur. Ici c’est
+
+00:07:23.664 --> 00:07:28.878
+facile, car tout est dans le même projet. Avec deux machines, il faudrait copier la
+
+00:07:28.878 --> 00:07:29.318
+classe.
+
+00:07:29.738 --> 00:07:34.353
+La saisie est la même, dans un ordre un peu différent : les deux nombres, puis
+
+00:07:34.353 --> 00:07:35.063
+l’opérateur.
+
+00:07:35.483 --> 00:07:40.234
+Ligne 38, on crée l’objet Operation, avec le constructeur qui prend du texte.
+
+00:07:40.654 --> 00:07:45.877
+Ligne 39, une nouvelle enveloppe : ObjectOutputStream. C’est elle qui sait
+
+00:07:45.877 --> 00:07:48.065
+transformer un objet en octets.
+
+00:07:48.485 --> 00:07:53.422
+Ligne 40, writeObject fait tout : elle sérialise l’objet, et l’envoie dans la socket.
+
+00:07:53.842 --> 00:07:58.965
+La réponse, elle, revient en texte. C’est autorisé : chaque sens a son propre flux.
+
+00:07:58.965 --> 00:08:02.298
+L’important, c’est que les deux côtés soient d’accord.
+
+00:08:04.000 --> 00:08:08.977
+Côté serveur, ligne 12, le main déclare throws ClassNotFoundException. C’est l’erreur
+
+00:08:08.977 --> 00:08:12.198
+levée quand la classe de l’objet reçu n’existe pas ici.
+
+00:08:12.618 --> 00:08:18.281
+Ligne 24, l’enveloppe jumelle : ObjectInputStream. Règle d’or : ce que l’un écrit
+
+00:08:18.281 --> 00:08:22.266
+avec un type de flux, l’autre le lit avec le flux jumeau.
+
+00:08:22.686 --> 00:08:27.975
+Ligne 25, readObject bloque, lit les octets, et reconstruit l’objet. On le caste en
+
+00:08:27.975 --> 00:08:28.613
+Operation.
+
+00:08:29.033 --> 00:08:34.465
+Ligne 27, on affiche les champs. C’est permis, car ServerC et Operation sont dans le
+
+00:08:34.465 --> 00:08:35.305
+même package.
+
+00:08:35.725 --> 00:08:41.294
+Ligne 29, un seul appel remplace tout le découpage et le switch du serveur B. Le code
+
+00:08:41.294 --> 00:08:43.456
+du serveur est devenu très court.
+
+00:08:43.876 --> 00:08:46.535
+Et le résultat repart en texte, avec println.
+
+00:08:48.233 --> 00:08:54.403
+À l’exécution, les deux démarches donnent le même résultat. On tape 34, 55, et
+
+00:08:54.403 --> 00:08:58.912
+l’étoile. Le serveur reçoit l’opération, et renvoie 1870.
+
+00:08:59.332 --> 00:09:05.180
+Si vous tapez 100 divisé par 7, vous obtenez 14. C’est normal : ce sont des entiers,
+
+00:09:05.180 --> 00:09:07.199
+donc la division est entière.
+
+00:09:08.900 --> 00:09:13.108
+Récapitulons. Vous connaissez maintenant trois façons d’envoyer une donnée.
+
+00:09:13.528 --> 00:09:17.229
+Write envoie un octet, println une ligne, writeObject un objet.
+
+00:09:17.649 --> 00:09:20.705
+En face, read, readLine, et readObject, avec un cast.
+
+00:09:21.125 --> 00:09:26.923
+L’octet est limité à 255. Le texte doit être découpé à la main. L’objet suppose que
+
+00:09:26.923 --> 00:09:28.880
+les deux côtés parlent Java.
+
+00:09:29.300 --> 00:09:33.370
+Et chacun a son erreur typique. Relisez cette dernière ligne avant l’examen.
+
+00:09:35.067 --> 00:09:40.000
+Question. Le serveur crée un PrintWriter sans deuxième paramètre, puis appelle
+
+00:09:40.000 --> 00:09:42.719
+println. Le client reste bloqué. Pourquoi ?
+
+00:09:46.919 --> 00:09:52.236
+Réponse B. Sans true, il n’y a pas d’autoflush : le texte reste dans le tampon. Il
+
+00:09:52.236 --> 00:09:54.570
+faut ajouter true, ou appeler flush.
+
+00:09:57.733 --> 00:10:02.520
+TP3 : le serveur multithread. Servir plusieurs clients en même temps.
+
+00:10:04.716 --> 00:10:08.908
+Un serveur simple ne sert qu’un client à la fois. Les autres font la queue.
+
+00:10:08.908 --> 00:10:09.634
+Inacceptable.
+
+00:10:10.054 --> 00:10:15.490
+La solution : un thread par client. Le serveur devient réceptionniste. Il accueille,
+
+00:10:15.490 --> 00:10:19.631
+confie le client à un employé, et retourne aussitôt à l’accueil.
+
+00:10:20.051 --> 00:10:25.279
+On lance le thread avec start. Jamais avec run : run exécuterait tout dans le même
+
+00:10:25.279 --> 00:10:27.574
+fil, et on perdrait le parallélisme.
+
+00:10:29.266 --> 00:10:34.564
+En Java, il y a deux façons de créer un thread. La première : écrire une classe qui
+
+00:10:34.564 --> 00:10:35.649
+hérite de Thread.
+
+00:10:36.069 --> 00:10:40.781
+On redéfinit la méthode run. Tout ce qui s’y trouve sera exécuté par le nouveau
+
+00:10:40.781 --> 00:10:41.198
+thread.
+
+00:10:41.618 --> 00:10:46.172
+Et on démarre avec start. C’est start qui crée le nouveau thread, puis qui appelle
+
+00:10:46.172 --> 00:10:47.172
+run à l’intérieur.
+
+00:10:47.592 --> 00:10:52.478
+La deuxième : implémenter l’interface Runnable, puis passer l’objet à un Thread.
+
+00:10:52.478 --> 00:10:57.547
+C’est utile quand la classe hérite déjà d’une autre, car Java n’autorise qu’un seul
+
+00:10:57.547 --> 00:10:58.097
+héritage.
+
+00:10:58.517 --> 00:11:04.152
+Le piège d’examen : si vous appelez run directement, aucun thread n’est créé. Le code
+
+00:11:04.152 --> 00:11:09.787
+s’exécute dans le thread courant, et le serveur redevient mono-client. Autre détail :
+
+00:11:09.787 --> 00:11:15.091
+run ne peut pas déclarer throws IOException. Il faut un try catch à l’intérieur.
+
+00:11:16.783 --> 00:11:22.237
+Exercice 1 : un serveur qui accepte plusieurs clients, et affiche leur numéro. Ligne
+
+00:11:22.237 --> 00:11:27.626
+5, la classe Server hérite elle-même de Thread. Ce n’est pas obligatoire, mais cela
+
+00:11:27.626 --> 00:11:32.236
+permettrait au main de faire autre chose pendant que le serveur tourne.
+
+00:11:32.656 --> 00:11:35.581
+Tout le travail du serveur est donc dans sa méthode run.
+
+00:11:36.001 --> 00:11:39.335
+On ouvre la socket d’écoute, sur le port 2026.
+
+00:11:39.755 --> 00:11:42.870
+Ligne 13, un compteur de clients, qui démarre à 0.
+
+00:11:43.290 --> 00:11:48.483
+Ligne 15, la grande nouveauté : une boucle infinie. Après un client, on recommence,
+
+00:11:48.483 --> 00:11:49.985
+et on attend le suivant.
+
+00:11:50.405 --> 00:11:55.333
+Ligne 16, à chaque tour, accept bloque, puis renvoie une nouvelle socket, propre à ce
+
+00:11:55.333 --> 00:11:55.739
+client.
+
+00:11:56.159 --> 00:12:00.851
+Ligne 17, on augmente le compteur. Le numéro suit donc l’ordre de connexion, pas
+
+00:12:00.851 --> 00:12:02.787
+l’ordre de lancement des clients.
+
+00:12:03.207 --> 00:12:09.114
+Ligne 18, le cœur du TP. On crée un objet Coversation, avec un n oublié dans le nom,
+
+00:12:09.114 --> 00:12:14.388
+en lui donnant la socket et le numéro. Et on le démarre. Start rend la main
+
+00:12:14.388 --> 00:12:19.803
+immédiatement : le serveur est déjà de retour sur accept, prêt pour le client
+
+00:12:19.803 --> 00:12:20.366
+suivant.
+
+00:12:20.786 --> 00:12:23.335
+Le main, lui, se contente de démarrer le serveur.
+
+00:12:25.033 --> 00:12:29.879
+Voici le thread qui s’occupe d’un client. Il a deux attributs : la socket de ce
+
+00:12:29.879 --> 00:12:31.229
+client, et son numéro.
+
+00:12:31.649 --> 00:12:36.739
+La méthode run ne prend aucun paramètre. On passe donc les informations par le
+
+00:12:36.739 --> 00:12:41.830
+constructeur. Chaque thread garde ainsi sa propre copie du numéro : même si le
+
+00:12:41.830 --> 00:12:45.941
+compteur du serveur continue d’augmenter, le sien ne bouge pas.
+
+00:12:46.361 --> 00:12:50.927
+Ligne 10, super appelle le constructeur de Thread. On pourrait l’omettre, Java
+
+00:12:50.927 --> 00:12:52.040
+l’ajoute tout seul.
+
+00:12:52.460 --> 00:12:54.336
+Dans run, on affiche le numéro du client.
+
+00:12:54.756 --> 00:12:59.143
+Puis on ferme la socket de ce client, dans un try, puisque run n’a pas le droit de
+
+00:12:59.143 --> 00:13:00.266
+déclarer l’exception.
+
+00:13:01.966 --> 00:13:06.618
+Le client est minuscule. L’étoile importe toutes les classes du package java.net d’un
+
+00:13:06.618 --> 00:13:06.892
+coup.
+
+00:13:07.312 --> 00:13:12.383
+Le main déclare throws Exception : c’est un raccourci pour éviter le try catch.
+
+00:13:12.383 --> 00:13:16.171
+Pratique pour un test, à éviter dans une vraie application.
+
+00:13:16.591 --> 00:13:21.788
+Il se connecte, affiche un message, et ferme. Pour simuler plusieurs clients, on le
+
+00:13:21.788 --> 00:13:23.103
+lance plusieurs fois.
+
+00:13:24.800 --> 00:13:29.959
+On lance le serveur, puis deux fois le client. Le serveur affiche client numéro 1,
+
+00:13:29.959 --> 00:13:31.281
+puis client numéro 2.
+
+00:13:31.701 --> 00:13:36.569
+Et contrairement au TP1, il ne s’arrête pas. Il est toujours en attente du suivant.
+
+00:13:38.266 --> 00:13:41.082
+Voyons le film au ralenti. Le thread serveur attend.
+
+00:13:41.502 --> 00:13:46.942
+Le client 1 arrive. Le serveur crée le thread Conversation 1, le démarre, et retourne
+
+00:13:46.942 --> 00:13:48.222
+aussitôt sur accept.
+
+00:13:48.642 --> 00:13:54.024
+Le client 2 arrive, alors que le client 1 n’a pas fini. Aucun problème : le serveur
+
+00:13:54.024 --> 00:13:55.580
+crée un deuxième thread.
+
+00:13:56.000 --> 00:14:00.886
+Les deux conversations avancent en même temps, chacune avec sa socket. Le cours
+
+00:14:00.886 --> 00:14:06.020
+précise que ce n’est pas forcément du vrai parallélisme : les threads sont dans une
+
+00:14:06.020 --> 00:14:10.658
+file d’attente, et le système les fait tourner très vite sur le processeur.
+
+00:14:12.366 --> 00:14:18.859
+Exercice 2 : la calculatrice du TP2, mais pour plusieurs clients. On retrouve la
+
+00:14:18.859 --> 00:14:24.784
+classe Operation, avec des noms un peu différents : x1, x2, et operateur.
+
+00:14:25.204 --> 00:14:27.982
+Un constructeur pour la démarche texte, avec split.
+
+00:14:28.402 --> 00:14:33.956
+Un autre pour la démarche objet. Ici, this est obligatoire : this.x1 est l’attribut,
+
+00:14:33.956 --> 00:14:39.576
+x1 est le paramètre. Dans le premier constructeur, il n’y avait pas d’ambiguïté, donc
+
+00:14:39.576 --> 00:14:40.369
+pas de this.
+
+00:14:40.789 --> 00:14:42.643
+La méthode calculer contient le switch.
+
+00:14:43.063 --> 00:14:48.079
+Attention à un détail : la division est dans le default. Donc n’importe quel
+
+00:14:48.079 --> 00:14:53.228
+opérateur inconnu, un point d’interrogation par exemple, fait une division. La
+
+00:14:53.228 --> 00:14:56.924
+version du TP2, qui lève une exception, était plus sûre.
+
+00:14:58.616 --> 00:15:03.963
+Le serveur de la démarche texte. Ligne 10, la ServerSocket est dans un try avec
+
+00:15:03.963 --> 00:15:08.159
+ressources : elle sera fermée automatiquement en cas d’erreur.
+
+00:15:08.579 --> 00:15:13.484
+La boucle est exactement celle de l’exercice 1 : accepter, compter, et confier le
+
+00:15:13.484 --> 00:15:18.328
+client à un thread. Le serveur ne sait même pas qu’on fait des calculs. C’est le
+
+00:15:18.328 --> 00:15:19.721
+thread qui s’en occupe.
+
+00:15:21.416 --> 00:15:23.792
+Le thread reçoit toujours sa socket et son numéro.
+
+00:15:24.212 --> 00:15:29.962
+Lignes 19 et 20, on crée les flux. Les enveloppes sont imbriquées sur une seule ligne
+
+00:15:29.962 --> 00:15:33.885
+: c’est exactement la même chose qu’au TP2, en plus court.
+
+00:15:34.305 --> 00:15:39.414
+Ligne 22, readLine bloque. Mais seul ce thread est bloqué. Un client lent ne gêne
+
+00:15:39.414 --> 00:15:40.298
+donc personne.
+
+00:15:40.718 --> 00:15:46.363
+Lignes 24 et 25, on construit l’opération, on la calcule, et on renvoie le résultat.
+
+00:15:46.783 --> 00:15:48.344
+Et on ferme la socket de ce client.
+
+00:15:50.050 --> 00:15:52.405
+Le client se connecte sur le port 8002.
+
+00:15:52.825 --> 00:15:58.231
+Une petite incohérence, lignes 18 et 19 : le message je suis un client pas encore
+
+00:15:58.231 --> 00:16:03.838
+connecté s’affiche alors que la connexion est déjà faite, ligne 16. Pour être exact,
+
+00:16:03.838 --> 00:16:05.840
+il faudrait le déplacer avant.
+
+00:16:06.260 --> 00:16:11.177
+Ligne 26, nextLine lit toute la ligne, espaces compris. L’utilisateur tape
+
+00:16:11.177 --> 00:16:13.967
+directement 100, espace, barre, espace, 7.
+
+00:16:14.387 --> 00:16:15.799
+On envoie cette ligne telle quelle.
+
+00:16:16.219 --> 00:16:22.155
+Puis on lit la réponse. Remarquez parseDouble, ligne 37 : le serveur renvoie 14, et
+
+00:16:22.155 --> 00:16:28.092
+le client affiche 14.0. Le point zéro vient du client, pas du calcul, qui est resté
+
+00:16:28.092 --> 00:16:28.592
+entier.
+
+00:16:30.300 --> 00:16:36.480
+La version objet du serveur est presque identique. Deux différences : le port, 8001,
+
+00:16:36.480 --> 00:16:40.526
+et le type du thread créé, ConversationObjet, ligne 17.
+
+00:16:40.946 --> 00:16:42.816
+Le main démarre le serveur, comme avant.
+
+00:16:44.516 --> 00:16:49.704
+Dans le thread, on lit des objets avec ObjectInputStream, et on répond du texte avec
+
+00:16:49.704 --> 00:16:50.445
+PrintWriter.
+
+00:16:50.865 --> 00:16:55.797
+Ligne 21, on reçoit l’objet, et on le caste. Il est prêt à l’emploi : il n’y a plus
+
+00:16:55.797 --> 00:16:57.104
+qu’à appeler calculer.
+
+00:16:57.524 --> 00:17:03.404
+Ligne 26, une écriture pratique : la barre verticale attrape deux types d’exceptions
+
+00:17:03.404 --> 00:17:08.653
+dans un seul catch. IOException pour le réseau, ClassNotFoundException pour
+
+00:17:08.653 --> 00:17:09.423
+readObject.
+
+00:17:11.116 --> 00:17:13.321
+Le client demande les trois valeurs séparément.
+
+00:17:13.741 --> 00:17:16.071
+Il construit l’objet avec le deuxième constructeur.
+
+00:17:16.491 --> 00:17:21.171
+Puis il l’envoie. Ligne 27, flush force l’envoi immédiat de ce qui reste dans le
+
+00:17:21.171 --> 00:17:24.446
+tampon. C’est une bonne habitude avec les flux d’objets.
+
+00:17:24.866 --> 00:17:29.414
+La réponse est lue avec parseInt. L’affichage est donc 14, sans point zéro.
+
+00:17:31.116 --> 00:17:37.549
+À l’exécution, le premier client demande 34 fois 55, et reçoit 1870.
+
+00:17:37.969 --> 00:17:41.155
+Le deuxième demande 100 divisé par 7, et reçoit 14.
+
+00:17:41.575 --> 00:17:46.791
+Et si un client oublie les espaces ? Une exception éclate, NumberFormatException.
+
+00:17:46.791 --> 00:17:52.199
+Mais regardez : elle tue seulement le thread de ce client. Le serveur, lui, continue
+
+00:17:52.199 --> 00:17:56.320
+d’accueillir les autres. C’est un autre avantage du multithread.
+
+00:17:58.016 --> 00:18:02.963
+Un bonus : le mini-projet qui se trouve à la racine de votre dossier, dans
+
+00:18:02.963 --> 00:18:08.646
+com.apprepartie. Un serveur d’écho, qui renvoie chaque ligne en majuscules. Il montre
+
+00:18:08.646 --> 00:18:12.857
+une écriture plus moderne. Ligne 20, le port est une constante.
+
+00:18:13.277 --> 00:18:18.931
+Ligne 23, si l’utilisateur donne un paramètre, on l’utilise comme port. Sinon, on
+
+00:18:18.931 --> 00:18:24.794
+prend 5000. Le point d’interrogation est l’opérateur ternaire : condition, valeur si
+
+00:18:24.794 --> 00:18:26.259
+vrai, valeur si faux.
+
+00:18:26.679 --> 00:18:32.528
+Ligne 29, la même idée qu’au TP3, sans classe Conversation. La flèche est une lambda
+
+00:18:32.528 --> 00:18:37.680
+: un Runnable écrit directement sur place. Le thread exécute handleClient.
+
+00:18:38.100 --> 00:18:44.323
+Lignes 39 à 41, le try avec ressources ferme trois choses toutes seules : la socket,
+
+00:18:44.323 --> 00:18:46.249
+le lecteur, et l’écrivain.
+
+00:18:46.669 --> 00:18:52.192
+Ligne 43, contrairement aux TP, on lit en boucle : le client peut envoyer autant de
+
+00:18:52.192 --> 00:18:57.250
+lignes qu’il veut. ReadLine renvoie null quand le client ferme la connexion.
+
+00:18:57.670 --> 00:19:01.621
+Si le client écrit bye, on répond au revoir, et on sort de la boucle.
+
+00:19:02.041 --> 00:19:04.010
+Sinon, on renvoie la ligne en majuscules.
+
+00:19:04.430 --> 00:19:08.444
+Et le finally affiche client déconnecté, que tout se soit bien passé ou non.
+
+00:19:10.150 --> 00:19:15.332
+Le client accepte la machine et le port en paramètres. Par défaut : localhost, et la
+
+00:19:15.332 --> 00:19:16.627
+constante du serveur.
+
+00:19:17.047 --> 00:19:22.220
+Il ouvre quatre ressources. La dernière est le clavier, lu avec un BufferedReader au
+
+00:19:22.220 --> 00:19:26.037
+lieu d’un Scanner : c’est le même principe que pour la socket.
+
+00:19:26.457 --> 00:19:31.096
+Puis il boucle : lire une ligne au clavier, l’envoyer, attendre la réponse,
+
+00:19:31.096 --> 00:19:35.920
+l’afficher. Il s’arrête si le serveur a fermé, ou si l’utilisateur a tapé bye.
+
+00:19:37.616 --> 00:19:42.504
+Question d’examen. On écrit point run, au lieu de point start. Que se passe-t-il ?
+
+00:19:46.704 --> 00:19:52.142
+Réponse C. Le programme compile, et marche avec un seul client. Mais run s’exécute
+
+00:19:52.142 --> 00:19:56.320
+dans le thread du serveur : les clients suivants font la queue.
+
+00:19:59.400 --> 00:20:04.113
+TP4 : les sockets UDP. Plus de connexion, plus de flux. Des paquets.
+
+00:20:06.317 --> 00:20:11.368
+En UDP, il n’y a pas de connexion. Donc pas de ServerSocket, et pas d’accept. Chaque
+
+00:20:11.368 --> 00:20:13.593
+programme a une seule DatagramSocket.
+
+00:20:14.013 --> 00:20:19.321
+Ce qui voyage, c’est un DatagramPacket. Voyez-le comme une enveloppe : elle contient
+
+00:20:19.321 --> 00:20:24.187
+un tableau d’octets, sa longueur, et l’adresse du destinataire, avec le port.
+
+00:20:24.607 --> 00:20:29.767
+Le client poste l’enveloppe avec send. Elle peut se perdre. Et si on en envoie deux,
+
+00:20:29.767 --> 00:20:32.040
+la deuxième peut arriver la première.
+
+00:20:32.460 --> 00:20:37.118
+Pour répondre, le serveur regarde l’adresse de l’expéditeur, écrite sur l’enveloppe
+
+00:20:37.118 --> 00:20:40.092
+reçue. C’est la seule façon de savoir à qui il parle.
+
+00:20:41.783 --> 00:20:42.845
+Les méthodes à connaître.
+
+00:20:43.265 --> 00:20:48.160
+DatagramSocket sans paramètre : le système choisit un port libre. C’est pour le
+
+00:20:48.160 --> 00:20:48.594
+client.
+
+00:20:49.014 --> 00:20:52.978
+Avec un numéro : c’est pour le serveur, qui doit avoir une adresse connue.
+
+00:20:53.398 --> 00:20:54.456
+Send envoie un paquet.
+
+00:20:54.876 --> 00:20:57.847
+Receive attend un paquet. C’est la méthode bloquante d’UDP.
+
+00:20:58.267 --> 00:21:02.890
+Il y a deux sortes de paquets. Avec seulement un tableau et une taille, c’est un
+
+00:21:02.890 --> 00:21:04.566
+paquet vide, prêt à recevoir.
+
+00:21:04.986 --> 00:21:07.996
+Avec en plus une adresse et un port, c’est un paquet à envoyer.
+
+00:21:08.416 --> 00:21:12.438
+GetData donne le tableau, et getLength le nombre d’octets réellement reçus.
+
+00:21:12.858 --> 00:21:16.342
+GetAddress et getPort, sur un paquet reçu, donnent l’expéditeur.
+
+00:21:18.050 --> 00:21:24.340
+Exercice 1 : le client envoie son nom, le serveur répond bonjour. Ligne 8, on ouvre
+
+00:21:24.340 --> 00:21:30.706
+une DatagramSocket sur le port 2026. Une seule socket suffira pour tous les clients.
+
+00:21:31.126 --> 00:21:36.912
+Ligne 9, le tampon : un tableau de 1024 octets, où receive va déposer les données.
+
+00:21:37.332 --> 00:21:39.528
+Quelques variables, et le message de démarrage.
+
+00:21:39.948 --> 00:21:44.932
+Ligne 14, la boucle infinie. Comme chaque échange est court et indépendant, un seul
+
+00:21:44.932 --> 00:21:48.294
+thread suffit pour servir tout le monde, à tour de rôle.
+
+00:21:48.714 --> 00:21:53.832
+Ligne 15, on prépare un paquet vide, posé sur le tampon. Et ligne 16, on déclare
+
+00:21:53.832 --> 00:21:55.111
+celui de la réponse.
+
+00:21:55.531 --> 00:22:00.496
+Ligne 17, receive bloque jusqu’à l’arrivée d’un paquet, puis le remplit. Remarquez :
+
+00:22:00.496 --> 00:22:04.574
+elle ne renvoie rien. Le résultat est dans l’objet qu’on lui a donné.
+
+00:22:04.994 --> 00:22:07.508
+Ligne 18, on affiche l’adresse de l’expéditeur.
+
+00:22:07.928 --> 00:22:13.594
+Lignes 19 et 20, on transforme les octets en texte. Les trois paramètres sont
+
+00:22:13.594 --> 00:22:19.260
+importants : le tableau, le début, et la longueur reçue. Sans la longueur, on
+
+00:22:19.260 --> 00:22:24.264
+prendrait les 1024 cases, y compris des restes du message précédent.
+
+00:22:24.684 --> 00:22:26.927
+Ligne 22, on construit la réponse.
+
+00:22:27.347 --> 00:22:32.888
+Ligne 24, le paquet de réponse. On y met les octets du message, leur nombre, puis
+
+00:22:32.888 --> 00:22:38.156
+l’adresse et le port lus dans le paquet reçu. On répond à l’expéditeur. Notez
+
+00:22:38.156 --> 00:22:43.423
+getBytes point length : avec un accent, une lettre prend deux octets, donc la
+
+00:22:43.423 --> 00:22:45.817
+longueur du texte ne suffirait pas.
+
+00:22:46.237 --> 00:22:51.008
+Ligne 25, on poste. Send n’attend aucune confirmation, et la boucle recommence.
+
+00:22:52.700 --> 00:22:57.589
+Côté client. On part d’un texte, votre nom, et on le transforme en tableau d’octets
+
+00:22:57.589 --> 00:22:58.414
+avec getBytes.
+
+00:22:58.834 --> 00:23:03.873
+Ligne 11, une DatagramSocket sans numéro. Le système choisit un port libre, différent
+
+00:23:03.873 --> 00:23:04.999
+à chaque lancement.
+
+00:23:05.419 --> 00:23:10.344
+Ligne 12, l’adresse du destinataire : la machine et le port, réunis dans un seul
+
+00:23:10.344 --> 00:23:10.713
+objet.
+
+00:23:11.133 --> 00:23:15.288
+Lignes 13 et 14, on crée le paquet avec cette adresse, et on l’envoie.
+
+00:23:15.708 --> 00:23:21.318
+Lignes 15 et 16, on prépare un paquet vide de 1024 octets, et on attend la réponse.
+
+00:23:21.738 --> 00:23:27.161
+Enfin, on affiche le message, puis d’où il vient : l’adresse, et le port 2026 du
+
+00:23:27.161 --> 00:23:27.704
+serveur.
+
+00:23:29.400 --> 00:23:32.493
+À l’exécution, le serveur reçoit le nom, et répond bonjour.
+
+00:23:32.913 --> 00:23:38.476
+Et sans serveur ? En TCP, on avait Connection refused. En UDP, il ne se passe rien.
+
+00:23:38.476 --> 00:23:44.173
+Le paquet part dans le vide, et le client attend dans receive, pour toujours. Retenez
+
+00:23:44.173 --> 00:23:45.647
+bien cette différence.
+
+00:23:47.350 --> 00:23:52.907
+Exercice 2 : le serveur renvoie le texte en majuscules. La structure est exactement
+
+00:23:52.907 --> 00:23:53.442
+la même.
+
+00:23:53.862 --> 00:23:57.202
+La seule ligne qui change est la ligne 21 : toUpperCase.
+
+00:23:57.622 --> 00:23:59.561
+Et on répond à l’expéditeur, comme avant.
+
+00:24:01.267 --> 00:24:05.633
+Le client lit cette fois le texte au clavier, avec nextLine, qui prend toute la
+
+00:24:05.633 --> 00:24:05.964
+ligne.
+
+00:24:06.384 --> 00:24:07.551
+Il le convertit en octets.
+
+00:24:07.971 --> 00:24:12.746
+Puis il l’envoie. Il y a deux try avec ressources, l’un dans l’autre : le premier
+
+00:24:12.746 --> 00:24:15.458
+ferme le Scanner, le deuxième ferme la socket.
+
+00:24:15.878 --> 00:24:17.736
+Et il affiche la réponse, en majuscules.
+
+00:24:19.433 --> 00:24:25.130
+Exercice 3 : un serveur qui donne la date et l’heure. On importe Date, qui représente
+
+00:24:25.130 --> 00:24:29.151
+un instant, et SimpleDateFormat, qui sait l’écrire joliment.
+
+00:24:29.571 --> 00:24:35.387
+Ligne 15, on définit le format. Attention à la casse : MM en majuscules, ce sont les
+
+00:24:35.387 --> 00:24:38.433
+mois. mm en minuscules, ce sont les minutes.
+
+00:24:38.853 --> 00:24:44.121
+Ligne 21, on affiche aussi le port du client. Relancez le client : le numéro change à
+
+00:24:44.121 --> 00:24:47.405
+chaque fois, puisque c’est le système qui le choisit.
+
+00:24:47.825 --> 00:24:52.840
+Ligne 25, new Date donne l’instant présent, celui de l’horloge du serveur. Et format
+
+00:24:52.840 --> 00:24:57.735
+le transforme en texte. La question du client n’est même pas analysée : quoi qu’il
+
+00:24:57.735 --> 00:24:59.287
+écrive, il reçoit l’heure.
+
+00:24:59.707 --> 00:25:00.957
+Et on répond à l’expéditeur.
+
+00:25:02.650 --> 00:25:05.779
+Le client envoie toujours la même question : quelle heure est-il ?
+
+00:25:06.199 --> 00:25:09.489
+Il l’envoie dans un paquet adressé au port 2026.
+
+00:25:09.909 --> 00:25:14.366
+Il attend la réponse, la convertit en texte avec la bonne longueur, et l’affiche.
+
+00:25:16.067 --> 00:25:19.850
+Voici les deux exécutions. Bonjour udp revient en majuscules.
+
+00:25:20.270 --> 00:25:25.596
+Et le serveur d’heure répond avec la date complète. Pensez à arrêter le serveur de
+
+00:25:25.596 --> 00:25:31.052
+l’exercice précédent : ils utilisent tous le port 2026, et un port n’appartient qu’à
+
+00:25:31.052 --> 00:25:32.871
+un seul programme à la fois.
+
+00:25:34.567 --> 00:25:36.266
+UDP réserve trois surprises.
+
+00:25:36.686 --> 00:25:42.958
+Un : si votre tableau est trop petit, le message est coupé. Avec 5 octets, LCS3 tiret
+
+00:25:42.958 --> 00:25:47.534
+GLSI devient LCS3 tiret. Et aucune exception ne vous prévient.
+
+00:25:47.954 --> 00:25:51.228
+Deux : si le serveur est absent, le client attend sans fin.
+
+00:25:51.648 --> 00:25:57.281
+Trois : si vous oubliez getLength, vous affichez les déchets qui suivent le message.
+
+00:25:57.281 --> 00:26:02.982
+Alors, quand choisir UDP ? Quand perdre un paquet n’est pas grave. L’exemple du cours
+
+00:26:02.982 --> 00:26:07.542
+est un thermomètre, qui envoie la température toutes les 5 secondes.
+
+00:26:09.250 --> 00:26:14.136
+Pour finir le chapitre 1, mettons les deux serveurs côte à côte. À l’ouverture :
+
+00:26:14.136 --> 00:26:17.190
+ServerSocket d’un côté, DatagramSocket de l’autre.
+
+00:26:17.610 --> 00:26:23.074
+En TCP, on attend un client, avec accept. En UDP, on attend un paquet, avec receive.
+
+00:26:23.494 --> 00:26:28.407
+En TCP, on lit une ligne dans un flux. En UDP, on extrait le texte du paquet.
+
+00:26:28.827 --> 00:26:34.408
+Et pour répondre : println dans la connexion existante, ou un nouveau paquet, adressé
+
+00:26:34.408 --> 00:26:35.392
+à l’expéditeur.
+
+00:26:37.100 --> 00:26:41.426
+Question. Un serveur UDP sert trois clients. Combien de sockets a-t-il ?
+
+00:26:45.626 --> 00:26:49.211
+Une seule, pour tout le monde. En TCP, il en aurait quatre.
