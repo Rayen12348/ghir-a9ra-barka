@@ -84,8 +84,11 @@ export const collab = {
   },
   set admin(v) {
     store.set('collab.admin', v);
+    checkAdmin();
     this.events.emit();
   },
+  // What the server says of the key: true (right), false (wrong), null (no key, or no answer yet).
+  moderator: null,
 };
 
 if (cached?.nodes) {
@@ -358,6 +361,18 @@ function setState(s) {
   collab.status.emit();
 }
 
+// Says who and where we are; the server answers with what changed, then 'synced'.
+function hello(since) {
+  ws.send(JSON.stringify({ t: 'hello', cid: me.cid, page, since, admin: collab.admin || undefined }));
+}
+
+// The key was typed, changed or removed (here or in another tab).
+function checkAdmin() {
+  collab.moderator = null;
+  if (collab.admin && ws?.readyState === WebSocket.OPEN) hello(collab.v);
+  collab.status.emit();
+}
+
 function onMessage(ev) {
   lastSeen = Date.now();
   if (ev.data === 'pong') return;
@@ -370,15 +385,17 @@ function onMessage(ev) {
   if (msg.t === 'change') merge(msg.nodes);
   else if (msg.t === 'synced') {
     if (checkEpoch(msg.epoch)) {
-      ws.send(JSON.stringify({ t: 'hello', cid: me.cid, page, since: 0 }));
+      hello(0);
       return;
     }
     collab.needsCode = msg.needsCode;
+    collab.moderator = collab.admin ? msg.admin ?? null : null;
     collab.online = msg.online ?? collab.online;
     attempts = 0;
     failedOpens = 0;
     stopPolling();
-    setState('online');
+    if (collab.state === 'online') collab.status.emit();
+    else setState('online');
     persist();
     flush();
   } else if (msg.t === 'presence') {
@@ -409,7 +426,7 @@ function connect() {
   sock.onopen = () => {
     opened = true;
     lastSeen = Date.now();
-    sock.send(JSON.stringify({ t: 'hello', cid: me.cid, page, since: collab.v }));
+    hello(collab.v);
     clearInterval(heartbeat);
     heartbeat = setInterval(() => {
       if (Date.now() - lastSeen > HEARTBEAT * 2 + 5000) {
@@ -497,6 +514,7 @@ Object.assign(collab, {
     });
     // Other tabs of this browser: share the outbox and the cache.
     window.addEventListener('storage', (e) => {
+      if (e.key === 'cozy.collab.admin') checkAdmin();
       if (e.key !== `cozy.${OUTBOX_KEY}`) return;
       outbox = store.get(OUTBOX_KEY, []);
       const waiting = new Set(outbox.map((op) => op.node?.id ?? op.id));

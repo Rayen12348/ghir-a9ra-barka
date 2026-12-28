@@ -13,7 +13,8 @@
 //   GET  /api/music/search?q=     → { items, left, resetAt } | { error, code }   (songs, see MUSIC)
 //
 // WebSocket messages (JSON, plus the text heartbeat 'ping' → 'pong'):
-//   → { t: 'hello', cid, page, since }   then ← { t: 'change', nodes } … ← { t: 'synced', v, epoch, needsCode, online }
+//   → { t: 'hello', cid, page, since, admin? }   then ← { t: 'change', nodes } … ← { t: 'synced', v, epoch, needsCode, admin, online }
+//     (admin: true only for the right moderation key; told to that browser alone)
 //   → { t: 'here', cid, page }           which matière this browser is looking at
 //   → { t: 'put', op, node, secret, code?, admin? }   ← { t: 'ack', op, node } | { t: 'nack', op, error, retry }
 //   → { t: 'del', op, id, secret, code?, admin? }     (same answers)
@@ -307,7 +308,7 @@ export class ClassRoom extends DurableObject {
       const page = typeof msg.page === 'string' ? msg.page.slice(0, LIMITS.matiere) : null;
       ws.serializeAttachment({ ...att, cid, page });
       this.schedulePresence();
-      if (msg.t === 'hello') this.sendSync(ws, Math.max(0, Number(msg.since) || 0));
+      if (msg.t === 'hello') this.sendSync(ws, Math.max(0, Number(msg.since) || 0), this.isAdmin(msg.admin));
       return;
     }
     if (msg.t === 'put' || msg.t === 'del') {
@@ -333,7 +334,7 @@ export class ClassRoom extends DurableObject {
     this.schedulePresence();
   }
 
-  sendSync(ws, since) {
+  sendSync(ws, since, admin = false) {
     const nodes = this.changesSince(since);
     let batch = [];
     let size = 0;
@@ -349,7 +350,7 @@ export class ClassRoom extends DurableObject {
       size += s;
     }
     flush();
-    ws.send(JSON.stringify({ t: 'synced', v: this.v, epoch: this.epoch, needsCode: this.needsCode, online: this.online() }));
+    ws.send(JSON.stringify({ t: 'synced', v: this.v, epoch: this.epoch, needsCode: this.needsCode, admin, online: this.online() }));
   }
 
   // ── Presence: unique browsers online, per matière ──────────────────

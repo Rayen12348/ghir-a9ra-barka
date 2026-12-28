@@ -5,8 +5,8 @@ export const BASE = process.env.COLLAB_URL ?? 'http://localhost:8790';
 export const rid = (n = 12) => randomBytes(n).toString('base64url').replace(/[^a-z0-9]/gi, '').slice(0, n).padEnd(n, 'x');
 
 export class Client {
-  constructor({ name = 'test', page = null, since = 0, cid = rid(16), secret = rid(32) } = {}) {
-    Object.assign(this, { name, page, since, cid, secret });
+  constructor({ name = 'test', page = null, since = 0, cid = rid(16), secret = rid(32), admin } = {}) {
+    Object.assign(this, { name, page, since, cid, secret, admin });
     this.nodes = new Map();
     this.pending = new Map();
     this.onChange = null;
@@ -23,7 +23,7 @@ export class Client {
         clearTimeout(timer);
         reject(new Error(`ws error ${e.message ?? ''}`));
       };
-      ws.onopen = () => ws.send(JSON.stringify({ t: 'hello', cid: this.cid, page: this.page, since: this.since }));
+      ws.onopen = () => ws.send(JSON.stringify({ t: 'hello', cid: this.cid, page: this.page, since: this.since, admin: this.admin }));
       ws.onmessage = (ev) => {
         if (ev.data === 'pong') return;
         const msg = JSON.parse(ev.data);
@@ -39,6 +39,7 @@ export class Client {
           this.since = Math.max(this.since, msg.v);
           this.presence = msg.online;
           this.needsCode = msg.needsCode;
+          this.moderator = msg.admin;
           clearTimeout(timer);
           resolve(this);
         } else if (msg.t === 'presence') {

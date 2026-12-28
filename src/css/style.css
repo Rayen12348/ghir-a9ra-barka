@@ -787,6 +787,8 @@ input[type='range'] { accent-color: var(--accent); width: 100%; cursor: pointer;
 .note-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; color: var(--overlay1); font-size: 13px; }
 .note-meta span { display: inline-flex; align-items: center; gap: 6px; }
 .note-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 30px; padding-bottom: 26px; border-bottom: 1px solid var(--stroke); }
+.note-actions .btn { max-width: 100%; }
+.note-actions .cut { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .note-aside { position: sticky; top: 0; align-self: start; max-height: 100%; padding-top: 14px; display: flex; flex-direction: column; gap: 14px; font-size: 13px; }
 .note-aside > section { padding: 16px; border-radius: 18px; background: var(--glass); border: 1px solid var(--stroke); box-shadow: var(--hi); }
 .toc { display: grid; max-height: 42vh; overflow-y: auto; }
@@ -1167,7 +1169,8 @@ details.callout > summary:hover { background: color-mix(in srgb, var(--c) 7%, tr
 /* ── ajouts de la classe (collab) ──────────────────────────────────── */
 .live-pill { gap: 7px; font-variant-numeric: tabular-nums; }
 .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--overlay0); flex-shrink: 0; display: inline-block; }
-.live-pill[data-state="online"] .live-dot, .m-live .live-dot { background: var(--green); box-shadow: 0 0 0 3px color-mix(in srgb, var(--green) 22%, transparent), 0 0 10px var(--green); }
+.live-pill[data-state="online"] .live-dot, .m-live .live-dot { background: var(--live, var(--green)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--live, var(--green)) 22%, transparent), 0 0 10px var(--live, var(--green)); }
+:root[data-moderator] { --live: var(--red); }
 .live-pill[data-state="polling"] .live-dot { background: var(--yellow); }
 .live-pill[data-state="connecting"] .live-dot { background: var(--yellow); animation: pulse 1.2s ease-in-out infinite; }
 .live-pill[data-state="offline"] { color: var(--overlay1); }
@@ -1175,7 +1178,7 @@ details.callout > summary:hover { background: color-mix(in srgb, var(--c) 7%, tr
 .live-pending { font: 700 10px/1 var(--font-mono); padding: 3px 6px; border-radius: 99px; background: var(--peach); color: var(--on-accent); }
 .pop.pop-live { width: 330px; }
 .live-big { margin: 0 0 10px; color: var(--subtext0); }
-.live-big b { font: 700 28px var(--font-head); letter-spacing: -.04em; color: var(--green); margin-right: 4px; }
+.live-big b { font: 700 28px var(--font-head); letter-spacing: -.04em; color: var(--live, var(--green)); margin-right: 4px; }
 .live-pages { display: grid; gap: 2px; margin-bottom: 10px; }
 .live-page { display: flex; justify-content: space-between; gap: 10px; padding: 6px 10px; border-radius: 10px; color: var(--subtext0); border-left: 3px solid var(--c); }
 .live-page:hover { background: var(--fill); color: var(--text); }

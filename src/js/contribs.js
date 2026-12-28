@@ -436,7 +436,9 @@ export function mountPresence(el) {
     const n = collab.online.total;
     const pending = collab.pending;
     el.dataset.state = s;
-    el.title = s === 'online' ? `${n} personne${n > 1 ? 's' : ''} en ligne` : s === 'polling' ? 'Connecté (mode lent : le réseau bloque le temps réel)' : s === 'connecting' ? 'Connexion…' : 'Hors ligne : tes ajouts attendent ici';
+    // Red lights instead of green ones, only in the moderator's own browser.
+    document.documentElement.toggleAttribute('data-moderator', collab.moderator === true);
+    el.title = s === 'online' ? `${n} personne${n > 1 ? 's' : ''} en ligne${collab.moderator ? ' · mode modération' : ''}` : s === 'polling' ? 'Connecté (mode lent : le réseau bloque le temps réel)' : s === 'connecting' ? 'Connexion…' : 'Hors ligne : tes ajouts attendent ici';
     el.innerHTML = `<span class="live-dot"></span><span class="live-n">${s === 'online' ? n : s === 'polling' ? icon('users') : s === 'connecting' ? '…' : 'hors ligne'}</span>${pending ? `<span class="live-pending" title="${pending} ajout(s) pas encore envoyé(s)">${pending}</span>` : ''}`;
   };
   paint();
@@ -446,6 +448,7 @@ export function mountPresence(el) {
 export function presencePanel(el, keep) {
   const render = () => {
     const s = collab.state;
+    const adminOpen = el.querySelector('.live-admin')?.open;
     const pages = Object.entries(collab.online.pages ?? {}).map(([id, n]) => [matieres.get(id), n]).filter(([m]) => m).sort((a, b) => b[1] - a[1]);
     const label = { online: 'connecté en temps réel', polling: 'connecté (mode lent)', connecting: 'connexion…', offline: 'hors ligne', off: 'désactivé' }[s];
     el.innerHTML = `
@@ -457,10 +460,20 @@ export function presencePanel(el, keep) {
       ${collab.pending ? `<div class="live-wait">${icon('clock')} ${collab.pending} ajout${collab.pending > 1 ? 's' : ''} en attente d’envoi <button class="btn sm" data-retry>réessayer</button></div>` : ''}
       <label class="live-field">${icon('type')}<input class="field" data-name placeholder="ton prénom" maxlength="40" value="${esc(store.get('name', ''))}"></label>
       ${collab.needsCode ? `<label class="live-field">${icon('shield')}<input class="field" data-code placeholder="code de la classe" value="${esc(collab.code)}" autocomplete="off"></label>${collab.codeRejected ? '<p class="composer-err">Ce code n’est pas le bon.</p>' : ''}` : ''}
-      <details class="live-admin"><summary class="muted small">modération</summary>
+      <details class="live-admin"${adminOpen ? ' open' : ''}><summary class="muted small">modération</summary>
         <label class="live-field">${icon('shield')}<input class="field" type="password" data-admin placeholder="clé de modération" value="${esc(collab.admin)}" autocomplete="off"></label>
-        <p class="muted small">Avec la clé, tu peux supprimer n’importe quel ajout.</p>
+        <p data-admin-note></p>
       </details>`;
+    adminNote();
+  };
+  // Apart from render(): it has to answer while the key's field still has the focus.
+  const adminNote = () => {
+    const p = el.querySelector('[data-admin-note]');
+    const answer = collab.state === 'online' ? collab.moderator : null;
+    p.className = answer === false ? 'composer-err' : 'muted small';
+    p.textContent = answer === false ? 'Cette clé n’est pas la bonne.'
+      : answer ? 'Clé acceptée : ton voyant est rouge, pour toi seulement, et tu peux supprimer n’importe quel ajout.'
+        : 'Avec la clé, tu peux supprimer n’importe quel ajout.';
   };
   render();
   el.addEventListener('change', (e) => {
@@ -473,5 +486,6 @@ export function presencePanel(el, keep) {
   });
   keep(collab.status.on(() => {
     if (!el.contains(document.activeElement) || document.activeElement.tagName !== 'INPUT') render();
+    else adminNote();
   }));
 }

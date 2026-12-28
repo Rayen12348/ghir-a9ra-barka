@@ -210,6 +210,20 @@ await test('export needs the admin key', async () => {
   assert.ok(ok.body.nodes.length > 5);
 });
 
+await test('only the right moderation key is confirmed, and only to its owner', async () => {
+  const mod = await new Client({ name: 'mod', admin: ADMIN }).connect();
+  const wrong = await new Client({ name: 'wrong', admin: `${ADMIN}x` }).connect();
+  const odd = await new Client({ name: 'odd', admin: { toString: ADMIN } }).connect();
+  const none = await new Client({ name: 'none' }).connect();
+  assert.equal(mod.moderator, true);
+  assert.equal(wrong.moderator, false);
+  assert.equal(odd.moderator, false);
+  assert.equal(none.moderator, false);
+  await sleep(1600);
+  assert.deepEqual(Object.keys(none.presence).sort(), ['pages', 'total'], 'presence says nothing about the moderator');
+  for (const c of [mod, wrong, odd, none]) c.close();
+});
+
 await test('a create and an edit sent back to back are applied in order', async () => {
   const fast = await new Client({ name: 'fast' }).connect();
   for (let i = 0; i < 4; i++) {

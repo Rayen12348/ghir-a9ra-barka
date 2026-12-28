@@ -44,7 +44,7 @@ export async function renderNote(view, { params: [id], query, alive }) {
       <div class="note-actions">
         <button class="btn sm done-btn"></button>
         ${corrections.map((c) => `<a class="btn sm accent-btn" href="#/n/${c.id}" style="--c:var(--teal)">${icon('check')} voir la correction</a>`).join('')}
-        ${enonce ? `<a class="btn sm" href="#/n/${enonce.id}">${icon('left')} énoncé : ${esc(enonce.title)}</a>` : ''}
+        ${enonce ? `<a class="btn sm" href="#/n/${enonce.id}">${icon('left')} <span class="cut">énoncé : ${esc(enonce.title)}</span></a>` : ''}
         ${it.url ? `<a class="btn sm" href="${it.url}" target="_blank" rel="noopener">${icon('external')} ouvrir</a><a class="btn sm" href="${it.url}" download>${icon('download')} télécharger</a>` : ''}
       </div>
       <div class="prose" id="prose"><div class="skeleton"></div><div class="skeleton short"></div><div class="skeleton"></div></div>
