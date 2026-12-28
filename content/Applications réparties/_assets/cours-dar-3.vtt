@@ -1,0 +1,1258 @@
+WEBVTT
+
+00:00:02.300 --> 00:00:07.718
+Chapitre 2 : client serveur, et middleware. Jusqu’ici, vous étiez le facteur. À
+
+00:00:07.718 --> 00:00:11.765
+partir de maintenant, une société de livraison s’en charge.
+
+00:00:13.967 --> 00:00:19.702
+Regardez ce client du TP2. Il veut multiplier deux nombres. Une seule ligne parle de
+
+00:00:19.702 --> 00:00:25.233
+calcul. Tout le reste, c’est de la plomberie : ouvrir, emballer, lire, convertir,
+
+00:00:25.233 --> 00:00:25.711
+fermer.
+
+00:00:26.131 --> 00:00:32.197
+Le cours donne trois limites. Un : les sockets sont de bas niveau, et demandent une
+
+00:00:32.197 --> 00:00:38.409
+grande connaissance des réseaux. Deux : le code est fortement lié à l’API qui gère la
+
+00:00:38.409 --> 00:00:44.183
+vie de la connexion. Trois : le travail est fastidieux, répétitif, et sujet aux
+
+00:00:44.183 --> 00:00:44.767
+erreurs.
+
+00:00:45.187 --> 00:00:50.570
+Ce qu’on voudrait, c’est écrire ceci : un appel de méthode ordinaire. La solution est
+
+00:00:50.570 --> 00:00:55.952
+de factoriser la plomberie dans une bibliothèque de plus haut niveau. C’est l’idée du
+
+00:00:55.952 --> 00:00:59.752
+RPC, Remote Procedure Call, l’appel de procédure à distance.
+
+00:01:01.450 --> 00:01:06.577
+Toute application se découpe en trois couches. Prenons l’exemple du cours : un
+
+00:01:06.577 --> 00:01:11.967
+traitement de texte. La couche présentation, c’est ce que l’utilisateur voit : les
+
+00:01:11.967 --> 00:01:13.478
+fenêtres, et les menus.
+
+00:01:13.898 --> 00:01:18.806
+La couche traitements, ou logique métier, ce sont les règles. Un document contient
+
+00:01:18.806 --> 00:01:22.337
+des sections, on peut le créer, le modifier, l’enregistrer.
+
+00:01:22.757 --> 00:01:26.998
+Et la couche données, c’est le stockage : un fichier, ou une base de données.
+
+00:01:28.700 --> 00:01:30.721
+Attention à ne pas confondre couche et tier.
+
+00:01:31.141 --> 00:01:36.281
+Une couche est un découpage logique. Un tier est un niveau de déploiement. Tier est
+
+00:01:36.281 --> 00:01:40.183
+un mot anglais, qui veut dire étage. Rien à voir avec un tiers.
+
+00:01:40.603 --> 00:01:43.628
+La couche dit à quoi sert le code. Le tier dit où il tourne.
+
+00:01:44.048 --> 00:01:47.094
+Les couches sont presque toujours trois. Les tiers varient.
+
+00:01:47.514 --> 00:01:50.175
+Et un même tier peut contenir une ou plusieurs couches.
+
+00:01:51.867 --> 00:01:57.835
+En 2-tiers, il y a deux machines : un client, qui affiche, et un serveur, qui stocke.
+
+00:01:57.835 --> 00:02:03.451
+Toute la question est : où placer la logique métier ? Premier cas : tout chez le
+
+00:02:03.451 --> 00:02:09.138
+client. Le serveur ne gère que les données. Exemple : un traitement de texte, qui
+
+00:02:09.138 --> 00:02:10.894
+ouvre un fichier distant.
+
+00:02:11.314 --> 00:02:17.072
+Deuxième cas : tout chez le serveur. Le client ne gère que l’interface. C’est le mode
+
+00:02:17.072 --> 00:02:21.544
+terminal, celui des mainframes : un écran, un clavier, une souris.
+
+00:02:21.964 --> 00:02:25.507
+Troisième cas : les traitements sont partagés entre les deux.
+
+00:02:27.200 --> 00:02:32.706
+Prenons de la hauteur. Toute application a trois couches : la présentation, ce qu’on
+
+00:02:32.706 --> 00:02:35.590
+voit. Le métier, les règles. Et les données.
+
+00:02:36.010 --> 00:02:40.545
+Une couche, c’est un découpage logique. Un tier, c’est un niveau de déploiement, en
+
+00:02:40.545 --> 00:02:41.638
+général une machine.
+
+00:02:42.058 --> 00:02:47.199
+Deux tiers : un client et un serveur. Trois tiers : chaque couche a sa propre
+
+00:02:47.199 --> 00:02:47.733
+machine.
+
+00:02:48.153 --> 00:02:53.873
+Et n-tiers ? Le piège ! Ce n’est pas plus de couches. C’est la couche métier, éclatée
+
+00:02:53.873 --> 00:02:55.354
+en plusieurs services.
+
+00:02:57.050 --> 00:03:02.532
+Retenez bien la définition du n-tiers. C’est la distribution de la couche applicative
+
+00:03:02.532 --> 00:03:07.885
+entre de multiples services, et non la multiplication des couches. Il n’y a pas dix
+
+00:03:07.885 --> 00:03:12.271
+couches. Il y en a toujours trois, mais celle du milieu est éclatée.
+
+00:03:12.691 --> 00:03:17.704
+En 3-tiers, chaque couche s’exécute sur sa propre machine : le poste client, le
+
+00:03:17.704 --> 00:03:21.322
+serveur d’applications, et le serveur de base de données.
+
+00:03:21.742 --> 00:03:26.160
+En n-tiers, c’est la couche métier qui est elle-même répartie entre plusieurs
+
+00:03:26.160 --> 00:03:26.676
+services.
+
+00:03:27.096 --> 00:03:30.102
+Les exemples du cours sont J2EE, et point NET.
+
+00:03:31.800 --> 00:03:37.069
+Le cours montre une application d’entreprise J2EE. Sa couche service parle à chaque
+
+00:03:37.069 --> 00:03:39.227
+client dans une langue différente.
+
+00:03:39.647 --> 00:03:44.084
+À une application Java, en RMI, en JMS, en CORBA ou en SOAP.
+
+00:03:44.504 --> 00:03:47.644
+À un smartphone, ou à une application PHP, en SOAP.
+
+00:03:48.064 --> 00:03:51.431
+À une application point NET, en SOAP ou en CORBA.
+
+00:03:51.851 --> 00:03:55.969
+À un serveur de messagerie, avec SMTP, POP3 ou IMAP.
+
+00:03:56.389 --> 00:04:02.428
+Et au navigateur, en HTTP. Le bilan : on gagne en modularité et en évolutivité, mais
+
+00:04:02.428 --> 00:04:05.016
+on paie en complexité d’intégration.
+
+00:04:06.717 --> 00:04:11.603
+L’intégration d’applications, c’est le processus qui consiste à faire communiquer des
+
+00:04:11.603 --> 00:04:16.259
+applications entre elles, en échangeant des données, et en invoquant les services
+
+00:04:16.259 --> 00:04:18.903
+qu’elles offrent. Et elle pose deux problèmes.
+
+00:04:19.323 --> 00:04:21.641
+Le premier : les machines sont différentes.
+
+00:04:22.061 --> 00:04:24.301
+Le deuxième : les langages sont différents.
+
+00:04:26.000 --> 00:04:31.776
+Premier problème : le matériel. Un entier occupe quatre octets. Mais tous les
+
+00:04:31.776 --> 00:04:38.152
+processeurs ne les rangent pas dans le même ordre. L’exemple du cours : un client x86
+
+00:04:38.152 --> 00:04:41.603
+sous Linux, et un serveur SPARC, sous Solaris.
+
+00:04:42.023 --> 00:04:46.945
+Chez le client, en Little Endian, l’entier 1 s’écrit : un, zéro, zéro, zéro. Le petit
+
+00:04:46.945 --> 00:04:47.697
+bout d’abord.
+
+00:04:48.117 --> 00:04:52.222
+On envoie ces quatre octets tels quels sur le réseau. Ils arrivent intacts.
+
+00:04:52.642 --> 00:04:58.753
+Mais le serveur, en Big Endian, lit le grand bout d’abord. Il comprend 16 millions
+
+00:04:58.753 --> 00:05:04.341
+777 mille 216. Personne n’a fait d’erreur, et pourtant l’entier est mal lu.
+
+00:05:06.033 --> 00:05:11.297
+Deuxième problème : le logiciel. Le client est en Java, le serveur est en C. Leurs
+
+00:05:11.297 --> 00:05:14.314
+types ne sont pas représentés de la même façon.
+
+00:05:14.734 --> 00:05:20.143
+La solution : se mettre d’accord sur un codage commun, qu’on appelle un pivot. Chacun
+
+00:05:20.143 --> 00:05:24.979
+convertit de sa langue vers le pivot, et du pivot vers sa langue. Comme deux
+
+00:05:24.979 --> 00:05:27.524
+personnes qui se parleraient en anglais.
+
+00:05:27.944 --> 00:05:32.770
+Et pour avoir l’interopérabilité matérielle et logicielle en même temps, on ajoute
+
+00:05:32.770 --> 00:05:37.419
+une couche entre l’application et le réseau. Cette couche, c’est le middleware.
+
+00:05:39.117 --> 00:05:44.010
+Voici la définition la plus importante du chapitre. Un middleware, en français
+
+00:05:44.010 --> 00:05:49.279
+intergiciel, est un programme qui s’insère entre deux applications, et qui permet de
+
+00:05:49.279 --> 00:05:53.796
+faire communiquer des machines, indépendamment du processeur, du système
+
+00:05:53.796 --> 00:05:55.678
+d’exploitation, et du langage.
+
+00:05:56.098 --> 00:05:58.644
+Il a trois rôles. Un : masquer l’hétérogénéité.
+
+00:05:59.064 --> 00:06:05.047
+Deux : fournir une API de haut niveau. On accède aux ressources distantes comme si
+
+00:06:05.047 --> 00:06:09.863
+elles étaient locales. On dit que la répartition est transparente.
+
+00:06:10.283 --> 00:06:15.181
+Trois : assurer le nommage, c’est-à-dire retrouver la machine où se trouve le
+
+00:06:15.181 --> 00:06:17.535
+service, souvent grâce à un annuaire.
+
+00:06:19.233 --> 00:06:23.960
+Mais un problème énorme reste caché. Deux machines ne rangent pas leurs octets dans
+
+00:06:23.960 --> 00:06:24.758
+le même ordre.
+
+00:06:25.178 --> 00:06:30.586
+L’entier un, écrit par un processeur x86, peut être lu seize millions, sept cent
+
+00:06:30.586 --> 00:06:34.981
+soixante-dix-sept mille, deux cent seize, par une machine SPARC !
+
+00:06:35.401 --> 00:06:40.058
+D’où l’idée géniale du middleware : un traducteur, glissé entre les applications et
+
+00:06:40.058 --> 00:06:40.675
+le système.
+
+00:06:41.095 --> 00:06:45.952
+Il masque les différences, offre une interface simple, et retrouve les services grâce
+
+00:06:45.952 --> 00:06:46.752
+à un annuaire.
+
+00:06:47.172 --> 00:06:54.206
+Deux familles : l’appel à distance, avec RPC, RMI, CORBA, SOAP. Et les messages, avec
+
+00:06:54.206 --> 00:06:54.537
+JMS.
+
+00:06:56.233 --> 00:07:01.814
+Il existe deux familles. La première est l’appel à distance. J’appelle une méthode
+
+00:07:01.814 --> 00:07:07.258
+qui est ailleurs, et j’attends le résultat, bloqué. C’est un coup de téléphone :
+
+00:07:07.258 --> 00:07:11.682
+l’autre doit décrocher. RMI, CORBA et SOAP sont de cette famille.
+
+00:07:12.102 --> 00:07:17.704
+La deuxième est l’échange de messages, le MOM, Message Oriented Middleware. Je dépose
+
+00:07:17.704 --> 00:07:23.240
+un message, et je continue mon travail. Le destinataire le lira plus tard. C’est une
+
+00:07:23.240 --> 00:07:28.051
+boîte aux lettres. L’exemple du cours est JMS, qu’on verra au chapitre 5.
+
+00:07:29.750 --> 00:07:34.988
+RPC est l’ancêtre de tous les appels à distance. Le programme client veut appeler une
+
+00:07:34.988 --> 00:07:38.008
+procédure f, qui se trouve sur une autre machine.
+
+00:07:38.428 --> 00:07:43.997
+Un outil, rpcgen, génère deux morceaux de code. Côté client, la souche, en anglais
+
+00:07:43.997 --> 00:07:49.566
+stub. Côté serveur, le squelette, en anglais skeleton. Ce sont eux qui ouvrent les
+
+00:07:49.566 --> 00:07:50.109
+sockets.
+
+00:07:50.529 --> 00:07:55.376
+À l’aller, le client appelle la souche, comme une procédure ordinaire. La souche
+
+00:07:55.376 --> 00:08:00.284
+emballe les paramètres, les envoie. Le squelette les déballe, et appelle la vraie
+
+00:08:00.284 --> 00:08:00.890
+procédure.
+
+00:08:01.310 --> 00:08:06.081
+Au retour, le résultat fait le chemin inverse. Ni le client, ni la procédure, ne
+
+00:08:06.081 --> 00:08:08.587
+savent qu’il y a un réseau entre les deux.
+
+00:08:10.283 --> 00:08:15.405
+Deux mots à connaître. L’assemblage, ou marshalling, transforme les paramètres en une
+
+00:08:15.405 --> 00:08:20.044
+suite d’octets à envoyer. Le désassemblage, ou unmarshalling, est l’opération
+
+00:08:20.044 --> 00:08:20.526
+inverse.
+
+00:08:20.946 --> 00:08:23.541
+La souche assemble à l’aller, et désassemble au retour.
+
+00:08:23.961 --> 00:08:28.831
+Le squelette fait exactement le contraire. Un appel complet comporte donc deux
+
+00:08:28.831 --> 00:08:31.078
+assemblages, et deux désassemblages.
+
+00:08:32.783 --> 00:08:38.015
+La séance 5 détaille cet appel en 14 étapes. Inutile de les apprendre une par une :
+
+00:08:38.015 --> 00:08:40.158
+il suffit d’en comprendre l’ordre.
+
+00:08:40.578 --> 00:08:43.571
+De 1 à 3, chez le client : l’appel, l’assemblage, et l’envoi.
+
+00:08:43.991 --> 00:08:45.191
+4 : la requête voyage.
+
+00:08:45.611 --> 00:08:50.602
+De 5 à 7, chez le serveur : la réception, le désassemblage, et l’exécution.
+
+00:08:51.022 --> 00:08:54.098
+De 8 à 10 : le résultat est assemblé, puis envoyé.
+
+00:08:54.518 --> 00:08:55.765
+11 : la réponse voyage.
+
+00:08:56.185 --> 00:09:00.369
+De 12 à 14 : réception, désassemblage, et retour au programme.
+
+00:09:02.067 --> 00:09:05.825
+RPC a quatre limites. Il ne manipule que des types primitifs.
+
+00:09:06.245 --> 00:09:07.661
+Il est procédural : pas d’objets.
+
+00:09:08.081 --> 00:09:10.062
+Il dépend de la localisation du serveur.
+
+00:09:10.482 --> 00:09:15.161
+Et il n’offre pas de référence vers un objet distant. C’est ce que vont corriger les
+
+00:09:15.161 --> 00:09:16.331
+middlewares à objets.
+
+00:09:18.033 --> 00:09:19.175
+Les voici, comparés.
+
+00:09:19.595 --> 00:09:24.492
+Java RMI ne parle qu’un seul langage, Java. Mais il fonctionne sur toutes les
+
+00:09:24.492 --> 00:09:26.082
+machines qui ont une JVM.
+
+00:09:26.502 --> 00:09:31.987
+CORBA parle plusieurs langages, sur plusieurs plateformes, et plusieurs vendeurs le
+
+00:09:31.987 --> 00:09:32.780
+fournissent.
+
+00:09:33.200 --> 00:09:37.569
+Point NET Remoting accepte plusieurs langages, mais surtout sous Windows.
+
+00:09:37.989 --> 00:09:44.435
+Et SOAP est ouvert à tous, avec des messages XML, transportés par HTTP. Dans ce
+
+00:09:44.435 --> 00:09:49.575
+cours, on étudie en détail les deux premiers : RMI, puis CORBA.
+
+00:09:51.283 --> 00:09:56.530
+Question. L’architecture n-tiers multiplie : les couches, les services du métier, les
+
+00:09:56.530 --> 00:09:58.629
+bases de données, ou les clients ?
+
+00:10:02.829 --> 00:10:07.293
+Les services du métier. C’est la couche applicative qui est distribuée, et les
+
+00:10:07.293 --> 00:10:08.552
+couches restent trois.
+
+00:10:11.600 --> 00:10:16.588
+Java RMI : appeler une méthode d’un objet qui vit dans une autre machine virtuelle.
+
+00:10:18.783 --> 00:10:23.841
+RMI veut dire Remote Method Invocation. C’est un middleware, qui permet d’appeler une
+
+00:10:23.841 --> 00:10:28.601
+méthode d’un objet Java situé dans une autre machine virtuelle, comme s’il était
+
+00:10:28.601 --> 00:10:28.958
+local.
+
+00:10:29.378 --> 00:10:34.371
+L’idée est simple. Le client ne parle pas au vrai objet, mais à son sosie, le stub.
+
+00:10:34.371 --> 00:10:36.477
+Il a exactement les mêmes méthodes.
+
+00:10:36.897 --> 00:10:41.853
+Quand on lui parle, le stub téléphone au serveur. Là-bas, le skeleton transmet la
+
+00:10:41.853 --> 00:10:44.607
+demande au vrai objet, et renvoie la réponse.
+
+00:10:45.027 --> 00:10:49.043
+Et pour trouver l’objet, on utilise un annuaire : le registre RMI.
+
+00:10:50.750 --> 00:10:56.194
+Niveau deux : RMI. Le rêve : appeler la méthode d’un objet qui vit sur une autre
+
+00:10:56.194 --> 00:10:58.644
+machine, comme s’il était chez vous.
+
+00:10:59.064 --> 00:11:04.331
+Le serveur inscrit son objet dans un annuaire, le registre RMI, sur le port mille
+
+00:11:04.331 --> 00:11:05.762
+quatre-vingt-dix-neuf.
+
+00:11:06.182 --> 00:11:09.397
+Le client cherche par le nom, et reçoit un sosie : le stub.
+
+00:11:09.817 --> 00:11:14.679
+Quand vous appelez le sosie, il sérialise les arguments et les envoie au skeleton,
+
+00:11:14.679 --> 00:11:15.450
+côté serveur.
+
+00:11:15.870 --> 00:11:21.023
+Le skeleton désérialise, appelle le vrai objet en local, et le résultat refait le
+
+00:11:21.023 --> 00:11:23.885
+chemin inverse. Magique. Mais réservé à Java.
+
+00:11:25.583 --> 00:11:31.463
+Voici les sept étapes, avec les mots du cours. Un : le client localise l’objet, grâce
+
+00:11:31.463 --> 00:11:34.161
+au service de nommage, le registre RMI.
+
+00:11:34.581 --> 00:11:39.321
+Deux : il obtient une image virtuelle de l’objet, le stub, qui a exactement la même
+
+00:11:39.321 --> 00:11:39.892
+interface.
+
+00:11:40.312 --> 00:11:45.048
+Trois : le client appelle une méthode sur le stub, et le stub se connecte au
+
+00:11:45.048 --> 00:11:45.609
+skeleton.
+
+00:11:46.029 --> 00:11:49.272
+Quatre : le stub sérialise les arguments, et les transmet.
+
+00:11:49.692 --> 00:11:54.993
+Cinq : le skeleton désérialise les arguments, puis appelle la méthode, en local, sur
+
+00:11:54.993 --> 00:11:55.687
+le serveur.
+
+00:11:56.107 --> 00:12:01.496
+Six : le skeleton sérialise ce que renvoie la méthode. Ce peut être un type de base,
+
+00:12:01.496 --> 00:12:03.549
+un objet, ou même une exception.
+
+00:12:03.969 --> 00:12:09.252
+Sept : le stub désérialise la réponse, et la rend au client. Pour lui, tout s’est
+
+00:12:09.252 --> 00:12:11.273
+passé comme un appel ordinaire.
+
+00:12:12.967 --> 00:12:17.038
+En dessous, RMI est organisé en couches. En haut, votre code.
+
+00:12:17.458 --> 00:12:21.074
+Juste après, le stub et le skeleton. Ils s’occupent des paramètres.
+
+00:12:21.494 --> 00:12:25.782
+Puis la couche de référence distante. Elle sait à quel objet correspond une
+
+00:12:25.782 --> 00:12:26.353
+référence.
+
+00:12:26.773 --> 00:12:32.677
+Et enfin la couche transport, au-dessus de TCP. Le protocole de RMI s’appelle JRMP.
+
+00:12:33.097 --> 00:12:38.461
+Un appel descend toutes ces couches, traverse le réseau, et remonte de l’autre côté.
+
+00:12:38.461 --> 00:12:43.698
+Précision : dans les versions récentes de Java, le stub est créé automatiquement à
+
+00:12:43.698 --> 00:12:46.252
+l’exécution. Vous n’avez rien à générer.
+
+00:12:47.950 --> 00:12:53.137
+Développer en RMI, c’est écrire quatre fichiers, toujours dans le même ordre. Un :
+
+00:12:53.137 --> 00:12:58.451
+l’interface. Elle dit quelles méthodes on peut appeler à distance. C’est le contrat.
+
+00:12:58.871 --> 00:13:01.165
+Deux : l’implémentation. Elle dit comment.
+
+00:13:01.585 --> 00:13:05.553
+Trois : le serveur. Il crée l’objet, et l’inscrit dans l’annuaire.
+
+00:13:05.973 --> 00:13:08.624
+Quatre : le client. Il cherche l’objet, et l’appelle.
+
+00:13:09.044 --> 00:13:13.674
+Point essentiel : le client ne possède jamais l’implémentation. Il ne connaît que
+
+00:13:13.674 --> 00:13:14.360
+l’interface.
+
+00:13:16.067 --> 00:13:20.569
+L’exemple du cours est un service qui renverse une chaîne de caractères. Étape 1,
+
+00:13:20.569 --> 00:13:21.236
+l’interface.
+
+00:13:21.656 --> 00:13:26.864
+Première règle : elle étend Remote. Remote est une interface vide, un simple
+
+00:13:26.864 --> 00:13:32.278
+marqueur, comme Serializable. Elle dit à Java : ces méthodes sont appelables de
+
+00:13:32.278 --> 00:13:33.100
+l’extérieur.
+
+00:13:33.520 --> 00:13:38.976
+Deuxième règle : chaque méthode déclare throws RemoteException. Un appel distant peut
+
+00:13:38.976 --> 00:13:42.122
+toujours échouer, et Java vous oblige à y penser.
+
+00:13:42.542 --> 00:13:47.954
+Cette exception est levée dans trois cas : la connexion est refusée, l’objet n’existe
+
+00:13:47.954 --> 00:13:52.794
+plus, ou il y a un problème d’assemblage ou de désassemblage des paramètres.
+
+00:13:54.500 --> 00:13:59.877
+Étape 2 : l’implémentation. Elle hérite de UnicastRemoteObject, et elle implémente
+
+00:13:59.877 --> 00:14:00.926
+notre interface.
+
+00:14:01.346 --> 00:14:05.779
+UnicastRemoteObject est la classe qui rend l’objet joignable à travers le réseau. On
+
+00:14:05.779 --> 00:14:08.048
+dit qu’elle l’expose, ou qu’elle l’exporte.
+
+00:14:08.468 --> 00:14:13.662
+Il faut écrire un constructeur, même vide. Pourquoi ? Parce que l’objet est exposé
+
+00:14:13.662 --> 00:14:18.475
+dès sa construction, dans l’appel à super. Et cette opération peut lever une
+
+00:14:18.475 --> 00:14:21.135
+RemoteException. Il faut donc la déclarer.
+
+00:14:21.555 --> 00:14:26.552
+Et voici le métier : StringBuffer sait renverser une chaîne. Remarquez que cette
+
+00:14:26.552 --> 00:14:29.238
+méthode ne contient aucune ligne de réseau.
+
+00:14:30.933 --> 00:14:37.066
+Étape 3 : le serveur. Attention à cet import. La diapositive du cours l’oublie, et
+
+00:14:37.066 --> 00:14:43.424
+elle ne compile pas. Importer java point rmi point étoile ne suffit pas : l’étoile ne
+
+00:14:43.424 --> 00:14:45.518
+prend pas les sous-packages.
+
+00:14:45.938 --> 00:14:51.546
+On démarre l’annuaire, sur le port 1099. C’est le port par défaut de RMI.
+
+00:14:51.966 --> 00:14:56.047
+On crée l’objet. Il est exposé au même moment, grâce à UnicastRemoteObject.
+
+00:14:56.467 --> 00:15:01.624
+Et on l’inscrit dans l’annuaire, sous le nom ReverseObject. Le serveur ne se termine
+
+00:15:01.624 --> 00:15:05.861
+pas : tant qu’un objet est exposé, la machine virtuelle reste active.
+
+00:15:07.567 --> 00:15:11.170
+Étape 4 : le client. Il donne la même URL que le serveur.
+
+00:15:11.590 --> 00:15:16.687
+Lookup renvoie un objet de type Remote. Il faut donc le caster. Et toujours vers
+
+00:15:16.687 --> 00:15:21.530
+l’interface, jamais vers l’implémentation : l’objet reçu est un stub, pas un
+
+00:15:21.530 --> 00:15:22.295
+ReverseImpl.
+
+00:15:22.715 --> 00:15:27.824
+Puis on appelle la méthode, comme sur un objet normal. GLSI devient ISLG, et le
+
+00:15:27.824 --> 00:15:29.570
+calcul a été fait ailleurs.
+
+00:15:31.267 --> 00:15:33.395
+Lisons cette adresse, morceau par morceau.
+
+00:15:33.815 --> 00:15:34.926
+Le protocole, rmi.
+
+00:15:35.346 --> 00:15:38.628
+La machine où tourne l’annuaire. Par défaut, la machine locale.
+
+00:15:39.048 --> 00:15:42.404
+Le port de l’annuaire. Par défaut, 1099.
+
+00:15:42.824 --> 00:15:48.381
+Et le nom choisi par le serveur. Deux méthodes l’inscrivent : bind échoue si le nom
+
+00:15:48.381 --> 00:15:53.871
+est déjà pris, alors que rebind remplace l’ancien objet. Voilà pourquoi on préfère
+
+00:15:53.871 --> 00:15:54.339
+rebind.
+
+00:15:56.033 --> 00:16:01.625
+Il y a deux façons d’exposer un objet. La première, on vient de la voir : la classe
+
+00:16:01.625 --> 00:16:05.667
+hérite de UnicastRemoteObject. L’exposition est automatique.
+
+00:16:06.087 --> 00:16:10.612
+La deuxième : la classe n’hérite de rien. Et c’est le serveur qui appelle
+
+00:16:10.612 --> 00:16:13.153
+exportObject. L’exposition est explicite.
+
+00:16:13.573 --> 00:16:17.830
+Le deuxième paramètre, zéro, demande un port libre, choisi par le système.
+
+00:16:18.250 --> 00:16:23.096
+Pourquoi la deuxième technique ? Parce qu’en Java, une classe n’hérite que d’une
+
+00:16:23.096 --> 00:16:28.185
+seule autre. Si la vôtre a déjà un parent, seule la technique 2 est possible. Le TP5
+
+00:16:28.185 --> 00:16:29.215
+utilise les deux.
+
+00:16:30.917 --> 00:16:35.406
+Que se passe-t-il quand une méthode distante renvoie un objet ? Tout dépend de son
+
+00:16:35.406 --> 00:16:38.472
+type. S’il est Serializable, c’est une copie qui voyage.
+
+00:16:38.892 --> 00:16:45.770
+Si le client modifie cette copie, le serveur ne voit rien. Le client met 9999, et
+
+00:16:45.770 --> 00:16:47.553
+l’original garde 500.
+
+00:16:47.973 --> 00:16:52.662
+S’il est Remote, c’est une référence qui voyage, sous la forme d’un stub. Chaque
+
+00:16:52.662 --> 00:16:57.291
+appel agit sur l’original. Voyez la copie comme une photo, et le stub comme une
+
+00:16:57.291 --> 00:16:58.053
+télécommande.
+
+00:16:59.750 --> 00:17:01.889
+Les erreurs classiques, et ce qu’elles veulent dire.
+
+00:17:02.309 --> 00:17:04.760
+Connection refused : le serveur n’est pas lancé.
+
+00:17:05.180 --> 00:17:09.135
+NotBoundException : l’annuaire existe, mais personne ne porte ce nom.
+
+00:17:09.555 --> 00:17:13.860
+AlreadyBoundException : vous avez utilisé bind, et le nom est pris.
+
+00:17:14.280 --> 00:17:17.931
+Port already in use : l’ancien serveur tourne encore. Arrêtez-le.
+
+00:17:18.351 --> 00:17:23.579
+Une méthode sans throws RemoteException : le code compile, mais l’exposition échoue à
+
+00:17:23.579 --> 00:17:26.346
+l’exécution. C’est le piège le plus sournois.
+
+00:17:26.766 --> 00:17:31.637
+ClassCastException : vous avez casté vers l’implémentation, au lieu de l’interface.
+
+00:17:33.333 --> 00:17:38.132
+Question. Pendant l’appel, où se trouve le stub ? Chez le serveur, dans le registre,
+
+00:17:38.132 --> 00:17:40.017
+chez le client, ou dans la base ?
+
+00:17:44.217 --> 00:17:48.871
+Chez le client. Il a été téléchargé depuis le registre, et il représente l’objet
+
+00:17:48.871 --> 00:17:49.337
+distant.
+
+00:17:52.433 --> 00:17:57.127
+TP5 : Java RMI. Deux exercices. Une calculatrice, puis une banque.
+
+00:17:59.333 --> 00:18:04.638
+Chaque exercice a deux projets. Côté serveur : l’interface, l’implémentation, et la
+
+00:18:04.638 --> 00:18:06.364
+classe qui démarre le tout.
+
+00:18:06.784 --> 00:18:11.661
+Côté client : une seule classe, et un fichier jar, qui contient l’interface. Le
+
+00:18:11.661 --> 00:18:16.848
+client n’a jamais le code du serveur. C’est comme ça que ça se passe dans la réalité
+
+00:18:16.848 --> 00:18:20.923
+: le client et le serveur sont écrits par des équipes différentes.
+
+00:18:21.343 --> 00:18:26.040
+La banque suit la même organisation, avec en plus un package métier, pour la classe
+
+00:18:26.040 --> 00:18:26.436
+Compte.
+
+00:18:28.133 --> 00:18:33.570
+Un piège, avant même de coder. Quand vous créez un projet, Eclipse propose un fichier
+
+00:18:33.570 --> 00:18:34.914
+module info. Refusez.
+
+00:18:35.334 --> 00:18:40.551
+S’il existe, il faut y déclarer chaque module utilisé. Sinon, vous lirez que le
+
+00:18:40.551 --> 00:18:45.966
+package java.rmi n’est pas visible, alors que votre code est juste. La solution la
+
+00:18:45.966 --> 00:18:48.278
+plus simple : supprimer ce fichier.
+
+00:18:49.983 --> 00:18:55.519
+Étape 1 : l’interface. Le package s’appelle rmiService. Retenez ce nom : le client
+
+00:18:55.519 --> 00:18:57.815
+devra utiliser exactement le même.
+
+00:18:58.235 --> 00:19:03.577
+Deux imports : Remote, le marqueur, et RemoteException, l’exception obligatoire.
+
+00:19:03.997 --> 00:19:09.249
+Ligne 6 : l’interface étend Remote. Attention, une interface étend une autre
+
+00:19:09.249 --> 00:19:12.842
+interface. On écrit donc extends, et pas implements.
+
+00:19:13.262 --> 00:19:18.786
+Quatre méthodes : addition, soustraction, multiplication, division. Chacune prend
+
+00:19:18.786 --> 00:19:20.901
+deux réels, et renvoie un réel.
+
+00:19:21.321 --> 00:19:26.376
+Et chacune déclare throws RemoteException. Si vous l’oubliez sur une seule, le code
+
+00:19:26.376 --> 00:19:29.056
+compile, mais le serveur refuse de démarrer.
+
+00:19:30.750 --> 00:19:36.095
+Étape 2 : l’implémentation. UnicastRemoteObject se trouve dans le package
+
+00:19:36.095 --> 00:19:37.266
+java.rmi.server.
+
+00:19:37.686 --> 00:19:42.991
+Ligne 6, tout est dit. La classe hérite de UnicastRemoteObject, donc ses objets sont
+
+00:19:42.991 --> 00:19:47.981
+exposés automatiquement. Et elle implémente notre interface. C’est la technique
+
+00:19:47.981 --> 00:19:48.549
+numéro 1.
+
+00:19:48.969 --> 00:19:53.982
+Ligne 8, le numéro de version. Pourquoi ici ? Parce que UnicastRemoteObject est
+
+00:19:53.982 --> 00:19:59.186
+lui-même Serializable. Sans cette ligne, Eclipse affiche un avertissement, mais le
+
+00:19:59.186 --> 00:20:00.264
+programme marche.
+
+00:20:00.684 --> 00:20:06.161
+Lignes 10 à 12, le constructeur. L’appel à super expose l’objet sur le réseau. Cette
+
+00:20:06.161 --> 00:20:11.573
+opération peut lever une RemoteException, et un constructeur ne peut pas la cacher.
+
+00:20:11.573 --> 00:20:14.703
+On est donc obligé de l’écrire, avec son throws.
+
+00:20:15.123 --> 00:20:20.182
+Puis les méthodes. Override demande au compilateur de vérifier que cette méthode
+
+00:20:20.182 --> 00:20:24.546
+existe bien dans l’interface. Le corps tient en une ligne : a plus b.
+
+00:20:24.966 --> 00:20:28.197
+La même chose pour la soustraction, et pour la multiplication.
+
+00:20:28.617 --> 00:20:33.977
+Et pour la division. Un détail : avec des réels, diviser par zéro ne lève pas
+
+00:20:33.977 --> 00:20:38.780
+d’exception. Java répond Infinity. Avec des entiers, on aurait eu une
+
+00:20:38.780 --> 00:20:40.173
+ArithmeticException.
+
+00:20:41.866 --> 00:20:47.469
+Étape 3 : le serveur. Quatre imports du JDK, dont LocateRegistry, dans son
+
+00:20:47.469 --> 00:20:49.134
+sous-package registry.
+
+00:20:49.554 --> 00:20:53.014
+Et l’import de notre implémentation. Seul le serveur la connaît.
+
+00:20:53.434 --> 00:20:59.005
+Ligne 14, on démarre l’annuaire sur le port 1099. Il vit à l’intérieur de ce
+
+00:20:59.005 --> 00:21:04.062
+programme : quand le serveur s’arrête, l’annuaire disparaît avec lui.
+
+00:21:04.482 --> 00:21:08.226
+Ligne 15, on crée l’objet distant. Il est exposé immédiatement.
+
+00:21:08.646 --> 00:21:13.206
+Ligne 16, on l’inscrit dans l’annuaire, sous le nom calcul. L’URL contient le
+
+00:21:13.206 --> 00:21:15.694
+protocole, la machine, le port, et le nom.
+
+00:21:16.114 --> 00:21:21.731
+Ligne 17, un message. Ensuite le main est fini, mais le programme continue de tourner
+
+00:21:21.731 --> 00:21:25.167
+: un objet exposé garde la machine virtuelle en vie.
+
+00:21:25.587 --> 00:21:31.464
+Lignes 18 à 20, les erreurs. RemoteException si l’annuaire a un problème, par exemple
+
+00:21:31.464 --> 00:21:36.926
+si le port est déjà pris. Et MalformedURLException si l’adresse est mal écrite.
+
+00:21:38.633 --> 00:21:44.486
+Avant d’écrire le client, il faut lui donner le contrat. Dans Eclipse, clic droit sur
+
+00:21:44.486 --> 00:21:47.997
+le package rmiService, Export, puis Java, JAR file.
+
+00:21:48.417 --> 00:21:52.411
+Dans la liste, ne cochez que CalculInterface. Si vous exportez aussi
+
+00:21:52.411 --> 00:21:57.403
+l’implémentation, ça marchera, mais vous aurez donné le code du serveur au client, et
+
+00:21:57.403 --> 00:21:59.576
+c’est justement ce qu’on veut éviter.
+
+00:21:59.996 --> 00:22:01.964
+Copiez ensuite le jar dans le projet client.
+
+00:22:02.384 --> 00:22:07.050
+Puis clic droit sur le jar, Build Path, Add to Build Path. Le jar apparaît dans
+
+00:22:07.050 --> 00:22:10.653
+Referenced Libraries, et le client peut utiliser l’interface.
+
+00:22:12.350 --> 00:22:17.449
+Étape 4 : le client. Ligne 8, il importe CalculInterface. Elle vient du jar.
+
+00:22:17.869 --> 00:22:22.981
+Ligne 14, le point central. Lookup cherche le nom calcul dans l’annuaire, et renvoie
+
+00:22:22.981 --> 00:22:27.971
+un Remote. On le convertit vers CalculInterface. La variable s’appelle stub, parce
+
+00:22:27.971 --> 00:22:30.466
+que c’est exactement ce qu’elle contient.
+
+00:22:30.886 --> 00:22:32.311
+Deux valeurs : 15, et 5.
+
+00:22:32.731 --> 00:22:38.409
+Ligne 17, on appelle add. Cela ressemble à un appel ordinaire. Mais les deux nombres
+
+00:22:38.409 --> 00:22:43.478
+partent vers le serveur, l’addition se fait là-bas, et le résultat revient.
+
+00:22:43.898 --> 00:22:48.080
+Même chose pour les trois autres. Quatre appels, donc quatre allers-retours.
+
+00:22:48.500 --> 00:22:54.088
+Et trois exceptions : l’adresse mal écrite, le problème réseau, et NotBoundException,
+
+00:22:54.088 --> 00:22:56.981
+si personne ne porte ce nom dans l’annuaire.
+
+00:22:58.683 --> 00:23:02.210
+On lance d’abord le serveur. Il affiche qu’il est prêt, et reste actif.
+
+00:23:02.630 --> 00:23:05.863
+Puis le client. Quinze plus cinq, vingt. Et ainsi de suite.
+
+00:23:06.283 --> 00:23:12.079
+Et si on oublie le serveur : Connection refused. Le même message qu’avec les sockets,
+
+00:23:12.079 --> 00:23:15.829
+et ce n’est pas un hasard. Dessous, RMI utilise du TCP.
+
+00:23:17.533 --> 00:23:23.224
+Exercice 2 : une banque. Un serveur gère tous les comptes. Un compte est défini par
+
+00:23:23.224 --> 00:23:26.241
+son code, son solde, et sa date de création.
+
+00:23:26.661 --> 00:23:31.805
+Les clients peuvent créer un compte, s’il n’existe pas déjà. Consulter un compte. Et
+
+00:23:31.805 --> 00:23:36.703
+convertir un montant d’euros en dinars. L’énoncé ajoute une contrainte : exposer
+
+00:23:36.703 --> 00:23:40.560
+l’objet avec une technique différente de celle de l’exercice 1.
+
+00:23:42.266 --> 00:23:47.513
+Commençons par le compte. Ligne 7, il implémente Serializable, parce qu’il va
+
+00:23:47.513 --> 00:23:51.465
+traverser le réseau. Sans cela : NotSerializableException.
+
+00:23:51.885 --> 00:23:56.407
+Ligne 9, le numéro de version. Le client et le serveur doivent avoir la même.
+
+00:23:56.827 --> 00:24:01.335
+Les trois attributs de l’énoncé. Date aussi est Serializable, sinon l’ensemble ne
+
+00:24:01.335 --> 00:24:02.504
+pourrait pas voyager.
+
+00:24:02.924 --> 00:24:05.077
+Trois constructeurs. Le premier est vide.
+
+00:24:05.497 --> 00:24:10.315
+Le deuxième prend le code et le solde. Il appelle le troisième, avec this, en
+
+00:24:10.315 --> 00:24:15.321
+ajoutant la date du moment. Attention : c’est le client qui crée le compte, donc
+
+00:24:15.321 --> 00:24:18.075
+c’est l’horloge du client qui donne la date.
+
+00:24:18.495 --> 00:24:21.952
+Le troisième reçoit les trois valeurs, et remplit les attributs.
+
+00:24:22.372 --> 00:24:28.340
+Viennent ensuite les accesseurs : deux par attribut. Ce sont des méthodes ordinaires.
+
+00:24:28.340 --> 00:24:32.413
+Elles agissent sur la copie locale, jamais sur le serveur.
+
+00:24:32.833 --> 00:24:38.237
+Enfin toString, qui décrit le compte en une ligne. On y retrouve SimpleDateFormat,
+
+00:24:38.237 --> 00:24:39.225
+déjà vu au TP4.
+
+00:24:40.933 --> 00:24:45.720
+L’interface. Ligne 6, elle importe Compte. Conséquence : le jar du client devra
+
+00:24:45.720 --> 00:24:48.628
+contenir l’interface, et aussi la classe Compte.
+
+00:24:49.048 --> 00:24:54.561
+Ligne 10, creerCompte reçoit un compte entier. Il sera sérialisé, et copié vers le
+
+00:24:54.561 --> 00:24:57.183
+serveur. La méthode renvoie un message.
+
+00:24:57.603 --> 00:25:02.665
+Ligne 12, consulterCompte reçoit un code, et renvoie un compte. Cette fois, la copie
+
+00:25:02.665 --> 00:25:04.172
+voyage dans l’autre sens.
+
+00:25:04.592 --> 00:25:07.924
+Ligne 14, getInfoCompte renvoie la description en texte.
+
+00:25:08.344 --> 00:25:09.881
+Et ligne 16, la conversion.
+
+00:25:11.583 --> 00:25:16.530
+L’implémentation. Regardez bien la ligne 9 : il n’y a pas d’extends. La classe
+
+00:25:16.530 --> 00:25:21.668
+n’hérite pas de UnicastRemoteObject. Et du coup, aucun constructeur n’est imposé.
+
+00:25:22.088 --> 00:25:26.574
+Ligne 11, le taux de change, dans une constante. S’il change, on ne modifie qu’une
+
+00:25:26.574 --> 00:25:27.230
+seule ligne.
+
+00:25:27.650 --> 00:25:32.803
+Ligne 13, les comptes sont rangés dans une HashMap. À chaque code correspond un
+
+00:25:32.803 --> 00:25:36.391
+compte. On retrouve un compte sans parcourir une liste.
+
+00:25:36.811 --> 00:25:42.388
+Ligne 16, un mot important : synchronized. RMI peut servir plusieurs clients en même
+
+00:25:42.388 --> 00:25:47.898
+temps, chacun dans son thread. Deux clients pourraient donc créer le même compte au
+
+00:25:47.898 --> 00:25:52.678
+même instant. Synchronized ne laisse entrer qu’un seul thread à la fois.
+
+00:25:53.098 --> 00:25:57.897
+Lignes 17 à 19, on vérifie que le code n’est pas déjà pris. C’est la règle de
+
+00:25:57.897 --> 00:25:58.458
+l’énoncé.
+
+00:25:58.878 --> 00:26:01.491
+Sinon, on range le compte, et on renvoie un message.
+
+00:26:01.911 --> 00:26:07.553
+Lignes 24 à 27, on renvoie le compte. S’il n’existe pas, get renvoie null. Et RMI
+
+00:26:07.553 --> 00:26:09.782
+sait très bien transmettre null.
+
+00:26:10.202 --> 00:26:16.073
+Lignes 29 à 36, la version texte. Le test de null est indispensable. Sans lui, un
+
+00:26:16.073 --> 00:26:19.769
+code inconnu provoquerait une NullPointerException.
+
+00:26:20.189 --> 00:26:24.785
+Et la conversion. Elle n’est pas synchronized, parce qu’elle ne touche pas à la
+
+00:26:24.785 --> 00:26:27.345
+HashMap. Chaque appel a ses propres valeurs.
+
+00:26:29.050 --> 00:26:34.158
+Le serveur. Ligne 15, l’annuaire, sur le port 1100 cette fois, pour ne pas gêner
+
+00:26:34.158 --> 00:26:38.309
+l’exercice 1. Et on garde le résultat dans une variable registry.
+
+00:26:38.729 --> 00:26:43.516
+Ligne 16, on crée la banque. À cet instant, c’est un objet tout à fait ordinaire.
+
+00:26:43.516 --> 00:26:46.116
+Personne ne peut l’atteindre de l’extérieur.
+
+00:26:46.536 --> 00:26:52.029
+Ligne 17, voilà la deuxième technique. ExportObject expose l’objet, et renvoie son
+
+00:26:52.029 --> 00:26:57.254
+stub. Le zéro veut dire : prends n’importe quel port libre. Attention à ne pas
+
+00:26:57.254 --> 00:27:02.747
+oublier ce zéro. La version à un seul paramètre est ancienne, et ne renvoie pas le
+
+00:27:02.747 --> 00:27:03.417
+même type.
+
+00:27:03.837 --> 00:27:09.743
+Ligne 18, on inscrit le stub. Comme on parle directement à l’objet registry, on donne
+
+00:27:09.743 --> 00:27:14.885
+juste le nom, sans URL. Et il n’y a plus de MalformedURLException à gérer.
+
+00:27:15.305 --> 00:27:16.969
+Un message, et le traitement de l’erreur.
+
+00:27:18.666 --> 00:27:23.288
+Les deux exercices utilisent deux API différentes pour le même annuaire.
+
+00:27:23.708 --> 00:27:28.170
+Naming est une classe statique. Avec Registry, on récupère d’abord un objet.
+
+00:27:28.590 --> 00:27:32.173
+Naming veut une URL complète. Registry veut seulement le nom.
+
+00:27:32.593 --> 00:27:33.933
+Même différence pour chercher.
+
+00:27:34.353 --> 00:27:39.996
+Et sans URL, pas d’exception pour URL mal formée. À vous de choisir. Les deux sont
+
+00:27:39.996 --> 00:27:40.615
+corrects.
+
+00:27:42.316 --> 00:27:46.815
+Le client. Son jar contient deux classes : Compte, et BanqueInterface.
+
+00:27:47.235 --> 00:27:52.226
+Ligne 15, getRegistry. Le serveur crée l’annuaire, le client le récupère. Ne
+
+00:27:52.226 --> 00:27:53.737
+confondez pas les deux.
+
+00:27:54.157 --> 00:27:57.477
+Ligne 16, on cherche banque, et on convertit vers l’interface.
+
+00:27:57.897 --> 00:28:03.310
+Lignes 18 et 19, on crée deux comptes. New Compte s’exécute chez le client. Puis
+
+00:28:03.310 --> 00:28:06.490
+l’objet est sérialisé, et copié sur le serveur.
+
+00:28:06.910 --> 00:28:11.518
+Ligne 20, on essaie de recréer le compte numéro 1. Le serveur doit refuser.
+
+00:28:11.938 --> 00:28:17.319
+Lignes 22 à 25, on demande le compte 1. Ce qu’on reçoit est une copie. On vérifie
+
+00:28:17.319 --> 00:28:21.372
+qu’elle n’est pas nulle, puis on lit ses valeurs, localement.
+
+00:28:21.792 --> 00:28:27.364
+Lignes 27 et 28, les informations du compte 2, puis du compte 5, qui n’existe pas.
+
+00:28:27.784 --> 00:28:30.509
+Lignes 30 et 31, on convertit cent euros.
+
+00:28:30.929 --> 00:28:32.482
+Et les deux exceptions possibles.
+
+00:28:34.183 --> 00:28:36.886
+Voici l’exécution. Les deux comptes sont créés.
+
+00:28:37.306 --> 00:28:39.572
+La deuxième création du compte 1 est refusée.
+
+00:28:39.992 --> 00:28:45.549
+La consultation. Remarquez les deux formats de date. Le premier est celui de Java par
+
+00:28:45.549 --> 00:28:49.603
+défaut, en anglais. Le deuxième est celui de SimpleDateFormat.
+
+00:28:50.023 --> 00:28:54.542
+Le compte 5 n’existe pas, et le client n’a pas planté. Et cent euros font trois cent
+
+00:28:54.542 --> 00:28:55.402
+quarante dinars.
+
+00:28:57.100 --> 00:28:59.711
+Dernière question. Le client récupère le compte 1.
+
+00:29:00.131 --> 00:29:03.910
+Puis il appelle setSolde, avec zéro. Que devient le solde, à la banque ?
+
+00:29:04.330 --> 00:29:09.953
+Rien. Il vaut toujours 1500, car le client a modifié sa copie. Pour changer le vrai
+
+00:29:09.953 --> 00:29:15.238
+compte, il faudrait ajouter une méthode dans l’interface, par exemple retirer.
+
+00:29:16.933 --> 00:29:19.094
+Les erreurs du TP5, et leurs solutions.
+
+00:29:19.514 --> 00:29:22.486
+Java RMI is not visible : supprimez module info.
+
+00:29:22.906 --> 00:29:25.286
+Connection refused : lancez le serveur d’abord.
+
+00:29:25.706 --> 00:29:29.319
+NotBoundException : le nom du lookup n’est pas celui du rebind.
+
+00:29:29.739 --> 00:29:34.584
+Port already in use : l’ancien serveur tourne encore. Cliquez sur le carré rouge de
+
+00:29:34.584 --> 00:29:35.226
+sa console.
+
+00:29:35.646 --> 00:29:39.507
+Et cannot be resolved, chez le client : le jar n’est pas dans le Build Path.
+
+00:29:41.200 --> 00:29:44.015
+Question. Que doit contenir le jar du client de la banque ?
+
+00:29:48.215 --> 00:29:52.307
+L’interface, et la classe Compte, puisque l’interface l’utilise. Mais jamais
+
+00:29:52.307 --> 00:29:53.223
+l’implémentation.
