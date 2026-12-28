@@ -11,6 +11,8 @@ ordre: 1
 |---|---|---|---|---|---|---|---|
 | Développement d'applications (`573103520`) | 1,5 | 3 | Mixte | 21 h | — | 21 h | 42 h |
 
+Pour commencer : [[Vidéo - Applications réparties, tout le cours expliqué]] (2 h 11, en cinq parties).
+
 ## Plan du cours
 
 1. **Chapitre I — Sockets** : introduction aux sockets, sockets en mode connecté (TCP), en mode paquet (UDP), API Java `java.net`
