@@ -21,11 +21,15 @@ Pour commencer : [[Vidéo - SOA et services Web, tout le cours expliqué]] (25 m
 5. Les services web REST
 6. Spring Data JPA
 
-Les supports sont dans **Cours**, un résumé par chapitre dans **Résumés**, le TD 1 et la série de révision dans **TD**.
+Les supports sont dans **Cours**, un résumé par chapitre dans **Résumés**, le TD 1, la série de révision et l'épreuve pratique dans **TD**.
 
 ## L'examen
 
 L'épreuve de janvier 2026 dure 1 h 30, sans documents, et tout est écrit : XML et schéma XML sur 8 points, un contrôleur REST Spring Boot à compléter sur 12 points. Le sujet : [[Examen SOA - Janvier 2026.pdf]].
+
+## L'épreuve pratique
+
+[[Épreuve pratique - Services web REST avec Spring Boot (gestion des films).pdf]] : un service REST de gestion de films à écrire et à tester avec Postman. Sa [[Correction - Épreuve pratique - Services web REST avec Spring Boot (gestion des films).pdf|correction]] donne le code complet, compilé et lancé pour de vrai, et le résultat de chaque test. Elle est rédigée d'après le cours, ce n'est pas un corrigé officiel.
 
 ## Le guide complet
 

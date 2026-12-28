@@ -28,6 +28,16 @@ Ce sont des sujets d'entraînement : la forme de l'épreuve n'est pas connue.
 | 3. Cloud : 5 caractéristiques, 3 modèles de service, 4 types | [[Résumé - Chapitre 3 - Introduction au Cloud Computing]] | p. 14 |
 | 4. Sécurité, DevOps, services réels, OpenStack | [[Résumé - Chapitre 4 - Cloud Computing (sécurité, DevOps et services)]] | p. 18 |
 
-Les supports sont dans **Cours**. Pour s'entraîner : le [[TD - Cloud Computing.pdf]] et sa [[Correction - TD Cloud Computing]], rédigée d'après le cours (ce n'est pas un corrigé officiel).
+Les supports sont dans **Cours**.
+
+## Les TD et leurs corrections
+
+| TD | Chapitres | Correction |
+|---|---|---|
+| [[TD 1 - Virtualisation (hyperviseurs et formes).pdf]] | 1 | [[Correction - TD 1 - Virtualisation (hyperviseurs et formes).pdf]] |
+| [[TD 2 - Virtualisation (techniques, migration et conteneurs).pdf]] | 1 et 2 | [[Correction - TD 2 - Virtualisation (techniques, migration et conteneurs).pdf]] |
+| [[TD - Cloud Computing.pdf]] | 3 et 4 | [[Correction - TD - Cloud Computing.pdf]], ou en version web : [[Correction - TD Cloud Computing]] |
+
+Les corrections sont rédigées d'après le cours : ce ne sont pas des corrigés officiels. Les énoncés des TD 1 et 2 sont recopiés depuis les feuilles distribuées.
 
 Même UE que Big Data.
