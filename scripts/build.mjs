@@ -161,24 +161,34 @@ async function walk(dir, rel = '') {
   return out;
 }
 
+// `added` holds the date each file first appeared (a renamed or moved file keeps its own),
+// `head` the date of the last commit: that is what tells one published update from another.
 function gitDates() {
   const dates = new Map();
+  const added = new Map();
+  let head = null;
   try {
     const opts = { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 64 * 1024 * 1024 };
     const top = execFileSync('git', ['rev-parse', '--show-toplevel'], opts).toString().trim();
-    const log = execFileSync('git', ['-c', 'core.quotepath=off', 'log', '--format=%x00%cI', '--name-only', '--', CONTENT], opts).toString();
+    const log = execFileSync('git', ['-c', 'core.quotepath=off', 'log', '--format=%x00%cI', '--name-status', '-M', '--', CONTENT], opts).toString();
+    head = execFileSync('git', ['log', '-1', '--format=%cI'], opts).toString().trim() || null;
     let date = null;
+    const nowAt = new Map(); // old path → the path it has today
     for (const line of log.split('\n')) {
       if (line.startsWith('\0')) date = line.slice(1);
       else if (line.trim()) {
-        const abs = path.join(top, line);
-        if (!dates.has(abs)) dates.set(abs, date);
+        const [status, ...names] = line.split('\t'); // "M  file", "A  file" or "R100  old  new"
+        const abs = path.join(top, names.at(-1));
+        const today = nowAt.get(abs) ?? abs;
+        if (!dates.has(today)) dates.set(today, date);
+        if (status[0] === 'R') nowAt.set(path.join(top, names[0]), today);
+        if (status === 'A' && !added.has(today)) added.set(today, date);
       }
     }
   } catch {
     // not a git checkout: fall back to file mtimes
   }
-  return dates;
+  return { dates, added, head };
 }
 
 async function copyIfChanged(from, to) {
@@ -205,7 +215,7 @@ export async function build({ quiet = false, dev = false } = {}) {
   const foreign = []; // links to another matière, per file
   const config = JSON.parse(await fs.readFile(path.join(ROOT, 'site.config.json'), 'utf8'));
   const files = existsSync(CONTENT) ? (await walk(CONTENT)).sort(natural) : [];
-  const dates = gitDates();
+  const { dates, added, head } = gitDates();
 
   // ── Pass 1: inventory ────────────────────────────────────────────────
   const matieres = new Map(); // id -> matiere
@@ -276,6 +286,7 @@ export async function build({ quiet = false, dev = false } = {}) {
       aliases: toList(pick(fm, 'aliases', 'alias')),
       date: pick(fm, 'date', 'created') ? String(pick(fm, 'date', 'created')).slice(0, 10) : null,
       updated,
+      added: added.get(abs) ?? updated,
       order: Number(pick(fm, 'ordre', 'order')) || Infinity,
       excerpt: ext === 'md' ? excerptOf(body) : '',
       words: ext === 'md' ? plainText(body).split(' ').filter(Boolean).length : 0,
@@ -659,6 +670,7 @@ export async function build({ quiet = false, dev = false } = {}) {
   const build = await codeVersion();
   const vault = {
     build,
+    pushedAt: head,
     site: {
       ...config,
       wallpaper: config.wallpaper && !/^(https?:)?\/\//.test(config.wallpaper) ? fileUrl(config.wallpaper) : config.wallpaper ?? null,
@@ -682,6 +694,7 @@ export async function build({ quiet = false, dev = false } = {}) {
   await fs.rm(path.join(DIST, 'data'), { recursive: true, force: true });
   await fs.mkdir(path.join(DIST, 'data', 'html'), { recursive: true });
   await fs.writeFile(path.join(DIST, 'data', 'vault.json'), JSON.stringify(vault));
+  await fs.writeFile(path.join(DIST, 'data', 'news.json'), JSON.stringify(newsOf(vault)));
   await fs.writeFile(path.join(DIST, 'data', 'search.json'), JSON.stringify(search));
   await Promise.all([...htmlById].map(async ([id, html]) => {
     const out = path.join(DIST, 'data', 'html', `${id}.html`);
@@ -707,6 +720,16 @@ export async function build({ quiet = false, dev = false } = {}) {
     for (const w of warnings) console.warn(`  ⚠ ${w}`);
   }
   return stats;
+}
+
+// data/news.json: the last push and what it touched lately. Small, because every open tab
+// asks for it every few minutes (src/js/news.js).
+function newsOf({ pushedAt, items }) {
+  const since = Date.parse(pushedAt) - 30 * 86400000;
+  const recent = items.filter((i) => i.matiere && Date.parse(i.updated) > since)
+    .sort((a, b) => Date.parse(b.updated) - Date.parse(a.updated)).slice(0, 60)
+    .map(({ id, title, matiere, added, updated }) => ({ id, title, matiere, added, updated }));
+  return { pushedAt, items: recent };
 }
 
 // Version of the site's code (src/ and this script). Every script and stylesheet is

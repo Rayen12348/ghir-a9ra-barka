@@ -14,6 +14,7 @@ import { renderStudy } from './views/study.js';
 import { renderContrib } from './views/contrib.js';
 import { collab, contribTitle } from './collab.js';
 import { closeQuickAdd } from './contribs.js';
+import { startNews } from './news.js';
 import { notFound } from './views/notfound.js';
 import { $, esc, go, store, isMobile } from './util.js';
 
@@ -237,6 +238,7 @@ async function boot() {
   window.addEventListener('hashchange', route);
   route();
   collab.start();
+  startNews();
   registerServiceWorker();
   window.__booted = true;
 }

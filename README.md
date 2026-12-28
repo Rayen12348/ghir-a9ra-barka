@@ -145,6 +145,14 @@ Netlify, Vercel and Cloudflare Pages work as well: build command `npm run build`
 
 > The site is **public to anyone with the link**, and so are the additions (set a `CLASS_CODE` to limit who can write). For a private site, Cloudflare Pages + Cloudflare Access (free for small groups) can restrict it to your classmates' emails.
 
+### The notification after a push
+
+Every push shows a small card on the site with the new and changed documents (`src/js/news.js`). Nothing to do: the build reads them from the git history.
+
+- **Tab already open:** it looks for a new version every 3 minutes, and when you come back to it. The page then reloads by itself, once, and the card lists what's new. Someone in the middle of something (typing, a song, a video, the timer, an open PDF or a note already scrolled) gets the card with a *recharger* button instead; the page reloads when they are done or go to another page.
+- **Next visit:** the card lists what was pushed since the card was last closed. Someone who has never been on the site sees nothing.
+- Pages of a matière and code changes have no document to list: open tabs just reload (or get « Le site a été mis à jour » with the button).
+
 ## What's saved where
 
 The additions (and only them) live on the server in `worker/`. Everything else, each student's progress (notes marked *vu*, ticked tasks), pomodoro stats, to-dos, theme and canvas card positions, stays **in their own browser** (localStorage). There's no account: a random key in the browser is what lets you edit your own additions, so clearing the browser's data means you can no longer edit the old ones.
@@ -170,6 +178,7 @@ src/                the site itself (vanilla JS modules, no framework)
   js/views/         home, matière, note, addition, graph, canvas, study room
   js/graph.js       force-directed graph · js/jcanvas.js  JSON Canvas renderer
   js/collab.js      additions: cache, outbox, live connection · js/contribs.js  their UI
+  js/news.js        notification after a push
   js/songs.js       chansons panel + mini player (YouTube's embedded player) · js/audio.js  pomodoro chime
   sw.js             offline copy of the site (the build fills in the file list)
   css/style.css     everything visual
