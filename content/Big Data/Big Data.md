@@ -15,6 +15,12 @@ Le cours complet s'intitule **Big Data avec Python** : données à grande échel
 
 Pour commencer : [[Vidéo - Big Data, tout le cours expliqué]] (19 min).
 
+## Le guide complet
+
+[[Big Data - Guide complet.pdf]] (47 pages) reprend les quatre supports en mots simples, avec des croquis, des calculs refaits pas à pas et des astuces pour retenir : chapitre 1 (p. 5), HDFS (p. 10), MapReduce et YARN (p. 14), NoSQL et MongoDB (p. 19). Puis une méthode pour chaque type de question (p. 26), trois QCM de 20 questions (p. 28, corrigés p. 31), trois examens blancs (p. 34, corrigés p. 40) et une synthèse à relire la veille (p. 46).
+
+Ce sont des sujets d'entraînement : la forme de l'épreuve n'est pas connue. Le support du **chapitre 3** n'a pas été reçu, il n'est donc pas dans le guide.
+
 ## Plan du cours
 
 1. **Chapitre 1 — Introduction au Big Data** : de la donnée à la décision, le cas M42, dimensionner avec des unités (débit, stockage, latence p95), les 5 V, qualité de la donnée, scale-up et scale-out, partitionner et répliquer, batch et streaming, la carte de décision
