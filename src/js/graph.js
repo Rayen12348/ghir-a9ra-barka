@@ -4,7 +4,7 @@ import { color, themeEvents } from './themes.js';
 import { PanZoom } from './panzoom.js';
 import { clamp, fold } from './util.js';
 
-const TYPE_COLORS = { cours: 'blue', td: 'yellow', tp: 'green', correction: 'teal', resume: 'mauve', examen: 'red', autre: 'overlay2', contrib: 'pink' };
+const TYPE_COLORS = { cours: 'blue', td: 'yellow', tp: 'green', correction: 'teal', resume: 'mauve', examen: 'red', touskie: 'peach', autre: 'overlay2', contrib: 'pink' };
 const EXACT_LIMIT = 400; // above this many visible nodes, repulsion uses a Barnes–Hut quadtree
 const THETA2 = 0.81;
 const CUTOFF2 = 360000; // nodes further than 600 px don't push each other

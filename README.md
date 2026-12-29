@@ -30,7 +30,8 @@ content/
     ├── TP/TP 1.pdf             ← PDFs, images, .zip, .py… are documents too
     ├── Corrections/Correction TD 1.md
     ├── Résumés/Fiche.md
-    └── Examens/Examen 2025.pdf
+    ├── Examens/Examen 2025.pdf
+    └── Touskié/Analyse - Guide complet.pdf
 ```
 
 The **type** comes from the sub-folder name (accents and plurals don't matter):
@@ -43,6 +44,7 @@ The **type** comes from the sub-folder name (accents and plurals don't matter):
 | Correction | `Corrections`, `Corrigés`, `Solutions` |
 | Résumé | `Résumés`, `Fiches`, `Synthèses`, `Révisions` |
 | Examen | `Examens`, `DS`, `Devoirs`, `Contrôles`, `Partiels` |
+| Touskié | `Touskié` (the "guide complet" of the matière) |
 
 If there's no type folder, the first word of the filename is used ("TP1 - Tri.pdf" → TP). You can also set `type:` in the note's properties.
 

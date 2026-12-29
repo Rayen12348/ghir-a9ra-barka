@@ -384,6 +384,7 @@ details[open] > summary .chev { transform: rotate(90deg); }
 .t-correction { --c: var(--teal); }
 .t-resume { --c: var(--mauve); }
 .t-examen { --c: var(--red); }
+.t-touskie { --c: var(--peach); }
 .t-autre { --c: var(--overlay2); }
 .chips { display: flex; gap: 6px; }
 .chips.wrap { flex-wrap: wrap; }

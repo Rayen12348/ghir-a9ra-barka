@@ -20,6 +20,14 @@ export async function loadVault() {
   vault.canvases.forEach((c) => canvases.set(c.id, c));
 }
 
+// A document moved to another folder keeps its file name: the address it had before still finds it.
+export function movedTo(id) {
+  if (items.has(id)) return null;
+  const parts = id.split('/');
+  const found = [...items.keys()].filter((k) => k.startsWith(`${parts[0]}/`) && k.split('/').at(-1) === parts.at(-1));
+  return found.length === 1 ? found[0] : null;
+}
+
 export const cssColor = (c) => (!c ? 'var(--accent)' : c.startsWith('#') ? c : `var(--${c})`);
 export const typeOf = (item) => types.get(item.type) ?? types.get('autre');
 export const matiereOf = (item) => matieres.get(item.matiere);

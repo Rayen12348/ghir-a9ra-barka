@@ -4,7 +4,7 @@
 //   content/<Matière>/<Type folder>/<note>.md|.pdf|...
 //
 // Every top-level folder is a matière. The sub-folder (Cours, TP, TD,
-// Corrections, Résumés, Examens…) or the `type:` property decides the type.
+// Corrections, Résumés, Examens, Touskié…) or the `type:` property decides the type.
 
 import fs from 'node:fs/promises';
 import { existsSync } from 'node:fs';
@@ -30,6 +30,7 @@ const TYPES = [
   { id: 'correction', label: 'Correction', plural: 'Corrections', color: 'teal', icon: 'check', match: ['correction', 'corrections', 'corrige', 'corriges', 'solution', 'solutions'] },
   { id: 'resume', label: 'Résumé', plural: 'Résumés', color: 'mauve', icon: 'sticky', match: ['resume', 'resumes', 'fiche', 'fiches', 'synthese', 'syntheses', 'summary', 'revision', 'revisions'] },
   { id: 'examen', label: 'Examen', plural: 'Examens', color: 'red', icon: 'exam', match: ['examen', 'examens', 'exam', 'exams', 'ds', 'devoir', 'devoirs', 'controle', 'controles', 'anciens examens', 'partiel', 'partiels'] },
+  { id: 'touskie', label: 'Touskié', plural: 'Touskié', color: 'peach', icon: 'notebook', match: ['touskie'] },
   { id: 'autre', label: 'Ressource', plural: 'Ressources', color: 'overlay2', icon: 'file', match: ['ressource', 'ressources', 'resources', 'divers', 'autre', 'autres'] },
 ];
 const TYPE_ORDER = Object.fromEntries(TYPES.map((t, i) => [t.id, i]));

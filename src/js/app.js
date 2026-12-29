@@ -1,4 +1,4 @@
-import { loadVault, vault, items, matieres, canvases } from './data.js';
+import { loadVault, vault, items, matieres, canvases, movedTo } from './data.js';
 import { initTheme } from './themes.js';
 import { pomodoro } from './pomodoro.js';
 import { mountBar, setWorkspace, applyReading, closePopover, openSongs } from './bar.js';
@@ -81,6 +81,9 @@ async function route() {
     return;
   }
   if (path === currentPath && !path.startsWith('/m/')) return;
+
+  const moved = path.startsWith('/n/') && movedTo(decodeURIComponent(path.slice(3)));
+  if (moved) return location.replace(`#/n/${moved}${qs ? `?${qs}` : ''}`);
 
   cleanup?.();
   cleanup = null;
