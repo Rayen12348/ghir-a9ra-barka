@@ -26,4 +26,4 @@ Aucun ancien examen n'a été reçu : la forme de l'examen n'est donc pas connue
 2. **Chapitre II — Analyse d'un nuage de points** : matrice des données, centre de gravité, covariance et corrélation, droite de régression, variance, écart-type et asymétrie, inertie totale (formes algébrique et matricielle), axes principaux, cercle des corrélations
 3. **Chapitre III — ACP normée** : centrage et réduction, matrice des corrélations, valeurs et vecteurs propres, composantes principales, variance expliquée, cercle des corrélations, interprétation
 
-Le support, dans sa **version corrigée** de 23 pages, est dans **Cours**, le résumé détaillé (avec le code R exécuté) dans **Résumés** et un examen corrigé dans **Examen**.
+Le support, dans sa **version corrigée** de 23 pages, est dans **Cours**, le résumé détaillé dans **Résumés** et un examen corrigé dans **Examen**. Le langage R se travaille en TP : sa syntaxe est à part, dans [[Cheat sheet - R]].

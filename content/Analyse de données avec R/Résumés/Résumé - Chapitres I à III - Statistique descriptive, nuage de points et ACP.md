@@ -1,11 +1,11 @@
 ---
 date: 2026-12-29
 ordre: 1
-tags: [r, analyse-de-donnees, resume, statistique-descriptive, moyenne, mediane, quartiles, variance, covariance, correlation, regression, inertie, acp]
+tags: [analyse-de-donnees, resume, statistique-descriptive, moyenne, mediane, quartiles, variance, covariance, correlation, regression, inertie, acp]
 ---
 # Résumé — Chapitres I à III : statistique descriptive, nuage de points et ACP
 
-Support : [[Chapitres I à III - Statistique descriptive, nuage de points et ACP.pdf]] (version corrigée de 23 pages, cours du 23/09, du 07/10 et du 04/11/2026) · la syntaxe R : [[Cheat sheet - R]] · s'entraîner : [[Examen - Analyse de données, chapitres I à III]]
+Support : [[Chapitres I à III - Statistique descriptive, nuage de points et ACP.pdf]] (version corrigée de 23 pages, cours du 23/09, du 07/10 et du 04/11/2026) · s'entraîner : [[Examen - Analyse de données, chapitres I à III]] · pour les TP, la syntaxe R : [[Cheat sheet - R]]
 
 Le cours avance en trois temps : **décrire une variable** (où sont les valeurs, sont-elles dispersées ?), **décrire un nuage de points** à plusieurs variables (centre, covariance, régression, inertie), puis **le résumer** sur quelques axes bien choisis : l'**ACP**.
 
@@ -163,54 +163,7 @@ La règle est donc l'**arrondi supérieur** : rang $\lceil N/4 \rceil$ pour $Q_1
 
 ![[r-boxplot-quartiles.png]]
 
-*La boîte à moustaches (box plot) de la page 7 dessinée avec R : la boîte va de Q1 à Q3 (50 % des données), le trait épais est la médiane, les moustaches vont jusqu'aux extrêmes.*
-
-### En R
-
-*Complément : code exécuté avec R 4.6, sorties réelles.*
-
-```r
-# mesures.R — les mesures du chapitre I
-notes <- c(17, 16, 15, 10)
-mean(notes)                                  # moyenne arithmétique
-weighted.mean(notes, w = c(2, 1, 3, 1.5))    # moyenne pondérée (poids p_i)
-facteurs <- c(1.1, 1.2, 0.9)
-prod(facteurs)^(1 / length(facteurs))        # moyenne géométrique
-vitesses <- c(60, 120)
-1 / mean(1 / vitesses)                       # moyenne harmonique
-salaires <- c(1000, 1100, 1200, 1300, 1400)
-s6 <- c(salaires, 10000)
-c(moyenne = mean(s6), mediane = median(s6))  # effet d'une valeur extrême
-x <- c(10, 12, 14, 12, 16, 12, 15)
-effectifs <- table(x)
-names(effectifs)[effectifs == max(effectifs)]   # le mode
-mode(x)                                      # piège : ce n'est PAS le mode statistique
-q <- c(10, 1, 8, 14, 10, 13, 10, 14, 1)
-quantile(q, c(0.25, 0.5, 0.75), type = 1)    # quartiles, méthode du cours
-IQR(q)                                       # distance interquartile
-diff(range(q))                               # étendue
-```
-
-```text
-[1] 14.5
-[1] 14.66667
-[1] 1.059105
-[1] 80
- moyenne  mediane 
-2666.667 1250.000 
-[1] "12"
-[1] "numeric"
-25% 50% 75% 
-  8  10  13 
-[1] 5
-[1] 13
-```
-
-> [!tip]- Complément : pièges de R pour ce chapitre
-> - **`mode(x)` n'est pas le mode** : il renvoie le **type de stockage** (« numeric »). R n'a pas de fonction pour le mode statistique : on passe par `table()`.
-> - **`quantile()` a 9 méthodes** (`type = 1` à `9`). `type = 1` applique exactement la règle du cours (plus petite valeur couvrant au moins α). Le défaut, `type = 7`, interpole entre deux valeurs ; sur cette série il donne aussi 8, 10 et 13, mais pas toujours.
-> - `range(q)` renvoie **le min et le max** (1 et 14), pas l'étendue : l'étendue est `diff(range(q))`.
-> - `boxplot(q)` dessine la boîte ; `fivenum(q)` donne les cinq nombres utilisés : 1, 8, 10, 13, 14.
+*La boîte à moustaches (box plot) de la page 7 : la boîte va de Q1 à Q3 (50 % des données), le trait épais est la médiane, les moustaches vont jusqu'aux extrêmes.*
 
 # Chapitre II : analyse d'un nuage de points
 
@@ -224,7 +177,6 @@ $$X = [x_{ij}] \in \mathbb{R}^{N \times p} = \begin{pmatrix} x_{11} & x_{12} & \
 
 - **$N$ lignes = les individus** (observations) ; **$p$ colonnes = les variables**.
 - La ligne $x_i = (x_{i1}, \dots, x_{ip})$ est **un point du nuage** ; tous les points ont le **même poids $\frac{1}{N}$**.
-- En R, c'est un `data.frame` ou une `matrix` : `nrow(X)` donne $N$, `ncol(X)` donne $p$.
 
 ## 9. Le centre de gravité
 
@@ -235,7 +187,7 @@ $$X = [x_{ij}] \in \mathbb{R}^{N \times p} = \begin{pmatrix} x_{11} & x_{12} & \
 > $$g_j = \frac{1}{N} \sum_{i=1}^{N} x_{ij} \qquad\qquad \text{en matrice : } g = \frac{1}{N} X^T \mathbf{1}_N \quad \left(\text{ou } g^T = \tfrac{1}{N} \mathbf{1}_N^T X\right)$$
 > où $\mathbf{1}_N$ est le vecteur colonne de $N$ uns.
 
-**Exemple** : $X = \begin{pmatrix} 1 & 2 \\ 2 & 3 \\ 3 & 4 \end{pmatrix}$ ($N = 3$, $p = 2$) : $g_1 = \frac{1 + 2 + 3}{3} = 2$, $g_2 = \frac{2 + 3 + 4}{3} = 3$ → **G (2, 3)**. En R : `colMeans(X)`.
+**Exemple** : $X = \begin{pmatrix} 1 & 2 \\ 2 & 3 \\ 3 & 4 \end{pmatrix}$ ($N = 3$, $p = 2$) : $g_1 = \frac{1 + 2 + 3}{3} = 2$, $g_2 = \frac{2 + 3 + 4}{3} = 3$ → **G (2, 3)**.
 
 > [!note] Colonne ou ligne ?
 > Dans tout le cours, $g$ est une **colonne** et $g^T$ une **ligne**.
@@ -308,37 +260,6 @@ Heures de révision $x$ et note $y$ de cinq étudiants :
 > [!definition] Matrice de covariance
 > $$\Sigma = \begin{pmatrix} V(X) & \text{cov}(X, Y) \\ \text{cov}(X, Y) & V(Y) \end{pmatrix} = \begin{pmatrix} 2 & 4{,}4 \\ 4{,}4 & 10 \end{pmatrix}$$
 > Elle est **symétrique**, avec les **variances sur la diagonale**, car $\text{cov}(X, X) = V(X)$ et $\text{cov}(X, Y) = \text{cov}(Y, X)$. Avec les données centrées, on l'obtient en un seul calcul : $\Sigma = \frac{1}{N} X_c^T X_c$.
-
-### En R
-
-*Complément : code exécuté avec R 4.6, sorties réelles.*
-
-```r
-# bivariee.R — covariance, corrélation, régression
-x <- 1:5; y <- c(8, 10, 11, 14, 17)
-V <- function(z) mean((z - mean(z))^2)      # variance du cours (divisée par N)
-c(V(x), V(y))
-mean((x - mean(x)) * (y - mean(y)))         # covariance du cours
-cor(x, y)                                   # corrélation : N ou N - 1, même résultat
-reg <- lm(y ~ x)                            # régression de y en fonction de x
-coef(reg)                                   # b, puis a
-predict(reg, data.frame(x = 4.5))
-z <- c(2, 2, 3, 9)
-mean((z - mean(z))^3) / V(z)^1.5            # coefficient d'asymétrie
-var(x)                                      # attention : R divise par N - 1
-```
-
-```text
-[1]  2 10
-[1] 4.4
-[1] 0.9838699
-(Intercept)           x 
-        5.4         2.2 
-   1 
-15.3 
-[1] 1.08952
-[1] 2.5
-```
 
 ## 11. L'inertie totale
 
@@ -434,47 +355,8 @@ Ici $\lambda_1 = \frac{4}{3}$, $\hat{u}_{11} = \hat{u}_{21} = \frac{1}{\sqrt{2}}
 
 ![[r-nuage-centrage.png]]
 
-### En R
-
-*Complément : code exécuté, sorties réelles.*
-
-```r
-# nuage.R — chapitre II : centre de gravité, inertie, axes principaux
-X <- matrix(c(1, 2, 3,
-              2, 3, 4), ncol = 2)        # 3 individus, 2 variables
-N <- nrow(X)
-g <- colMeans(X)                          # centre de gravité
-Xc <- sweep(X, 2, g)                      # nuage centré : X - 1 g^T
-IT <- sum(diag(t(Xc) %*% Xc)) / N         # inertie totale
-S <- t(Xc) %*% Xc / N                     # covariance du cours (divisée par N)
-e <- eigen(S)                             # valeurs et vecteurs propres
-Y <- Xc %*% e$vectors                     # composantes principales
-g; IT; S; e$values; e$vectors; Y
-cov(X)                                    # attention : R divise par N - 1
-```
-
-```text
-[1] 2 3
-[1] 1.333333
-          [,1]      [,2]
-[1,] 0.6666667 0.6666667
-[2,] 0.6666667 0.6666667
-[1] 1.333333 0.000000
-          [,1]       [,2]
-[1,] 0.7071068 -0.7071068
-[2,] 0.7071068  0.7071068
-          [,1] [,2]
-[1,] -1.414214    0
-[2,]  0.000000    0
-[3,]  1.414214    0
-     [,1] [,2]
-[1,]    1    1
-[2,]    1    1
-```
-
-> [!important] Deux différences avec le calcul à la main
-> - **`cov()`, `var()` et `sd()` divisent par $N - 1$** (estimateur sans biais), le cours divise par $N$. D'où `cov(X)` = 1 au lieu de 2/3. Pour retrouver le cours : `cov(X) * (N - 1) / N`.
-> - **Le signe d'un vecteur propre est arbitraire** : R donne $u_2 = (-0{,}707 ; 0{,}707)$, le cours $(1, -1)/\sqrt{2}$. Les deux décrivent le **même axe**.
+> [!tip] Le signe d'un vecteur propre est arbitraire (complément)
+> $\frac{1}{\sqrt{2}}(1, -1)$ et $\frac{1}{\sqrt{2}}(-1, 1)$ décrivent le **même axe**. Avec le signe opposé, les coordonnées sur cet axe changent toutes de signe, mais l'interprétation reste la même.
 
 # Chapitre III : l'ACP normée
 
@@ -532,7 +414,7 @@ $$= -\lambda\left[(1 - \lambda)(2 - \lambda) - \frac{1}{2}\right] = -\lambda\lef
 
 $$\lambda = 0 \qquad \lambda = \frac{3 + \sqrt{3}}{2} \approx 2{,}366 \qquad \lambda = \frac{3 - \sqrt{3}}{2} \approx 0{,}634$$
 
-On les range dans l'ordre décroissant : $\lambda_1 = \frac{3 + \sqrt{3}}{2} \approx 2{,}366$, $\lambda_2 = \frac{3 - \sqrt{3}}{2} \approx 0{,}634$, $\lambda_3 = 0$. En R : `eigen()`.
+On les range dans l'ordre décroissant : $\lambda_1 = \frac{3 + \sqrt{3}}{2} \approx 2{,}366$, $\lambda_2 = \frac{3 - \sqrt{3}}{2} \approx 0{,}634$, $\lambda_3 = 0$.
 
 > [!tip] Vérification rapide
 > La **somme des valeurs propres = trace de $R$ = $p$** : $2{,}366 + 0{,}634 + 0 = 3$ ✓. En ACP normée, l'inertie totale vaut toujours $p$ (chaque variable réduite apporte une variance de 1).
@@ -554,7 +436,7 @@ $$U = [\hat{u}_1 \mid \hat{u}_2 \mid \hat{u}_3] = \begin{pmatrix} 0{,}628 & -0{,
 
 ## 17. E7 à E10 : composantes, variance expliquée, cercle, interprétation
 
-*Page 23. Calculs vérifiés avec R.*
+*Page 23*
 
 **E7, les composantes principales** :
 
@@ -586,65 +468,24 @@ On garde **deux axes** : le plan qu'ils forment contient toute l'information (la
 
 ![[r-acp.png]]
 
-*Les trois figures avec R : l'éboulis des valeurs propres, le plan des individus et le cercle des corrélations.*
-
-### En R
-
-```r
-# acp.R — chapitre III : ACP normée sur le tableau 3 x 3
-X <- matrix(c(2, 4, 6,
-              4, 2, 6,
-              1, 3, 5), ncol = 3)        # colonne X3 = (1, 3, 5)
-N <- nrow(X)
-Xc <- scale(X, scale = FALSE)             # centrage
-sigma <- sqrt(colMeans(Xc^2))             # écarts-types du cours (divisés par N)
-Z <- sweep(Xc, 2, sigma, "/")             # matrice centrée réduite
-R <- t(Z) %*% Z / N                       # matrice des corrélations
-e <- eigen(R)
-U <- e$vectors                            # axes principaux (colonnes)
-Y <- Z %*% U                              # composantes principales
-round(e$values, 4); round(100 * e$values / sum(e$values), 1); round(U, 3); round(Y, 4)
-acp <- prcomp(X, scale. = TRUE)           # la même ACP en une ligne
-summary(acp)
-```
-
-```text
-[1] 2.366 0.634 0.000
-[1] 78.9 21.1  0.0
-       [,1]   [,2]   [,3]
-[1,] -0.628  0.325  0.707
-[2,] -0.460 -0.888  0.000
-[3,] -0.628  0.325 -0.707
-        [,1]    [,2] [,3]
-[1,]  1.5382 -0.7962    0
-[2,]  0.5630  1.0877    0
-[3,] -2.1012 -0.2914    0
-                            PC1       PC2          PC3
-Standard deviation     1.538189 0.7962252 2.482534e-17
-Proportion of Variance 0.788680 0.2113200 0.000000e+00
-Cumulative Proportion  0.788680 1.0000000 1.000000e+00
-```
-
-- `R` est identique à `cor(X)` (le facteur $N$ ou $N - 1$ se simplifie dans une corrélation).
-- `eigen()` renvoie les colonnes 1 et 2 **de signe opposé** au cours : même axes, signes arbitraires.
-- `prcomp(X, scale. = TRUE)` donne les **mêmes proportions** (78,9 % et 21,1 %) ; ses coordonnées `acp$x` valent celles du cours multipliées par $\sqrt{(N-1)/N} = \sqrt{2/3}$, parce que `prcomp` réduit avec `sd()` (division par $N - 1$).
+*De gauche à droite : l'éboulis des valeurs propres, le plan des individus et le cercle des corrélations.*
 
 ## Synthèse : la chaîne complète
 
-| Étape | Formule | En R |
-|---|---|---|
-| Centre de gravité | $g = \frac{1}{N} X^T \mathbf{1}_N$ | `colMeans(X)` |
-| Centrage | $X_c = X - \mathbf{1}_N g^T$ | `scale(X, scale = FALSE)` |
-| Corrélation de deux variables | $r = \text{cov}(X, Y) / (\sigma_x \sigma_y)$ | `cor(x, y)` |
-| Droite de régression | $a = \text{cov}(X, Y) / V(X)$, $b = \bar{y} - a \bar{x}$ | `lm(y ~ x)` |
-| Inertie totale | $I_T = \frac{1}{N} \text{tr}(X_c^T X_c)$ | `sum(Xc^2) / N` |
-| Covariance (ACP simple) | $\Sigma = \frac{1}{N} X_c^T X_c$ | `t(Xc) %*% Xc / N` (`cov()` divise par $N - 1$) |
-| Réduction (ACP normée) | $Z = X_c D_\sigma^{-1}$ | `sweep(Xc, 2, sigma, "/")` |
-| Corrélations | $R = \frac{1}{N} Z^T Z$ | `cor(X)` |
-| Axes et inertie par axe | $R u = \lambda u$, $\sum \lambda = I_T$ | `eigen(R)` |
-| Composantes principales | $Y = Z U$ | `Z %*% U` ou `prcomp(X, scale. = TRUE)$x` |
-| Variance expliquée | $\lambda_k / \sum \lambda$ | `summary(prcomp(...))` |
-| Cercle des corrélations | $\sqrt{\lambda_k}\; \hat{u}_{jk} / \sigma_j$ | `cor(X, Y)` |
+| Étape | Formule |
+|---|---|
+| Centre de gravité | $g = \frac{1}{N} X^T \mathbf{1}_N$ |
+| Centrage | $X_c = X - \mathbf{1}_N g^T$ |
+| Corrélation de deux variables | $r = \text{cov}(X, Y) / (\sigma_x \sigma_y)$ |
+| Droite de régression | $a = \text{cov}(X, Y) / V(X)$, $b = \bar{y} - a \bar{x}$ |
+| Inertie totale | $I_T = \frac{1}{N} \text{tr}(X_c^T X_c)$ |
+| Covariance (ACP simple) | $\Sigma = \frac{1}{N} X_c^T X_c$ |
+| Réduction (ACP normée) | $Z = X_c D_\sigma^{-1}$ |
+| Corrélations | $R = \frac{1}{N} Z^T Z$ |
+| Axes et inertie par axe | $R u = \lambda u$, $\sum \lambda = I_T$ |
+| Composantes principales | $Y = Z U$ |
+| Variance expliquée | $\lambda_k / \sum \lambda$ |
+| Cercle des corrélations | $\sqrt{\lambda_k}\; \hat{u}_{jk} / \sigma_j$ |
 
 ## À retenir
 
@@ -656,7 +497,7 @@ Cumulative Proportion  0.788680 1.0000000 1.000000e+00
 - **Covariance** : son signe donne le sens. **Corrélation** $r = \text{cov} / (\sigma_x \sigma_y)$, entre −1 et 1 : elle donne la force. **Régression** : $a = \text{cov} / V(X)$, $b = \bar{y} - a\bar{x}$, et la droite passe par **G**.
 - **Nuage** $X \in \mathbb{R}^{N \times p}$ (lignes = individus, colonnes = variables, poids $1/N$). **G** = vecteur des moyennes. **Inertie** = dispersion autour de G = somme des variances ; le centrage ne la change pas.
 - **ACP** : diagonaliser $\Sigma$ (ou $R$ en ACP normée). **Vecteurs propres = axes**, **valeurs propres = inertie de chaque axe**, $\sum \lambda_k = I_T$ ($= p$ en ACP normée). **Composantes** $Y = X_c U$ (ou $Z U$). **Variance expliquée** = $\lambda_k / \sum \lambda$. **Cercle** : flèches proches = variables corrélées.
-- En R, `var`, `sd` et `cov` divisent par **$N - 1$** ; le cours divise par **$N$**.
+- Dans ce cours, la variance et la covariance se divisent par **$N$**.
 
 ## Questions de révision
 
@@ -672,7 +513,7 @@ Cumulative Proportion  0.788680 1.0000000 1.000000e+00
 10. Pour l'exercice d'application, donner les valeurs propres, les axes et la variance expliquée. Interpréter.
 11. Dans l'ACP normée, pourquoi la somme des valeurs propres vaut-elle 3 ?
 12. Comment vérifier que $u_2 = \left(\frac{1 - \sqrt{3}}{2}, 1, \frac{1 - \sqrt{3}}{2}\right)$ est bien un vecteur propre de $R$ ?
-13. Pourquoi `cov(X)` ne donne-t-il pas la même matrice que le calcul du cours ?
+13. Pourquoi réduit-on les variables avant l'ACP quand elles n'ont pas la même unité ?
 14. Heures de révision 2, 4, 6, 8, 10 et nombre de fautes 17, 15, 12, 9, 7. Calculer la covariance, $r$, la droite de régression, et prédire les fautes après 7 heures.
 15. Le coefficient d'asymétrie d'une série de salaires vaut 1,8. Que dire de sa forme ?
 16. Sur un cercle des corrélations, que veulent dire deux flèches confondues ? deux flèches perpendiculaires ?
@@ -690,7 +531,7 @@ Cumulative Proportion  0.788680 1.0000000 1.000000e+00
 > 10. $\lambda_1 = 4/3$, $\lambda_2 = 0$ ; axes $u_1 = (1, 1)/\sqrt{2}$ et $u_2 = (1, -1)/\sqrt{2}$ ; variance expliquée **100 %** et **0 %**. Les points sont alignés : $x_1$ et $x_2$ sont parfaitement corrélées positivement, un seul axe suffit.
 > 11. La somme des valeurs propres est la **trace de R**, qui vaut $1 + 1 + 1 = 3$ : chaque variable réduite a une variance de 1, donc l'inertie totale vaut $p = 3$.
 > 12. On calcule $R u_2$ et on doit retrouver $\lambda_2 u_2 \approx 0{,}634\, u_2$. Pour la 2e ligne : $\frac{1}{2}x + y + \frac{1}{2}z = x + 1 = \frac{3 - \sqrt{3}}{2} = \lambda_2 \times 1$, c'est juste.
-> 13. `cov()` divise par $N - 1$ (estimateur sans biais) alors que le cours divise par $N$. Il faut multiplier par $(N - 1)/N$ pour retrouver le cours.
+> 13. Sans réduction, la variable qui a la plus grande variance attire le premier axe, seulement à cause de son **unité**. Après réduction, chaque variable a une variance de **1** : elles comptent toutes autant, et l'ACP décrit leurs **corrélations**.
 > 14. $\bar{x} = 6$, $\bar{y} = 12$, $V(X) = 8$, $V(Y) = \frac{25 + 9 + 0 + 9 + 25}{5} = 13{,}6$. $\text{cov} = \frac{-20 - 6 + 0 - 6 - 20}{5} =$ **−10,4** ; $r = \frac{-10{,}4}{\sqrt{8 \times 13{,}6}} \approx$ **−0,997** : négative et très forte. $a = -10{,}4 / 8 = -1{,}3$, $b = 12 + 1{,}3 \times 6 = 19{,}8$, donc $\hat{Y} = -1{,}3\,X + 19{,}8$. Après 7 heures : **10,7** fautes.
 > 15. $\beta_1 > 0$ : elle est étalée vers la **droite**, quelques salaires très grands tirent la moyenne vers le haut.
 > 16. Confondues : corrélation de **1**, les variables donnent la même information. Perpendiculaires : **pas de corrélation linéaire** (si les flèches sont proches du cercle).

@@ -1,18 +1,18 @@
 ---
 date: 2026-12-19
 ordre: 1
-tags: [r, analyse-de-donnees, examen, statistique-descriptive, inertie, acp]
+tags: [analyse-de-donnees, examen, statistique-descriptive, inertie, acp]
 ---
 # Examen — Analyse de données : chapitres I à III
 
-Cours : [[Chapitres I à III - Statistique descriptive, nuage de points et ACP.pdf]] · résumé : [[Résumé - Chapitres I à III - Statistique descriptive, nuage de points et ACP]] · syntaxe : [[Cheat sheet - R]]
+Cours : [[Chapitres I à III - Statistique descriptive, nuage de points et ACP.pdf]] · résumé : [[Résumé - Chapitres I à III - Statistique descriptive, nuage de points et ACP]]
 
 > [!info] Les conditions
 > **Durée : 2 h.** Calculatrice autorisée, documents interdits. Faire l'examen **sans ouvrir les réponses**, puis se corriger.
 > - Partie A, QCM : 16 questions × 0,5 = **8 points**. Une seule bonne réponse.
 > - Partie B, exercices : **12 points** (4 + 4 + 4).
 >
-> Conventions du cours : variances et covariances divisées par **N** ; quartiles aux positions $\lceil N/4 \rceil$ et $\lceil 3N/4 \rceil$ de la série ordonnée. Tous les corrigés ont été vérifiés avec R 4.6.
+> Conventions du cours : variances et covariances divisées par **N** ; quartiles aux positions $\lceil N/4 \rceil$ et $\lceil 3N/4 \rceil$ de la série ordonnée. Tous les calculs des corrigés ont été vérifiés. Aucune question ne porte sur le langage R, qui se travaille en TP.
 
 ## Partie A : QCM (8 points)
 
@@ -115,14 +115,14 @@ Cours : [[Chapitres I à III - Statistique descriptive, nuage de points et ACP.p
 > [!question]- Réponse
 > **b.** a correspond à l'étendue.
 
-**12.** En R, `mode(x)` appliqué à un vecteur de notes renvoie :
-- a) la note la plus fréquente
-- b) `"numeric"`, le type de stockage
-- c) la médiane
-- d) une erreur
+**12.** La droite de régression $\hat{Y} = aX + b$ passe toujours par :
+- a) l'origine du repère
+- b) le premier point du nuage
+- c) le point moyen $G(\bar{x}, \bar{y})$
+- d) tous les points du nuage
 
 > [!question]- Réponse
-> **b.** Pour le mode statistique : `t <- table(x); names(t)[t == max(t)]`.
+> **c.** $b = \bar{y} - a\bar{x}$ : pour $X = \bar{x}$, on trouve $\hat{Y} = a\bar{x} + \bar{y} - a\bar{x} = \bar{y}$. d n'est vrai que si $r = \pm 1$.
 
 **13.** Le centre de gravité d'un nuage $X \in \mathbb{R}^{N \times p}$ est :
 - a) $g = \frac{1}{N} X^T \mathbf{1}_N$, le vecteur des moyennes des variables
@@ -131,7 +131,7 @@ Cours : [[Chapitres I à III - Statistique descriptive, nuage de points et ACP.p
 - d) $g = \frac{1}{p} X \mathbf{1}_p$
 
 > [!question]- Réponse
-> **a.** En R : `colMeans(X)`.
+> **a.** Chaque coordonnée $g_j$ est la moyenne de la colonne $j$. d donnerait une moyenne par **individu**, pas par variable.
 
 **14.** On centre un nuage de points. Son inertie totale :
 - a) devient nulle
@@ -169,19 +169,13 @@ Notes de 10 étudiants : **12, 8, 15, 10, 12, 18, 9, 12, 14, 5**.
 1. Ordonner la série. Calculer la moyenne, la médiane et le mode. (1,5 pt)
 2. Calculer $Q_1$, $Q_3$, la distance interquartile et l'étendue. (1,5 pt)
 3. Un 11e étudiant a 60 (erreur de saisie : la note est sur 20). Recalculer la moyenne et la médiane. Laquelle résiste ? (0,5 pt)
-4. Écrire le code R qui donne la moyenne, la médiane, le mode et les quartiles de la question 2. (0,5 pt)
+4. Calculer la variance et l'écart-type des 10 notes de départ. (0,5 pt)
 
 > [!question]- Corrigé de l'exercice 1
 > 1. Série ordonnée : 5, 8, 9, 10, 12, 12, 12, 14, 15, 18. Moyenne $115 / 10 =$ **11,5**. $N = 10$ pair : médiane $\frac{x_5 + x_6}{2} = \frac{12 + 12}{2} =$ **12**. Mode : **12** (3 fois).
 > 2. $\lceil 10/4 \rceil = \lceil 2{,}5 \rceil = 3$ → $Q_1 = x_3 =$ **9**. $\lceil 30/4 \rceil = \lceil 7{,}5 \rceil = 8$ → $Q_3 = x_8 =$ **14**. $IQ = 14 - 9 =$ **5**. Étendue $18 - 5 =$ **13**.
 > 3. Moyenne $175 / 11 \approx$ **15,91** ; médiane $x_6 =$ **12**. La **médiane** résiste à la valeur aberrante, la moyenne non.
-> 4. Par exemple :
->    ```r
->    n <- c(12, 8, 15, 10, 12, 18, 9, 12, 14, 5)
->    mean(n); median(n)
->    t <- table(n); names(t)[t == max(t)]
->    quantile(n, c(0.25, 0.75), type = 1)    # 9 et 14
->    ```
+> 4. Moyenne des carrés $\frac{1\,447}{10} = 144{,}7$, donc $V = 144{,}7 - 11{,}5^2 = 144{,}7 - 132{,}25 =$ **12,45** et $\sigma = \sqrt{12{,}45} \approx$ **3,53**.
 
 ### Exercice 2 : nuage, inertie et axes principaux (4 points)
 
@@ -211,10 +205,10 @@ Deux variables mesurées sur 4 individus, dans des unités très différentes :
 
 1. Calculer les moyennes, les écarts-types (divisés par $N$) et la matrice centrée réduite $Z$. (1,5 pt)
 2. Calculer la matrice des corrélations $R = \frac{1}{N} Z^T Z$, ses valeurs propres et la variance expliquée par chaque axe. (1,5 pt)
-3. Sans réduction, la matrice de covariance vaut $\Sigma = \begin{pmatrix} 5 & 20 \\ 20 & 125 \end{pmatrix}$ et son 1er axe porte 98,7 % de l'inertie. Expliquer pourquoi, et pourquoi on préfère ici l'ACP normée. Donner l'appel R correspondant. (1 pt)
+3. Sans réduction, la matrice de covariance vaut $\Sigma = \begin{pmatrix} 5 & 20 \\ 20 & 125 \end{pmatrix}$ et son 1er axe porte 98,7 % de l'inertie. Expliquer pourquoi, et pourquoi on préfère ici l'ACP normée. (1 pt)
 
 > [!question]- Corrigé de l'exercice 3
 > 1. $\bar{x}_1 = 5$, $\bar{x}_2 = 25$. Centrées : $(-3, -1, 1, 3)$ et $(-15, 5, -5, 15)$. $\sigma_1 = \sqrt{20/4} = \sqrt{5} \approx 2{,}236$ ; $\sigma_2 = \sqrt{500/4} = \sqrt{125} = 5\sqrt{5} \approx 11{,}18$.
 >    $$Z \approx \begin{pmatrix} -1{,}342 & -1{,}342 \\ -0{,}447 & 0{,}447 \\ 0{,}447 & -0{,}447 \\ 1{,}342 & 1{,}342 \end{pmatrix}$$
 > 2. $\text{cov}(X_1, X_2) = \frac{45 - 5 - 5 + 45}{4} = 20$, donc $r = \frac{20}{\sqrt{5} \times 5\sqrt{5}} = \frac{20}{25} =$ **0,8** et $R = \begin{pmatrix} 1 & 0{,}8 \\ 0{,}8 & 1 \end{pmatrix}$. Valeurs propres $1 \pm 0{,}8$ : **1,8** et **0,2** (somme = $p$ = 2). Variance expliquée : **90 %** et **10 %**. (Composantes : $Y_1 = (-1{,}897 ; 0 ; 0 ; 1{,}897)$, $Y_2 = (0 ; -0{,}632 ; 0{,}632 ; 0)$ au signe près.)
-> 3. Sans réduction, $X_2$ a une variance **25 fois plus grande** (125 contre 5) : le 1er axe suit presque uniquement $X_2$, simplement à cause de son **unité**, pas de son importance. Réduire donne à chaque variable une variance de 1 : l'ACP décrit alors les **corrélations**. En R : `prcomp(X, scale. = TRUE)` (les proportions de variance sont les mêmes ; les coordonnées diffèrent d'un facteur $\sqrt{(N-1)/N}$ car `prcomp` divise par $N - 1$).
+> 3. Sans réduction, $X_2$ a une variance **25 fois plus grande** (125 contre 5) : le 1er axe suit presque uniquement $X_2$, simplement à cause de son **unité**, pas de son importance. Réduire donne à chaque variable une variance de 1 : l'ACP décrit alors les **corrélations**.
