@@ -17,9 +17,9 @@ Pour commencer : [[Vidéo - Big Data, tout le cours expliqué]] (19 min).
 
 ## Le guide complet
 
-[[Big Data - Guide complet.pdf]] (47 pages) reprend les quatre supports en mots simples, avec des croquis, des calculs refaits pas à pas et des astuces pour retenir : chapitre 1 (p. 5), HDFS (p. 10), MapReduce et YARN (p. 14), NoSQL et MongoDB (p. 19). Puis une méthode pour chaque type de question (p. 26), trois QCM de 20 questions (p. 28, corrigés p. 31), trois examens blancs (p. 34, corrigés p. 40) et une synthèse à relire la veille (p. 46).
+[[Big Data - Guide complet.pdf]] (59 pages) reprend les quatre supports en mots simples, avec des croquis, des calculs refaits pas à pas et des astuces pour retenir : chapitre 1 (p. 5), HDFS (p. 10), MapReduce et YARN (p. 14), NoSQL et MongoDB (p. 19). Puis une méthode pour chaque type de question (p. 26), **l'examen de janvier 2025** (p. 29, correction p. 31), trois QCM de 20 questions (p. 35, corrigés p. 38), quatre examens blancs (p. 41, corrigés p. 49) et une synthèse à relire la veille (p. 58).
 
-Ce sont des sujets d'entraînement : la forme de l'épreuve n'est pas connue. Le support du **chapitre 3** n'a pas été reçu, il n'est donc pas dans le guide.
+L'examen de janvier 2025, donné par la même enseignante à un autre parcours (SE&IoT), durait 1 h 30 sans documents : un QCM de 20 questions (10 points), un MapReduce à écrire et à dérouler (5 points), des collections MongoDB à proposer (5 points). L'**examen blanc 4** (p. 47, corrigé p. 55) a la même forme ; rien ne garantit qu'elle sera reprise cette année. Les examens blancs sont des sujets d'entraînement, et la correction de 2025 est la nôtre, pas le corrigé officiel. Le support du **chapitre 3** n'a pas été reçu, il n'est donc pas dans le guide.
 
 ## Plan du cours
 
