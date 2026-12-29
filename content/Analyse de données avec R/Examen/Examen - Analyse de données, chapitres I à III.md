@@ -77,7 +77,7 @@ Cours : [[Chapitres I à III - Statistique descriptive, nuage de points et ACP.p
 - d) la distance interquartile
 
 > [!question]- Réponse
-> **c.** Exemple du cours : un salaire de 10 000 DT fait passer la moyenne de 1 200 à 2 666,67 DT (et non 2 833,33 comme écrit dans le support).
+> **c.** Exemple du cours : un salaire de 10 000 DT fait passer la moyenne de 1 200 à 2 666,67 DT.
 
 **8.** La série 20, 25, 20, 30, 25 est :
 - a) sans mode

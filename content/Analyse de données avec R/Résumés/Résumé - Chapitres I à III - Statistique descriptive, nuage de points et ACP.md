@@ -1,24 +1,25 @@
 ---
-date: 2026-12-19
+date: 2026-12-29
 ordre: 1
-tags: [r, analyse-de-donnees, resume, statistique-descriptive, moyenne, mediane, quartiles, inertie, acp]
+tags: [r, analyse-de-donnees, resume, statistique-descriptive, moyenne, mediane, quartiles, variance, covariance, correlation, regression, inertie, acp]
 ---
 # Résumé — Chapitres I à III : statistique descriptive, nuage de points et ACP
 
-Support : [[Chapitres I à III - Statistique descriptive, nuage de points et ACP.pdf]] (18 pages, cours du 23/09, du 07/10 et du 04/11/2026) · la syntaxe R : [[Cheat sheet - R]] · s'entraîner : [[Examen - Analyse de données, chapitres I à III]]
+Support : [[Chapitres I à III - Statistique descriptive, nuage de points et ACP.pdf]] (version corrigée de 23 pages, cours du 23/09, du 07/10 et du 04/11/2026) · la syntaxe R : [[Cheat sheet - R]] · s'entraîner : [[Examen - Analyse de données, chapitres I à III]]
 
-Le cours avance en trois temps : **décrire une variable** (où sont les valeurs, sont-elles dispersées ?), **décrire un nuage de points** à plusieurs variables (centre, inertie), puis **le résumer** sur quelques axes bien choisis : l'**ACP**.
+Le cours avance en trois temps : **décrire une variable** (où sont les valeurs, sont-elles dispersées ?), **décrire un nuage de points** à plusieurs variables (centre, covariance, régression, inertie), puis **le résumer** sur quelques axes bien choisis : l'**ACP**.
 
 ```mermaid
 flowchart LR
     A["Chap. I<br/>une variable"] --> A1["position<br/>moyennes, mode, médiane, quantiles"]
     A --> A2["dispersion<br/>étendue, IQ, boîte"]
     B["Chap. II<br/>N individus × p variables"] --> B1["centre de gravité g"]
-    B1 --> B2["inertie totale I_T"]
+    B1 --> B4["deux variables<br/>covariance, r, régression"]
+    B4 --> B2["inertie totale I_T"]
     B2 --> B3["axes principaux<br/>valeurs et vecteurs propres"]
     C["Chap. III<br/>ACP normée"] --> C1["centrer, réduire : Z"]
     C1 --> C2["corrélations R"]
-    C2 --> C3["composantes Y = Z U<br/>variance expliquée"]
+    C2 --> C3["composantes Y = Z U<br/>variance expliquée, cercle"]
     A2 --> B
     B3 --> C
 ```
@@ -56,7 +57,7 @@ flowchart LR
 
 ## 3. Mesures de tendance centrale : les moyennes
 
-*Pages 3 à 5*
+*Pages 2 à 4*
 
 | Moyenne | Formule | Quand l'utiliser |
 |---|---|---|
@@ -76,18 +77,13 @@ Avec des **poids bruts** $p_i$ (coefficients), on prend $w_i = p_i / \sum p_j$, 
 > - **Géométrique** : +10 %, +20 %, −10 % → facteurs 1,1 ; 1,2 ; 0,9 → $\sqrt[3]{1{,}188} \approx 1{,}0591$ : en moyenne **+5,91 % par an** (facteur net = $\bar{x} - 1$). La moyenne arithmétique des facteurs (1,0667, soit +6,67 %) **surestime** le rendement.
 > - **Harmonique** : 100 km à 60 km/h puis 100 km à 120 km/h. Temps total $\frac{100}{60} + \frac{100}{120} = 2{,}5$ h, donc $V = 200 / 2{,}5 =$ **80 km/h** $= \dfrac{2}{\frac{1}{60} + \frac{1}{120}}$. Pas 90 km/h : on roule **plus longtemps** à la petite vitesse.
 
-> [!remarque] Deux erreurs dans l'exemple de la vitesse (page 4)
-> 1. L'énoncé dit « 100 km à **110** km/h » mais tout le calcul utilise **120** km/h. Avec 120, on trouve bien 80 km/h. Avec 110, on aurait $200 / (1{,}667 + 0{,}909) \approx$ **77,65 km/h**.
-> 2. La formule harmonique est écrite $\dfrac{2}{\frac{1}{80} + \frac{1}{120}}$ : il faut $\dfrac{2}{\frac{1}{\mathbf{60}} + \frac{1}{120}} = 80$. Avec 1/80, le résultat serait 96, pas 80.
-
 ### La moyenne est sensible aux valeurs extrêmes
 
-*Page 5.* Salaires 1 000, 1 100, 1 200, 1 300, 1 400 DT : moyenne **1 200 DT**. On ajoute un 6e salaire de **10 000 DT** :
+*Page 4.* Salaires 1 000, 1 100, 1 200, 1 300, 1 400 DT : moyenne **1 200 DT**. On ajoute un 6e salaire de **10 000 DT** :
 
 $$\bar{x} = \frac{6\,000 + 10\,000}{6} = \frac{16\,000}{6} \approx 2\,666{,}67 \text{ DT}$$
 
-> [!remarque] Erreur de calcul (page 5)
-> Le cours écrit **2 833,33 DT**. La somme des six salaires est 16 000, donc la moyenne est **2 666,67 DT** (2 833,33 correspondrait à un 6e salaire de 11 000 DT). La conclusion ne change pas : la moyenne est **sensible aux valeurs extrêmes** (*outliers*).
+La moyenne est **sensible aux valeurs extrêmes** (*outliers*).
 
 ![[r-moyenne-mediane.png]]
 
@@ -139,9 +135,8 @@ $$\frac{1}{N} \sum_{i=1}^{N} \mathbf{1}\{x_i \leq M_\alpha\} \geq \alpha \qquad 
 | **Déciles** | 10 parties de 10 % | $D_1, \dots, D_9$ |
 | **Centiles** | 100 parties de 1 % | $C_1, \dots, C_{99}$ |
 
-> [!remarque] Deux coquilles dans la définition (page 6)
-> 1. Le cours recopie les conditions de la médiane ($\geq \frac{1}{2}$ deux fois). Pour un quantile d'ordre $\alpha$, les seuils sont **$\alpha$** et **$1 - \alpha$** ; avec $\alpha = 1/2$, on retrouve la médiane.
-> 2. « **Quantile** → 4 parties de 25 % » : c'est le **quartile**. Quantile est le nom général (médiane, quartiles, déciles et centiles sont tous des quantiles).
+> [!tip] Quantile est le nom général
+> Médiane, quartiles, déciles et centiles sont tous des quantiles. Avec $\alpha = 1/2$, on retrouve les deux conditions de la médiane.
 
 ## 7. Mesures de dispersion
 
@@ -164,8 +159,7 @@ Série 10, 1, 8, 14, 10, 13, 10, 14, 1, ordonnée : **1, 1, 8, 10, 10, 10, 13, 1
 - $3N/4 = 6{,}75$ → 7e position : $Q_3 = x_7 =$ **13**.
 - $IQ = 13 - 8 =$ **5**.
 
-> [!remarque] « 2,25 ≈ 2 » (page 7)
-> Le cours écrit $N/4 = 2{,}25 \approx 2$, puis utilise la **3e** position. La règle est l'**arrondi supérieur** : position $\lceil N/4 \rceil = 3$ pour $Q_1$, $\lceil 3N/4 \rceil = 7$ pour $Q_3$. Le résultat (Q1 = 8, Q3 = 13, IQ = 5) est juste.
+La règle est donc l'**arrondi supérieur** : rang $\lceil N/4 \rceil$ pour $Q_1$, rang $\lceil 3N/4 \rceil$ pour $Q_3$.
 
 ![[r-boxplot-quartiles.png]]
 
@@ -243,9 +237,112 @@ $$X = [x_{ij}] \in \mathbb{R}^{N \times p} = \begin{pmatrix} x_{11} & x_{12} & \
 
 **Exemple** : $X = \begin{pmatrix} 1 & 2 \\ 2 & 3 \\ 3 & 4 \end{pmatrix}$ ($N = 3$, $p = 2$) : $g_1 = \frac{1 + 2 + 3}{3} = 2$, $g_2 = \frac{2 + 3 + 4}{3} = 3$ → **G (2, 3)**. En R : `colMeans(X)`.
 
-## 10. L'inertie totale
+> [!note] Colonne ou ligne ?
+> Dans tout le cours, $g$ est une **colonne** et $g^T$ une **ligne**.
 
-*Pages 10 et 11*
+## 10. Deux variables : covariance, corrélation, régression
+
+*Pages 9 à 12 (parties II et III du chapitre)*
+
+### Variance et écart-type
+
+| Mesure | Formule | À savoir |
+|---|---|---|
+| **Variance** | $V = \sigma^2 = \dfrac{1}{N} \sum (x_i - \bar{x})^2 = \dfrac{1}{N} \sum x_i^2 - \bar{x}^2$ | la 2e forme est plus rapide à la main : « moyenne des carrés moins carré de la moyenne » ; unité des données **au carré** |
+| **Écart-type** | $\sigma = \sqrt{V}$ | **même unité** que les données |
+
+**Exemple** : 8, 10, 12, 14, 16 avec $\bar{x} = 12$ : $V = \frac{16 + 4 + 0 + 4 + 16}{5} =$ **8** ; vérification $\frac{64 + 100 + 144 + 196 + 256}{5} - 144 = 152 - 144 = 8$. $\sigma = \sqrt{8} \approx$ **2,83**.
+
+### Le coefficient d'asymétrie
+
+$$\beta_1 = \frac{1}{N \sigma^3} \sum_{i=1}^{N} (x_i - \bar{x})^3$$
+
+| Signe | Forme de la distribution |
+|---|---|
+| $\beta_1 = 0$ | **symétrique** |
+| $\beta_1 > 0$ | étalée vers la **droite** : quelques valeurs très grandes |
+| $\beta_1 < 0$ | étalée vers la **gauche** : quelques valeurs très petites |
+
+**Exemple** : 2, 2, 3, 9 avec $\bar{x} = 4$ : $V = 8{,}5$, $\sigma \approx 2{,}915$, $\beta_1 = \frac{-8 - 8 - 1 + 125}{4 \times 8{,}5 \times 2{,}915} = \frac{108}{99{,}13} \approx$ **1,09**. La valeur 9 étire la distribution vers la droite.
+
+### Covariance et coefficient de corrélation
+
+$$\text{cov}(X, Y) = \frac{1}{N} \sum (x_i - \bar{x})(y_i - \bar{y}) = \overline{xy} - \bar{x}\,\bar{y}$$
+
+$$r = \frac{\text{cov}(X, Y)}{\sigma_x \sigma_y}, \quad -1 \leq r \leq 1$$
+
+| Covariance | Corrélation | Interprétation |
+|---|---|---|
+| $> 0$ | $0 < r < 1$ | X et Y varient dans le **même sens** |
+| $< 0$ | $-1 < r < 0$ | X et Y varient en **sens opposés** |
+| $= 0$ | $r = 0$ | **pas de relation linéaire** |
+| | $r = 1$ ou $r = -1$ | relation linéaire **parfaite** |
+
+Plus $r$ est proche de 1 ou de −1, plus la relation linéaire est **forte**. Le signe donne le **sens**, la valeur donne la **force**.
+
+### La droite de régression
+
+$$\hat{Y} = a X + b \qquad a = \frac{\text{cov}(X, Y)}{V(X)} = r\,\frac{\sigma_y}{\sigma_x} \qquad b = \bar{y} - a\,\bar{x}$$
+
+$X$ est la variable **explicative**, $Y$ la variable **à expliquer**, $a$ la **pente**, $b$ l'**ordonnée à l'origine**. La droite passe **toujours** par $G(\bar{x}, \bar{y})$.
+
+### L'exemple complet du cours (page 12)
+
+Heures de révision $x$ et note $y$ de cinq étudiants :
+
+| $x_i$ | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|
+| $y_i$ | 8 | 10 | 11 | 14 | 17 |
+
+1. **Moyennes** : $\bar{x} = 3$, $\bar{y} = 12$.
+2. **Variances** : $V(X) = \frac{4 + 1 + 0 + 1 + 4}{5} = 2$, $V(Y) = \frac{16 + 4 + 1 + 4 + 25}{5} = 10$.
+3. **Covariance** : $\frac{(-2)(-4) + (-1)(-2) + 0(-1) + 1 \times 2 + 2 \times 5}{5} = \frac{22}{5} =$ **4,4**.
+4. **Corrélation** : $r = \frac{4{,}4}{\sqrt{2} \times \sqrt{10}} \approx$ **0,98** : positive et très forte.
+5. **Régression** : $a = \frac{4{,}4}{2} = 2{,}2$ et $b = 12 - 2{,}2 \times 3 = 5{,}4$, donc $\hat{Y} = 2{,}2\,X + 5{,}4$.
+6. **Prédiction** : pour 4,5 heures, $2{,}2 \times 4{,}5 + 5{,}4 =$ **15,3**.
+
+![[r-regression.png]]
+
+*À gauche : les cinq points tombent dans les zones où les deux écarts ont le même signe, ou sur la limite. Les produits sont donc positifs ou nuls, et la covariance aussi est positive. À droite : la droite passe par G.*
+
+> [!definition] Matrice de covariance
+> $$\Sigma = \begin{pmatrix} V(X) & \text{cov}(X, Y) \\ \text{cov}(X, Y) & V(Y) \end{pmatrix} = \begin{pmatrix} 2 & 4{,}4 \\ 4{,}4 & 10 \end{pmatrix}$$
+> Elle est **symétrique**, avec les **variances sur la diagonale**, car $\text{cov}(X, X) = V(X)$ et $\text{cov}(X, Y) = \text{cov}(Y, X)$. Avec les données centrées, on l'obtient en un seul calcul : $\Sigma = \frac{1}{N} X_c^T X_c$.
+
+### En R
+
+*Complément : code exécuté avec R 4.6, sorties réelles.*
+
+```r
+# bivariee.R — covariance, corrélation, régression
+x <- 1:5; y <- c(8, 10, 11, 14, 17)
+V <- function(z) mean((z - mean(z))^2)      # variance du cours (divisée par N)
+c(V(x), V(y))
+mean((x - mean(x)) * (y - mean(y)))         # covariance du cours
+cor(x, y)                                   # corrélation : N ou N - 1, même résultat
+reg <- lm(y ~ x)                            # régression de y en fonction de x
+coef(reg)                                   # b, puis a
+predict(reg, data.frame(x = 4.5))
+z <- c(2, 2, 3, 9)
+mean((z - mean(z))^3) / V(z)^1.5            # coefficient d'asymétrie
+var(x)                                      # attention : R divise par N - 1
+```
+
+```text
+[1]  2 10
+[1] 4.4
+[1] 0.9838699
+(Intercept)           x 
+        5.4         2.2 
+   1 
+15.3 
+[1] 1.08952
+[1] 2.5
+```
+
+## 11. L'inertie totale
+
+*Pages 13 et 14*
 
 > [!definition] Inertie totale
 > La **dispersion du nuage autour de G** : la moyenne des carrés des distances des points à G.
@@ -255,9 +352,6 @@ $$X = [x_{ij}] \in \mathbb{R}^{N \times p} = \begin{pmatrix} x_{11} & x_{12} & \
 |---|---|
 | nuage **non centré** | $I_T = \dfrac{1}{N} \text{tr}(X^T X) - \dfrac{1}{N^2} \mathbf{1}_N^T X X^T \mathbf{1}_N$ |
 | nuage **centré** | $I_T = \dfrac{1}{N} \text{tr}(X_c^T X_c) = \dfrac{1}{N} \text{tr}(X_c X_c^T)$, avec $X_c = X - \mathbf{1}_N g^T$ |
-
-> [!remarque] Coquille dans la formule du centrage (page 10)
-> Le cours écrit $X_c = X - \mathbf{1}_N^T g$, ce qui n'a pas les bonnes dimensions. Il faut $X_c = X - \mathbf{1}_N g^T$ : $\mathbf{1}_N g^T$ est la matrice $N \times p$ dont **chaque ligne est $g^T$**. C'est d'ailleurs la formule utilisée page 11.
 
 **Le calcul du cours** pour $X = \begin{pmatrix} 1 & 2 \\ 2 & 3 \\ 3 & 4 \end{pmatrix}$ :
 
@@ -270,12 +364,12 @@ $$X = [x_{ij}] \in \mathbb{R}^{N \times p} = \begin{pmatrix} x_{11} & x_{12} & \
 | Centre de gravité | (2, 3) | (0, 0) |
 | Inertie | 1,33, mesurée autour de (2, 3) | 1,33 : **même dispersion**, ramenée à l'origine |
 
-> [!tip] Complément : inertie = somme des variances
-> $\frac{1}{N} \text{tr}(X_c^T X_c)$ additionne les variances des $p$ variables (calculées en divisant par $N$). Ici $V(x_1) = V(x_2) = \frac{1 + 0 + 1}{3} = \frac{2}{3}$, et $\frac{2}{3} + \frac{2}{3} = \frac{4}{3}$. **Centrer ne change pas l'inertie** : on déplace le nuage, on ne le déforme pas.
+> [!tip] Inertie = somme des variances = trace de $\Sigma$ (page 14)
+> $\frac{1}{N} \text{tr}(X_c^T X_c)$ additionne les variances des $p$ variables (calculées en divisant par $N$). Ici $V(x_1) = V(x_2) = \frac{1 + 0 + 1}{3} = \frac{2}{3}$, et $\frac{2}{3} + \frac{2}{3} = \frac{4}{3}$. **Centrer ne change pas l'inertie** : on déplace le nuage, on ne le déforme pas. Pour les cinq étudiants : $I_T = 2 + 10 = 12$, la **trace** de $\Sigma$.
 
-## 11. Les axes principaux
+## 12. Les axes principaux
 
-*Pages 11 à 15*
+*Pages 14 à 19*
 
 L'idée de l'ACP (**Analyse en Composantes Principales**) : trouver les **directions** dans lesquelles le nuage s'étale le plus. Elles sont données par la **matrice de covariance**
 
@@ -284,7 +378,7 @@ $$\Sigma = C = \frac{1}{N} X_c^T X_c \in \mathbb{R}^{p \times p}$$
 - ses **vecteurs propres** $u_k$ sont les **axes principaux** ;
 - ses **valeurs propres** $\lambda_k$ sont l'**inertie portée par chaque axe**, et $\sum_k \lambda_k = I_T$.
 
-### Exemple 4 × 3 (page 12)
+### Exemple 4 × 3 (page 15)
 
 | | $X_1$ | $X_2$ | $X_3$ |
 |---|---|---|---|
@@ -293,13 +387,19 @@ $$\Sigma = C = \frac{1}{N} X_c^T X_c \in \mathbb{R}^{p \times p}$$
 | Ind 3 | 3 | 2 | 1 |
 | Ind 4 | 4 | 3 | 2 |
 
-$g = (2{,}5 ; 2{,}5 ; 2{,}5)$, $X_c = \begin{pmatrix} -1{,}5 & -0{,}5 & 0{,}5 \\ -0{,}5 & 0{,}5 & 1{,}5 \\ 0{,}5 & -0{,}5 & -1{,}5 \\ 1{,}5 & 0{,}5 & -0{,}5 \end{pmatrix}$ et $I_T = \frac{11}{4} =$ **2,75**. Le cours pose $\Sigma = \frac{1}{4} X_c^T X_c$ sans finir le calcul.
+$g = (2{,}5 ; 2{,}5 ; 2{,}5)$, $X_c = \begin{pmatrix} -1{,}5 & -0{,}5 & 0{,}5 \\ -0{,}5 & 0{,}5 & 1{,}5 \\ 0{,}5 & -0{,}5 & -1{,}5 \\ 1{,}5 & 0{,}5 & -0{,}5 \end{pmatrix}$ et $I_T = \frac{11}{4} =$ **2,75**.
 
-> [!tip]- Complément : la fin du calcul (vérifiée avec R)
-> $$\Sigma = \begin{pmatrix} 1{,}25 & 0{,}25 & -0{,}75 \\ 0{,}25 & 0{,}25 & 0{,}25 \\ -0{,}75 & 0{,}25 & 1{,}25 \end{pmatrix}$$
-> Valeurs propres : **2 ; 0,75 ; 0** (somme 2,75 = $I_T$). L'axe 1 porte $2 / 2{,}75 =$ **72,7 %** de l'inertie, l'axe 2 **27,3 %**, l'axe 3 rien : les 4 points sont dans un **plan** (on a toujours $x_1 + x_3 = 4$, soit $X_3 = 4 - X_1$).
+$$\Sigma = \frac{1}{4} X_c^T X_c = \begin{pmatrix} 1{,}25 & 0{,}25 & -0{,}75 \\ 0{,}25 & 0{,}25 & 0{,}25 \\ -0{,}75 & 0{,}25 & 1{,}25 \end{pmatrix}$$
 
-### Exercice d'application, étape par étape (pages 13 à 15)
+| Axe | Valeur propre | Vecteur propre normalisé | Variance expliquée |
+|---|---|---|---|
+| 1 | $\lambda_1 = 2$ | $\hat{u}_1 = \frac{1}{\sqrt{2}}(1, 0, -1)^T$ | **72,73 %** |
+| 2 | $\lambda_2 = 0{,}75$ | $\hat{u}_2 = \frac{1}{\sqrt{3}}(1, 1, 1)^T$ | **27,27 %** |
+| 3 | $\lambda_3 = 0$ | $\hat{u}_3 = \frac{1}{\sqrt{6}}(1, -2, 1)^T$ | 0 % |
+
+Vérification : $2 + 0{,}75 + 0 = 2{,}75 = I_T$. *Complément : $\lambda_3 = 0$ veut dire que les 4 points sont dans un **plan**.*
+
+### Exercice d'application, étape par étape (pages 16 à 19)
 
 $X = \begin{pmatrix} 1 & 2 \\ 2 & 3 \\ 3 & 4 \end{pmatrix}$, $N = 3$ observations, $p = 2$ variables.
 
@@ -314,6 +414,23 @@ $X = \begin{pmatrix} 1 & 2 \\ 2 & 3 \\ 3 & 4 \end{pmatrix}$, $N = 3$ observation
 9. **Variance expliquée** : $\sum \lambda_i = \frac{4}{3} + 0 = I_T$ ✓. Axe 1 : $\frac{\lambda_1}{\sum \lambda_i} \times 100 =$ **100 %** ; axe 2 : **0 %**. $u_1$ est l'axe principal.
 
 **Interprétation** : les trois points sont **alignés** sur la droite $x_2 = x_1 + 1$. Les deux variables sont **parfaitement et positivement corrélées** ; une seule dimension suffit à décrire le nuage.
+
+### Le cercle des corrélations (pages 18 et 19)
+
+Chaque **variable** est représentée par une **flèche**. Ses coordonnées sont ses corrélations avec les axes :
+
+$$\text{corr}(X_j, \text{axe } k) = \frac{\sqrt{\lambda_k}\; \hat{u}_{jk}}{\sigma_j}$$
+
+Ici $\lambda_1 = \frac{4}{3}$, $\hat{u}_{11} = \hat{u}_{21} = \frac{1}{\sqrt{2}}$ et $\sigma_1 = \sigma_2 = \sqrt{\frac{2}{3}}$, donc $\text{corr}(X_1, \text{axe 1}) = \text{corr}(X_2, \text{axe 1}) = \frac{\sqrt{4/3} \times 1/\sqrt{2}}{\sqrt{2/3}} =$ **1**. Les deux flèches sont **confondues**, sur l'axe 1, et touchent le cercle.
+
+| Ce qu'on voit | Ce qu'on en conclut |
+|---|---|
+| flèche qui touche presque le cercle | variable **bien représentée** par les deux axes |
+| deux flèches proches | corrélation **positive** |
+| flèches perpendiculaires | **pas** de corrélation linéaire |
+| flèches opposées | corrélation **négative** |
+
+*Le tableau de lecture est un complément ; il vaut pour des flèches proches du cercle.*
 
 ![[r-nuage-centrage.png]]
 
@@ -361,7 +478,7 @@ cov(X)                                    # attention : R divise par N - 1
 
 # Chapitre III : l'ACP normée
 
-*Pages 16 à 18.* Quand les variables n'ont pas la même unité ou la même dispersion, on les **réduit** (divise par l'écart-type) avant l'ACP : chaque variable compte alors autant. L'ACP se fait sur la **matrice des corrélations**.
+*Pages 20 à 23.* Quand les variables n'ont pas la même unité ou la même dispersion, on les **réduit** (divise par l'écart-type) avant l'ACP : chaque variable compte alors autant. L'ACP se fait sur la **matrice des corrélations**.
 
 ```mermaid
 flowchart LR
@@ -369,16 +486,16 @@ flowchart LR
     E2 --> E3["E3 Corrélations<br/>R = Zᵀ Z / N"]
     E3 --> E4["E4 Valeurs propres<br/>det(R − λI) = 0"]
     E4 --> E5["E5 Vecteurs propres<br/>(R − λI) u = 0"]
-    E5 --> E6["E6 Normaliser<br/>U = [u₂ | u₃ | u₁]"]
+    E5 --> E6["E6 Normaliser<br/>U = [û₁ | û₂ | û₃]"]
     E6 --> E7["E7 Composantes<br/>Y = Z · U"]
+    E7 --> E8["E8 Variance<br/>expliquée"]
+    E8 --> E9["E9 Cercle des<br/>corrélations"]
+    E9 --> E10["E10 Interpréter"]
 ```
 
-## 12. E1 et E2 : tableau, centrage et réduction
+## 13. E1 et E2 : tableau, centrage et réduction
 
 $$X = \begin{pmatrix} 2 & 4 & 1 \\ 4 & 2 & 3 \\ 6 & 6 & 5 \end{pmatrix} \qquad N = 3 \text{ individus},\ p = 3 \text{ variables}$$
-
-> [!remarque] Le tableau E1 indique 6, le calcul utilise 5
-> Le tableau de la page 16 donne **6** pour l'individu 3 sur $X_3$ (et la matrice de départ aussi), mais la moyenne $\bar{x}_3 = \frac{1 + 3 + 5}{3} = 3$ et la matrice centrée utilisent **5**. Tout le reste du cours est calculé avec **$X_3 = (1, 3, 5)$** ; c'est cette valeur qu'il faut garder. (Avec 6, on aurait $\bar{x}_3 = 3{,}33$, d'autres corrélations et d'autres valeurs propres.)
 
 **Moyennes** : $\bar{x}_1 = 4$, $\bar{x}_2 = 4$, $\bar{x}_3 = 3$, donc $g = (4, 4, 3)$ et
 
@@ -394,7 +511,7 @@ $$Z = \frac{\sqrt{6}}{4} X_c = \begin{pmatrix} -\frac{\sqrt{6}}{2} & 0 & -\frac{
 
 Chaque colonne de $Z$ a une moyenne 0 et une variance 1.
 
-## 13. E3 : la matrice des corrélations
+## 14. E3 : la matrice des corrélations
 
 $$R = \frac{1}{N} Z^T Z = \frac{1}{3} \left(\frac{\sqrt{6}}{2}\right)^2 \begin{pmatrix} 2 & 1 & 2 \\ 1 & 2 & 1 \\ 2 & 1 & 2 \end{pmatrix} = \frac{1}{2} \begin{pmatrix} 2 & 1 & 2 \\ 1 & 2 & 1 \\ 2 & 1 & 2 \end{pmatrix} = \begin{pmatrix} 1 & 0{,}5 & 1 \\ 0{,}5 & 1 & 0{,}5 \\ 1 & 0{,}5 & 1 \end{pmatrix}$$
 
@@ -402,10 +519,10 @@ $$R = \frac{1}{N} Z^T Z = \frac{1}{3} \left(\frac{\sqrt{6}}{2}\right)^2 \begin{p
 - $r(X_1, X_3) = 1$ : $X_1$ et $X_3$ varient **exactement ensemble** ($X_3 = X_1 - 1$ ici).
 - $r(X_1, X_2) = r(X_2, X_3) = 0{,}5$ : corrélation positive moyenne.
 
-> [!remarque] Étiquette E3 absente, et « indépendants »
-> Les étapes passent de E2 à E4 : la matrice $R$ ci-dessus est l'étape **E3**. Le cours note aussi « si c'est 0, les variables sont indépendantes linéairement ». Plus précisément : une corrélation nulle signifie **aucune relation linéaire** (variables **non corrélées**) ; des variables peuvent être liées autrement (par exemple $y = x^2$) avec une corrélation nulle.
+> [!important] Une corrélation nulle
+> Elle veut dire que les deux variables ne sont **pas corrélées linéairement**. Elles peuvent rester liées autrement, par exemple par $y = x^2$ (page 21).
 
-## 14. E4 : les valeurs propres
+## 15. E4 : les valeurs propres
 
 On résout $\det(R - \lambda I_3) = 0$ :
 
@@ -415,49 +532,61 @@ $$= -\lambda\left[(1 - \lambda)(2 - \lambda) - \frac{1}{2}\right] = -\lambda\lef
 
 $$\lambda = 0 \qquad \lambda = \frac{3 + \sqrt{3}}{2} \approx 2{,}366 \qquad \lambda = \frac{3 - \sqrt{3}}{2} \approx 0{,}634$$
 
-Dans l'ordre décroissant : $\lambda_2 \approx 2{,}366 > \lambda_3 \approx 0{,}634 > \lambda_1 = 0$ (le cours garde la numérotation de la résolution).
-
-> [!remarque] Les opérations sur le déterminant (page 17)
-> Le cours écrit « $C_1 \leftarrow C_1 - C_2$ » puis « $L_3 \leftarrow L_1 - L_2$ ». Les matrices obtenues correspondent en fait à **$C_1 \leftarrow C_1 - C_3$** (la 1re colonne devient $(-\lambda, 0, \lambda)$) puis **$L_3 \leftarrow L_3 + L_1$** (la 3e ligne devient $(0, 1, 2 - \lambda)$). Les valeurs propres trouvées sont justes.
+On les range dans l'ordre décroissant : $\lambda_1 = \frac{3 + \sqrt{3}}{2} \approx 2{,}366$, $\lambda_2 = \frac{3 - \sqrt{3}}{2} \approx 0{,}634$, $\lambda_3 = 0$. En R : `eigen()`.
 
 > [!tip] Vérification rapide
-> La **somme des valeurs propres = trace de $R$ = $p$** : $0 + 2{,}366 + 0{,}634 = 3$ ✓. En ACP normée, l'inertie totale vaut toujours $p$ (chaque variable réduite apporte une variance de 1).
+> La **somme des valeurs propres = trace de $R$ = $p$** : $2{,}366 + 0{,}634 + 0 = 3$ ✓. En ACP normée, l'inertie totale vaut toujours $p$ (chaque variable réduite apporte une variance de 1).
 
-## 15. E5 et E6 : vecteurs propres et normalisation
+## 16. E5 et E6 : vecteurs propres et normalisation
 
 On résout $(R - \lambda I) u = 0$ pour chaque valeur propre.
 
-- **$\lambda_1 = 0$** : $x + \frac{1}{2}y + z = 0$ et $\frac{1}{2}x + y + \frac{1}{2}z = 0$ donnent $y = 0$, $x = -z$ → $u_1 = (1, 0, -1)^T$.
-- **$\lambda_2 = \frac{3 + \sqrt{3}}{2}$** : $u_2 = \left(\frac{1 + \sqrt{3}}{2}, 1, \frac{1 + \sqrt{3}}{2}\right)^T$.
-- **$\lambda_3 = \frac{3 - \sqrt{3}}{2}$** : $u_3 = \left(\frac{1 - \sqrt{3}}{2}, \mathbf{1}, \frac{1 - \sqrt{3}}{2}\right)^T$.
+- **$\lambda_3 = 0$** : $x + \frac{1}{2}y + z = 0$ et $\frac{1}{2}x + y + \frac{1}{2}z = 0$ donnent $y = 0$, $z = -x$ → $u_3 = (1, 0, -1)^T$.
+- **$\lambda_1$ et $\lambda_2$** : la 1re et la 3e ligne donnent $z = x$, la 2e donne $x = (\lambda - 1)\,y$. On choisit $y = 1$ :
+  $u_1 = \left(\frac{1 + \sqrt{3}}{2}, 1, \frac{1 + \sqrt{3}}{2}\right)^T$ et $u_2 = \left(\frac{1 - \sqrt{3}}{2}, 1, \frac{1 - \sqrt{3}}{2}\right)^T$.
 
-> [!remarque] Deux erreurs de recopie (page 18)
-> 1. Le cours écrit $u_3 = \left(\frac{1 - \sqrt{3}}{2}, \mathbf{0}, \frac{1 - \sqrt{3}}{2}\right)$. Avec un 0 au milieu, $R u_3 \neq \lambda_3 u_3$ (vérifié avec R). La bonne composante est **1** ; c'est d'ailleurs ce que donne la matrice $U$ normalisée (0,888 au milieu).
-> 2. En E6, le cours écrit $\hat{u}_2 = (0{,}628 ; 0{,}460 ; \mathbf{-0{,}325})$ : la 3e composante est **0,628** (le vecteur est symétrique, comme la 1re colonne de $U$).
+> [!tip] Vérifier un vecteur propre
+> On calcule $R u$ : on doit retrouver $\lambda u$. Un seul chiffre mal recopié et l'égalité tombe.
 
-**Normalisation** $\hat{u}_k = u_k / \lVert u_k \rVert$ et rangement **par valeur propre décroissante** :
+**Normalisation** $\hat{u}_k = u_k / \lVert u_k \rVert$, avec $\lVert u_1 \rVert \approx 2{,}175$, $\lVert u_2 \rVert \approx 1{,}126$ et $\lVert u_3 \rVert = \sqrt{2}$ :
 
-$$U = [\hat{u}_2 \mid \hat{u}_3 \mid \hat{u}_1] = \begin{pmatrix} 0{,}628 & -0{,}325 & 0{,}707 \\ 0{,}460 & 0{,}888 & 0 \\ 0{,}628 & -0{,}325 & -0{,}707 \end{pmatrix}$$
+$$U = [\hat{u}_1 \mid \hat{u}_2 \mid \hat{u}_3] = \begin{pmatrix} 0{,}628 & -0{,}325 & 0{,}707 \\ 0{,}460 & 0{,}888 & 0 \\ 0{,}628 & -0{,}325 & -0{,}707 \end{pmatrix}$$
 
-## 16. E7 : composantes principales et interprétation
+## 17. E7 à E10 : composantes, variance expliquée, cercle, interprétation
 
-*Le cours s'arrête à la formule $Y = Z \cdot U$. Complément : le calcul, vérifié avec R.*
+*Page 23. Calculs vérifiés avec R.*
+
+**E7, les composantes principales** :
 
 $$Y = Z U \approx \begin{pmatrix} -1{,}538 & 0{,}796 & 0 \\ -0{,}563 & -1{,}088 & 0 \\ 2{,}101 & 0{,}291 & 0 \end{pmatrix}$$
 
+**E8, la variance expliquée** ($\lambda_k / p$) :
+
 | Axe | Valeur propre | Variance expliquée | Cumul |
 |---|---|---|---|
-| 1 | 2,366 | $2{,}366 / 3 =$ **78,9 %** | 78,9 % |
-| 2 | 0,634 | **21,1 %** | 100 % |
+| 1 | 2,366 | $2{,}366 / 3 =$ **78,87 %** | 78,87 % |
+| 2 | 0,634 | **21,13 %** | 100 % |
 | 3 | 0 | 0 % | 100 % |
 
-- **Deux axes suffisent** à tout représenter : la 3e colonne de $Y$ est nulle (car $X_1$ et $X_3$ sont redondantes).
-- **Axe 1** : coefficients tous positifs (0,628 ; 0,460 ; 0,628) → un **effet de taille** : l'individu 3, grand sur toutes les variables, est à droite (+2,10) ; l'individu 1 à gauche.
-- **Axe 2** : oppose $X_2$ (0,888) à $X_1$ et $X_3$ (−0,325) → l'individu 2 (fort en $X_2$ relativement… mais ici plus faible partout) se distingue de l'individu 1.
+On garde **deux axes** : le plan qu'ils forment contient toute l'information (la 3e colonne de $Y$ est nulle).
+
+**E9, le cercle des corrélations.** Les données sont réduites, donc $\sigma_j = 1$ et la formule devient $\text{corr}(X_j, \text{axe } k) = \sqrt{\lambda_k}\; \hat{u}_{jk}$ :
+
+| Variable | Axe 1 | Axe 2 |
+|---|---|---|
+| $X_1$ | 0,966 | −0,259 |
+| $X_2$ | 0,707 | 0,707 |
+| $X_3$ | 0,966 | −0,259 |
+
+**E10, l'interprétation** :
+
+- **Axe 1** : les trois variables ont des corrélations **positives** avec lui (effet de taille). Il oppose l'individu 3, qui a les plus grandes valeurs, aux individus 1 et 2.
+- **Axe 2** : il **oppose** $X_2$ à $X_1$ et $X_3$. L'individu 2, qui a la plus petite valeur de $X_2$, est tout en bas.
+- $X_1$ et $X_3$ ont une corrélation de **1** : leurs flèches sont **confondues**, elles donnent la même information.
 
 ![[r-acp.png]]
 
-*Complément : l'éboulis des valeurs propres, le plan des individus et le cercle des corrélations (corrélation d'une variable avec une composante = $u_{jk}\sqrt{\lambda_k}$). Les flèches de $X_1$ et $X_3$ sont confondues : corrélation 1.*
+*Les trois figures avec R : l'éboulis des valeurs propres, le plan des individus et le cercle des corrélations.*
 
 ### En R
 
@@ -465,7 +594,7 @@ $$Y = Z U \approx \begin{pmatrix} -1{,}538 & 0{,}796 & 0 \\ -0{,}563 & -1{,}088 
 # acp.R — chapitre III : ACP normée sur le tableau 3 x 3
 X <- matrix(c(2, 4, 6,
               4, 2, 6,
-              1, 3, 5), ncol = 3)        # colonne X3 = (1, 3, 5), voir la remarque
+              1, 3, 5), ncol = 3)        # colonne X3 = (1, 3, 5)
 N <- nrow(X)
 Xc <- scale(X, scale = FALSE)             # centrage
 sigma <- sqrt(colMeans(Xc^2))             # écarts-types du cours (divisés par N)
@@ -506,6 +635,8 @@ Cumulative Proportion  0.788680 1.0000000 1.000000e+00
 |---|---|---|
 | Centre de gravité | $g = \frac{1}{N} X^T \mathbf{1}_N$ | `colMeans(X)` |
 | Centrage | $X_c = X - \mathbf{1}_N g^T$ | `scale(X, scale = FALSE)` |
+| Corrélation de deux variables | $r = \text{cov}(X, Y) / (\sigma_x \sigma_y)$ | `cor(x, y)` |
+| Droite de régression | $a = \text{cov}(X, Y) / V(X)$, $b = \bar{y} - a \bar{x}$ | `lm(y ~ x)` |
 | Inertie totale | $I_T = \frac{1}{N} \text{tr}(X_c^T X_c)$ | `sum(Xc^2) / N` |
 | Covariance (ACP simple) | $\Sigma = \frac{1}{N} X_c^T X_c$ | `t(Xc) %*% Xc / N` (`cov()` divise par $N - 1$) |
 | Réduction (ACP normée) | $Z = X_c D_\sigma^{-1}$ | `sweep(Xc, 2, sigma, "/")` |
@@ -513,6 +644,7 @@ Cumulative Proportion  0.788680 1.0000000 1.000000e+00
 | Axes et inertie par axe | $R u = \lambda u$, $\sum \lambda = I_T$ | `eigen(R)` |
 | Composantes principales | $Y = Z U$ | `Z %*% U` ou `prcomp(X, scale. = TRUE)$x` |
 | Variance expliquée | $\lambda_k / \sum \lambda$ | `summary(prcomp(...))` |
+| Cercle des corrélations | $\sqrt{\lambda_k}\; \hat{u}_{jk} / \sigma_j$ | `cor(X, Y)` |
 
 ## À retenir
 
@@ -520,8 +652,10 @@ Cumulative Proportion  0.788680 1.0000000 1.000000e+00
 - **Moyennes** : arithmétique (valeurs additives, même poids), pondérée (coefficients), géométrique (taux qui s'enchaînent), harmonique (vitesses sur une même distance). **H ≤ G ≤ A**.
 - La **moyenne** est sensible aux valeurs extrêmes ; le **mode** et la **médiane** beaucoup moins. Le mode s'applique aussi aux variables qualitatives.
 - **Médiane** : $x_{(N+1)/2}$ si $N$ impair, moyenne des deux valeurs centrales si $N$ pair. **Quartiles** : position $\lceil N/4 \rceil$ et $\lceil 3N/4 \rceil$. **IQ = Q3 − Q1** contient 50 % des données ; **étendue = max − min**.
+- **Variance** = moyenne des carrés moins carré de la moyenne ; **écart-type** $= \sqrt{V}$ ; $\beta_1 > 0$ : étalée à droite.
+- **Covariance** : son signe donne le sens. **Corrélation** $r = \text{cov} / (\sigma_x \sigma_y)$, entre −1 et 1 : elle donne la force. **Régression** : $a = \text{cov} / V(X)$, $b = \bar{y} - a\bar{x}$, et la droite passe par **G**.
 - **Nuage** $X \in \mathbb{R}^{N \times p}$ (lignes = individus, colonnes = variables, poids $1/N$). **G** = vecteur des moyennes. **Inertie** = dispersion autour de G = somme des variances ; le centrage ne la change pas.
-- **ACP** : diagonaliser $\Sigma$ (ou $R$ en ACP normée). **Vecteurs propres = axes**, **valeurs propres = inertie de chaque axe**, $\sum \lambda_k = I_T$ ($= p$ en ACP normée). **Composantes** $Y = X_c U$ (ou $Z U$). **Variance expliquée** = $\lambda_k / \sum \lambda$.
+- **ACP** : diagonaliser $\Sigma$ (ou $R$ en ACP normée). **Vecteurs propres = axes**, **valeurs propres = inertie de chaque axe**, $\sum \lambda_k = I_T$ ($= p$ en ACP normée). **Composantes** $Y = X_c U$ (ou $Z U$). **Variance expliquée** = $\lambda_k / \sum \lambda$. **Cercle** : flèches proches = variables corrélées.
 - En R, `var`, `sd` et `cov` divisent par **$N - 1$** ; le cours divise par **$N$**.
 
 ## Questions de révision
@@ -529,7 +663,7 @@ Cumulative Proportion  0.788680 1.0000000 1.000000e+00
 1. « Mention » (A.B, B, T.B) et « nombre d'enfants » : quel est le type de chaque variable ?
 2. Un placement fait +10 %, +20 %, −10 %. Quel est le rendement annuel moyen ? Pourquoi pas la moyenne arithmétique ?
 3. Un trajet : 100 km à 60 km/h puis 100 km à 120 km/h. Vitesse moyenne ? Quelle moyenne utiliser ?
-4. Salaires 1 000 à 1 400 DT (pas de 100) puis on ajoute 10 000 DT. Nouvelle moyenne et nouvelle médiane ? Quelle erreur contient le cours ?
+4. Salaires 1 000 à 1 400 DT (pas de 100) puis on ajoute 10 000 DT. Nouvelle moyenne et nouvelle médiane ? Laquelle résiste ?
 5. Donner le mode de 20, 25, 20, 30, 25 et de 8, 10, 12, 14.
 6. Vérifier avec les deux conditions que 4 n'est pas la médiane de 1, 2, 3, 4, 5.
 7. Calculer Q1, Q3 et IQ pour 10, 1, 8, 14, 10, 13, 10, 14, 1.
@@ -537,14 +671,17 @@ Cumulative Proportion  0.788680 1.0000000 1.000000e+00
 9. Pourquoi l'inertie ne change-t-elle pas quand on centre le nuage ?
 10. Pour l'exercice d'application, donner les valeurs propres, les axes et la variance expliquée. Interpréter.
 11. Dans l'ACP normée, pourquoi la somme des valeurs propres vaut-elle 3 ?
-12. Quelle erreur contient $u_3$ dans le cours, et comment la détecter ?
+12. Comment vérifier que $u_2 = \left(\frac{1 - \sqrt{3}}{2}, 1, \frac{1 - \sqrt{3}}{2}\right)$ est bien un vecteur propre de $R$ ?
 13. Pourquoi `cov(X)` ne donne-t-il pas la même matrice que le calcul du cours ?
+14. Heures de révision 2, 4, 6, 8, 10 et nombre de fautes 17, 15, 12, 9, 7. Calculer la covariance, $r$, la droite de régression, et prédire les fautes après 7 heures.
+15. Le coefficient d'asymétrie d'une série de salaires vaut 1,8. Que dire de sa forme ?
+16. Sur un cercle des corrélations, que veulent dire deux flèches confondues ? deux flèches perpendiculaires ?
 
 > [!question]- Réponses
 > 1. Mention : **qualitative ordinale** (des mots qui s'ordonnent). Nombre d'enfants : **quantitative discrète** (valeurs isolées).
 > 2. Moyenne **géométrique** des facteurs : $\sqrt[3]{1{,}1 \times 1{,}2 \times 0{,}9} \approx 1{,}0591$, soit **+5,91 % par an**. Les taux se **multiplient**, ils ne s'additionnent pas ; la moyenne arithmétique (+6,67 %) surestime.
 > 3. Moyenne **harmonique** : $\frac{2}{1/60 + 1/120} = 80$ km/h (200 km en 2,5 h).
-> 4. Moyenne $16\,000 / 6 \approx$ **2 666,67 DT** (le cours écrit 2 833,33, c'est faux) ; médiane $(1\,200 + 1\,300)/2 =$ **1 250 DT**.
+> 4. Moyenne $16\,000 / 6 \approx$ **2 666,67 DT** ; médiane $(1\,200 + 1\,300)/2 =$ **1 250 DT**. La **médiane** résiste à la valeur extrême.
 > 5. 20, 25, 20, 30, 25 : **bimodale** (20 et 25). 8, 10, 12, 14 : **pas de mode**.
 > 6. $\#\{x_i \leq 4\}/5 = 4/5 \geq 1/2$ ✓ mais $\#\{x_i \geq 4\}/5 = 2/5 < 1/2$ ✗ : la 2e condition échoue.
 > 7. Série ordonnée 1, 1, 8, 10, 10, 10, 13, 14, 14. $\lceil 9/4 \rceil = 3$ → **Q1 = 8** ; $\lceil 27/4 \rceil = 7$ → **Q3 = 13** ; **IQ = 5**.
@@ -552,5 +689,8 @@ Cumulative Proportion  0.788680 1.0000000 1.000000e+00
 > 9. L'inertie mesure les distances **au centre de gravité**. Centrer translate tous les points **et** G du même vecteur : les distances restent les mêmes.
 > 10. $\lambda_1 = 4/3$, $\lambda_2 = 0$ ; axes $u_1 = (1, 1)/\sqrt{2}$ et $u_2 = (1, -1)/\sqrt{2}$ ; variance expliquée **100 %** et **0 %**. Les points sont alignés : $x_1$ et $x_2$ sont parfaitement corrélées positivement, un seul axe suffit.
 > 11. La somme des valeurs propres est la **trace de R**, qui vaut $1 + 1 + 1 = 3$ : chaque variable réduite a une variance de 1, donc l'inertie totale vaut $p = 3$.
-> 12. La composante du milieu est écrite **0** au lieu de **1**. On le détecte en calculant $R u_3$ : avec 0, le résultat n'est pas proportionnel à $u_3$ ; avec 1, on obtient bien $0{,}634\, u_3$.
+> 12. On calcule $R u_2$ et on doit retrouver $\lambda_2 u_2 \approx 0{,}634\, u_2$. Pour la 2e ligne : $\frac{1}{2}x + y + \frac{1}{2}z = x + 1 = \frac{3 - \sqrt{3}}{2} = \lambda_2 \times 1$, c'est juste.
 > 13. `cov()` divise par $N - 1$ (estimateur sans biais) alors que le cours divise par $N$. Il faut multiplier par $(N - 1)/N$ pour retrouver le cours.
+> 14. $\bar{x} = 6$, $\bar{y} = 12$, $V(X) = 8$, $V(Y) = \frac{25 + 9 + 0 + 9 + 25}{5} = 13{,}6$. $\text{cov} = \frac{-20 - 6 + 0 - 6 - 20}{5} =$ **−10,4** ; $r = \frac{-10{,}4}{\sqrt{8 \times 13{,}6}} \approx$ **−0,997** : négative et très forte. $a = -10{,}4 / 8 = -1{,}3$, $b = 12 + 1{,}3 \times 6 = 19{,}8$, donc $\hat{Y} = -1{,}3\,X + 19{,}8$. Après 7 heures : **10,7** fautes.
+> 15. $\beta_1 > 0$ : elle est étalée vers la **droite**, quelques salaires très grands tirent la moyenne vers le haut.
+> 16. Confondues : corrélation de **1**, les variables donnent la même information. Perpendiculaires : **pas de corrélation linéaire** (si les flèches sont proches du cercle).

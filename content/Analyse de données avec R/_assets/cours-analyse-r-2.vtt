@@ -255,785 +255,971 @@ Après, c’est 1 250.
 04:30.140 --> 04:31.028
 Elle a à peine bougé.
 
-04:31.528 --> 04:37.115
-Une remarque sur le support : il écrit 2 833 dinars pour cette moyenne.
-
-04:37.375 --> 04:43.704
-C’est une erreur de calcul, puisque 16 000 divisé par 6 donne bien 2 667.
-
-04:45.050 --> 04:46.925
+04:32.383 --> 04:34.258
 Le mode, c’est la modalité la plus fréquente.
 
-04:47.185 --> 04:51.042
+04:34.518 --> 04:38.375
 Dans cette série, 12 apparaît trois fois : le mode est 12.
 
-04:51.542 --> 04:56.428
+04:38.875 --> 04:43.762
 Ici, 20 et 25 apparaissent deux fois chacun : la série est bimodale.
 
-04:56.688 --> 05:00.792
+04:44.022 --> 04:48.125
 Et si toutes les valeurs apparaissent une seule fois, il n’y a pas de mode.
 
-05:01.292 --> 05:05.903
+04:48.625 --> 04:53.236
 Son avantage : c’est le seul qui fonctionne aussi avec des mots, donc avec une
 
-05:05.903 --> 05:07.144
+04:53.236 --> 04:54.478
 variable qualitative.
 
-05:07.644 --> 05:08.632
+04:54.978 --> 04:55.965
 Passons à la médiane.
 
-05:08.892 --> 05:11.361
+04:56.225 --> 04:58.694
 Avant tout calcul, on range la série dans l’ordre.
 
-05:11.621 --> 05:12.820
+04:58.954 --> 05:00.154
 C’est l’oubli le plus fréquent.
 
-05:13.320 --> 05:18.613
+05:00.654 --> 05:05.946
 Si le nombre de valeurs est impair, on prend celle du milieu, au rang N plus 1,
 
-05:18.613 --> 05:19.483
+05:05.946 --> 05:06.817
 divisé par 2.
 
-05:19.743 --> 05:25.879
+05:07.077 --> 05:13.212
 S’il est pair, on fait la moyenne des deux valeurs centrales : 12 plus 14, divisé
 
-05:25.879 --> 05:27.091
+05:13.212 --> 05:14.424
 par 2, égale 13.
 
-05:28.450 --> 05:31.962
+05:15.783 --> 05:19.296
 Les quartiles coupent la série en quatre parties de 25 %.
 
-05:32.222 --> 05:33.624
+05:19.556 --> 05:20.957
 Faisons l’exercice du cours.
 
-05:34.124 --> 05:35.925
+05:21.457 --> 05:23.259
 Neuf valeurs, qu’on commence par ranger.
 
-05:36.185 --> 05:42.557
+05:23.519 --> 05:29.890
 Pour le premier quartile, on calcule N sur 4 : 9 divisé par 4, soit 2,25.
 
-05:42.817 --> 05:46.068
+05:30.150 --> 05:33.402
 On arrondit toujours au rang supérieur : le rang 3.
 
-05:46.328 --> 05:48.775
+05:33.662 --> 05:36.109
 La troisième valeur est 8, donc Q1 vaut 8.
 
-05:49.275 --> 05:49.991
+05:36.609 --> 05:37.324
 Pourquoi au-dessus ?
 
-05:50.251 --> 05:56.418
+05:37.584 --> 05:43.752
 Parce que deux valeurs sur neuf ne couvrent que 22 % des données : il en faut au
 
-05:56.418 --> 05:57.112
+05:43.752 --> 05:44.446
 moins 25.
 
-05:57.612 --> 05:59.390
+05:44.946 --> 05:46.724
 La médiane est au rang 5 : c’est 10.
 
-05:59.650 --> 06:07.299
+05:46.984 --> 05:54.633
 Pour le troisième quartile, 3 N sur 4 donne 6,75, donc le rang 7 : Q3 vaut 13.
 
-06:07.799 --> 06:10.667
+05:55.133 --> 05:58.000
 L’écart interquartile, c’est Q3 moins Q1, donc 5.
 
-06:10.927 --> 06:13.803
+05:58.260 --> 06:01.136
 Il mesure la largeur de la moitié centrale des données.
 
-06:14.063 --> 06:18.994
+06:01.396 --> 06:06.328
 L’étendue, elle, c’est le maximum moins le minimum : 14 moins 1, soit 13.
 
-06:20.350 --> 06:24.436
+06:07.683 --> 06:11.769
 Tous ces nombres se dessinent en une seule figure : la boîte à moustaches.
 
-06:24.696 --> 06:26.275
+06:12.029 --> 06:13.609
 Construisons-la sur notre série.
 
-06:26.775 --> 06:29.851
+06:14.109 --> 06:17.184
 La boîte va de Q1, donc 8, jusqu’à Q3, donc 13.
 
-06:30.111 --> 06:32.144
+06:17.444 --> 06:19.478
 Elle contient la moitié centrale des données.
 
-06:32.404 --> 06:34.973
+06:19.738 --> 06:22.306
 Le trait épais à l’intérieur, c’est la médiane : 10.
 
-06:35.233 --> 06:38.989
+06:22.566 --> 06:26.323
 Et les moustaches vont jusqu’au minimum, 1, et au maximum, 14.
 
-06:39.489 --> 06:40.385
+06:26.823 --> 06:27.718
 Comment l’interpréter ?
 
-06:40.645 --> 06:44.764
+06:27.978 --> 06:32.097
 Ici la moustache de gauche est très longue : quelques petites valeurs s’étalent
 
-06:44.764 --> 06:45.494
+06:32.097 --> 06:32.827
 loin du reste.
 
-06:45.754 --> 06:47.433
+06:33.087 --> 06:34.766
 Et le milieu, lui, est plutôt groupé.
 
-06:47.933 --> 06:53.258
+06:35.266 --> 06:40.591
 À l’examen, on compare souvent deux boîtes : la plus large correspond au groupe le
 
-06:53.258 --> 06:56.634
+06:40.591 --> 06:43.968
 plus dispersé, même si les médianes sont identiques.
 
-06:57.983 --> 06:58.350
+06:45.317 --> 06:45.683
 À vous.
 
-06:58.610 --> 07:03.556
+06:45.943 --> 06:50.890
 Un étudiant va à la fac à 40 kilomètres à l’heure, et revient par la même route à
 
-07:03.556 --> 07:03.739
+06:50.890 --> 06:51.073
 60.
 
-07:03.999 --> 07:05.164
+06:51.333 --> 06:52.497
 Quelle est sa vitesse moyenne ?
 
-07:10.814 --> 07:12.087
+06:58.147 --> 06:59.421
 Réponse B : 48.
 
-07:12.347 --> 07:15.022
+06:59.681 --> 07:02.356
 Même distance et des vitesses, c’est la moyenne harmonique.
 
-07:15.282 --> 07:16.962
+07:02.616 --> 07:04.295
 La réponse 50 était le piège.
 
-07:18.567 --> 07:19.344
+07:05.900 --> 07:06.678
 Deuxième partie.
 
-07:19.604 --> 07:21.354
+07:06.938 --> 07:08.687
 Jusqu’ici, on avait une seule variable.
 
-07:21.614 --> 07:26.256
+07:08.947 --> 07:13.589
 En réalité, chaque individu en a plusieurs : on obtient un nuage de points.
 
-07:27.517 --> 07:29.660
+07:14.850 --> 07:16.993
 On range les données dans une matrice X.
 
-07:29.920 --> 07:31.451
+07:17.253 --> 07:18.784
 Les N lignes sont les individus.
 
-07:31.711 --> 07:33.285
+07:19.044 --> 07:20.618
 Les p colonnes sont les variables.
 
-07:33.785 --> 07:37.401
+07:21.118 --> 07:24.734
 Prenons l’exemple du cours : trois individus, deux variables.
 
-07:37.661 --> 07:42.315
+07:24.994 --> 07:29.648
 L’individu 1 a pour valeurs 1 et 2 : c’est le point de coordonnées 1, 2.
 
-07:42.575 --> 07:44.255
+07:29.908 --> 07:31.588
 L’individu 2, le point 2, 3.
 
-07:44.515 --> 07:46.439
+07:31.848 --> 07:33.773
 Et l’individu 3, le point 3, 4.
 
-07:46.939 --> 07:48.534
+07:34.273 --> 07:35.868
 Chaque individu est devenu un point.
 
-07:48.794 --> 07:50.996
+07:36.128 --> 07:38.329
 Avec trois variables, on serait dans l’espace.
 
-07:51.256 --> 07:55.778
+07:38.589 --> 07:43.112
 Avec dix, on ne peut plus dessiner, mais les calculs restent exactement les mêmes.
 
-07:56.278 --> 07:58.739
+07:43.612 --> 07:46.072
 Tous les points ont le même poids : 1 sur N.
 
-08:00.083 --> 08:01.454
+07:47.417 --> 07:48.787
 Où se trouve le milieu du nuage ?
 
-08:01.714 --> 08:04.030
+07:49.047 --> 07:51.363
 On calcule simplement la moyenne de chaque colonne.
 
-08:04.530 --> 08:09.180
+07:51.863 --> 07:56.514
 Première variable : 1 plus 2 plus 3, divisé par 3, égale 2.
 
-08:09.440 --> 08:14.272
+07:56.774 --> 08:01.605
 Deuxième variable : 2 plus 3 plus 4, divisé par 3, égale 3.
 
-08:14.532 --> 08:17.336
+08:01.865 --> 08:04.670
 Le centre de gravité G est donc le point 2, 3.
 
-08:17.836 --> 08:20.675
+08:05.170 --> 08:08.008
 Ensuite, on centre le nuage : on enlève G à chaque ligne.
 
-08:20.935 --> 08:24.337
+08:08.268 --> 08:11.671
 Géométriquement, tout le nuage glisse, et G arrive à l’origine.
 
-08:24.837 --> 08:29.223
+08:12.171 --> 08:16.556
 La matrice centrée, notée X c, est la base de tous les calculs suivants.
 
-08:29.483 --> 08:33.288
+08:16.816 --> 08:20.621
 Vérification rapide : la somme de chaque colonne doit faire zéro.
 
-08:34.650 --> 08:39.096
+08:21.983 --> 08:25.929
+Restons un instant sur une seule variable, parce que la suite en a besoin.
+
+08:26.189 --> 08:30.733
+La variance mesure la dispersion autour de la moyenne : c’est la moyenne des
+
+08:30.733 --> 08:31.989
+écarts, mis au carré.
+
+08:32.489 --> 08:36.408
+Avec la série 8, 10, 12, 14, 16, la moyenne vaut 12.
+
+08:36.668 --> 08:40.081
+Les écarts au carré donnent 16, 4, 0, 4 et 16.
+
+08:40.341 --> 08:41.350
+Leur somme fait 40.
+
+08:41.610 --> 08:43.580
+Divisée par 5, la variance vaut 8.
+
+08:44.080 --> 08:49.015
+À la main, la deuxième formule est plus rapide : la moyenne des carrés, moins le
+
+08:49.015 --> 08:50.249
+carré de la moyenne.
+
+08:50.509 --> 08:53.381
+152 moins 144, égale 8.
+
+08:53.881 --> 08:58.446
+L’écart-type est la racine de la variance, environ 2,83.
+
+08:58.706 --> 09:01.414
+Son intérêt : il est dans la même unité que les données.
+
+09:01.914 --> 09:04.213
+Enfin, le coefficient d’asymétrie donne la forme.
+
+09:04.473 --> 09:06.740
+S’il est nul, la distribution est symétrique.
+
+09:07.000 --> 09:11.093
+Positif, elle s’étale vers la droite, à cause de quelques valeurs très grandes.
+
+09:11.353 --> 09:13.043
+Négatif, elle s’étale vers la gauche.
+
+09:14.383 --> 09:17.891
+Maintenant, deux variables observées sur les mêmes individus.
+
+09:18.151 --> 09:21.457
+Par exemple, les heures de révision et la note de cinq étudiants.
+
+09:21.717 --> 09:23.886
+Quand l’une augmente, est-ce que l’autre augmente aussi ?
+
+09:24.386 --> 09:28.887
+On commence par les moyennes : 3 heures de révision, et 12 de moyenne.
+
+09:29.147 --> 09:32.030
+Le centre de gravité G est donc le point 3, 12.
+
+09:32.530 --> 09:36.801
+La covariance multiplie, pour chaque étudiant, l’écart en heures par l’écart en
+
+09:36.801 --> 09:38.531
+note, puis elle fait la moyenne.
+
+09:38.791 --> 09:39.841
+La somme vaut 22.
+
+09:40.101 --> 09:43.051
+Divisée par 5, la covariance vaut 4,4.
+
+09:43.551 --> 09:44.712
+Son signe donne le sens.
+
+09:44.972 --> 09:47.399
+Positive : les deux varient dans le même sens.
+
+09:47.659 --> 09:49.115
+Négative : en sens opposés.
+
+09:49.375 --> 09:50.769
+Nulle : pas de relation linéaire.
+
+09:51.269 --> 09:56.173
+Pour mesurer la force du lien, on divise par les deux écarts-types : c’est le
+
+09:56.173 --> 09:57.892
+coefficient de corrélation.
+
+09:58.152 --> 10:00.906
+On trouve environ 0,98.
+
+10:01.406 --> 10:02.898
+Il est toujours entre moins 1 et 1.
+
+10:03.158 --> 10:07.421
+Plus il est proche de 1 ou de moins 1, plus la relation linéaire est forte.
+
+10:08.783 --> 10:12.412
+Si le lien est fort, on peut prédire une variable à partir de l’autre.
+
+10:12.672 --> 10:17.567
+On cherche la droite Y égale a X plus b, celle qui passe au plus près des points.
+
+10:18.067 --> 10:26.037
+La pente, c’est la covariance divisée par la variance de X : 4,4 sur 2, donc 2,2.
+
+10:26.297 --> 10:33.030
+L’ordonnée à l’origine, c’est la moyenne de Y, moins la pente fois la moyenne de X
+
+10:33.030 --> 10:35.083
+: 12 moins 6,6, donc 5,4.
+
+10:35.583 --> 10:38.202
+La droite passe toujours par le centre de gravité G.
+
+10:38.462 --> 10:40.033
+C’est une vérification immédiate.
+
+10:40.533 --> 10:41.393
+Et la prédiction ?
+
+10:41.653 --> 10:48.398
+Pour 4 heures et demie de révision, on calcule 2,2 fois 4,5, plus 5,4.
+
+10:48.658 --> 10:50.573
+On estime la note à 15,3.
+
+10:51.073 --> 10:56.227
+On range tout cela dans la matrice de covariance : les variances sur la diagonale,
+
+10:56.227 --> 10:57.673
+la covariance ailleurs.
+
+10:57.933 --> 10:59.489
+C’est elle qu’on retrouvera dans l’ACP.
+
+11:00.850 --> 11:05.338
+La covariance de X et Y vaut moins 6, et la variance de X vaut 4.
+
+11:05.598 --> 11:07.489
+Quelle est la pente de la droite de régression ?
+
+11:13.139 --> 11:14.814
+Réponse B : moins 1,5.
+
+11:15.074 --> 11:17.420
+On divise la covariance par la variance de X.
+
+11:17.680 --> 11:20.325
+Et la pente a toujours le même signe que la covariance.
+
+11:21.683 --> 11:26.129
 L’inertie répond à une question simple : est-ce que les points sont proches de G,
 
-08:39.096 --> 08:39.974
+11:26.129 --> 11:27.007
 ou très étalés ?
 
-08:40.474 --> 08:44.715
+11:27.507 --> 11:31.749
 On mesure la distance de chaque point à G, on la met au carré, et on fait la
 
-08:44.715 --> 08:45.162
+11:31.749 --> 11:32.195
 moyenne.
 
-08:45.422 --> 08:45.928
+11:32.455 --> 11:32.962
 C’est tout.
 
-08:46.428 --> 08:50.319
+11:33.462 --> 11:37.352
 Sur notre exemple : le premier point centré est moins 1, moins 1.
 
-08:50.579 --> 08:53.227
+11:37.612 --> 11:40.260
 Sa distance au carré vaut 1 plus 1, donc 2.
 
-08:53.487 --> 08:54.902
+11:40.520 --> 11:41.935
 Le deuxième est sur G : zéro.
 
-08:55.162 --> 08:56.501
+11:42.195 --> 11:43.535
 Le troisième, encore 2.
 
-08:56.761 --> 09:00.948
+11:43.795 --> 11:47.982
 Total : 4, divisé par 3, soit environ 1,33.
 
-09:01.448 --> 09:06.251
+11:48.482 --> 11:53.284
 En notation matricielle, c’est la trace de X c transposée X c, divisée par N.
 
-09:06.511 --> 09:08.785
+11:53.544 --> 11:55.819
 La trace, c’est juste la somme de la diagonale.
 
-09:09.285 --> 09:14.026
+11:56.319 --> 12:01.059
 Et voici le lien important : l’inertie totale est la somme des variances de toutes
 
-09:14.026 --> 09:14.835
+12:01.059 --> 12:01.868
 les variables.
 
-09:15.335 --> 09:17.975
+12:02.368 --> 12:05.008
 Question classique : est-ce que centrer change l’inertie ?
 
-09:18.235 --> 09:18.505
+12:05.268 --> 12:05.538
 Non.
 
-09:18.765 --> 09:22.949
+12:05.798 --> 12:09.983
 On déplace le nuage et son centre ensemble : les distances restent les mêmes.
 
-09:24.283 --> 09:25.676
+12:11.317 --> 12:12.709
 On centre un nuage de points.
 
-09:25.936 --> 09:27.254
+12:12.969 --> 12:14.287
 Que devient son inertie totale ?
 
-09:32.904 --> 09:34.149
+12:19.937 --> 12:21.182
 Réponse B, elle ne change pas.
 
-09:34.409 --> 09:37.437
+12:21.442 --> 12:24.470
 Ne confondez pas : c’est G qui devient nul, pas l’inertie.
 
-09:39.033 --> 09:43.411
+12:26.067 --> 12:30.445
 Troisième partie, la plus importante pour l’examen : l’ACP, l’analyse en
 
-09:43.411 --> 09:44.871
+12:30.445 --> 12:31.904
 composantes principales.
 
-09:46.117 --> 09:47.935
+12:33.150 --> 12:34.969
 Imaginez que vous photographiez un vélo.
 
-09:48.195 --> 09:50.287
+12:35.229 --> 12:37.320
 De profil, on reconnaît tout de suite le vélo.
 
-09:50.547 --> 09:51.720
+12:37.580 --> 12:38.753
 De face, on ne voit qu’un trait.
 
-09:51.980 --> 09:55.513
+12:39.013 --> 12:42.546
 C’est le même objet, mais un seul des deux angles garde l’information.
 
-09:56.013 --> 09:57.882
+12:43.046 --> 12:44.915
 L’ACP fait la même chose avec un nuage.
 
-09:58.142 --> 10:01.195
+12:45.175 --> 12:48.228
 On cherche un axe, et on projette tous les points dessus.
 
-10:01.455 --> 10:06.332
+12:48.488 --> 12:53.365
 Avec cet axe-là, les points projetés sont serrés : on ne distingue plus personne.
 
-10:06.832 --> 10:10.396
+12:53.865 --> 12:57.429
 Faisons tourner l’axe, et regardons la variance des points projetés.
 
-10:10.656 --> 10:11.315
+12:57.689 --> 12:58.349
 Elle augmente.
 
-10:11.575 --> 10:15.642
+12:58.609 --> 13:02.676
 Voilà la meilleure direction : celle où les points sont le plus étalés.
 
-10:16.142 --> 10:17.562
+13:03.176 --> 13:04.595
 C’est le premier axe principal.
 
-10:17.822 --> 10:22.345
+13:04.855 --> 13:09.379
 Le deuxième axe est perpendiculaire au premier, et il prend le maximum de ce qui
 
-10:22.345 --> 10:22.685
+13:09.379 --> 13:09.718
 reste.
 
-10:23.185 --> 10:27.430
+13:10.218 --> 13:14.463
 En mathématiques, ces directions sont les vecteurs propres de la matrice de
 
-10:27.430 --> 10:28.052
+13:14.463 --> 13:15.086
 covariance.
 
-10:28.312 --> 10:31.806
+13:15.346 --> 13:18.839
 Et chaque valeur propre donne la quantité d’inertie portée par son axe.
 
-10:33.150 --> 10:35.175
+13:20.183 --> 13:22.209
 On reprend nos trois points, déjà centrés.
 
-10:35.435 --> 10:40.882
+13:22.469 --> 13:27.915
 Étape un, la matrice de covariance : X c transposée, fois X c, divisée par N.
 
-10:41.142 --> 10:42.334
+13:28.175 --> 13:29.367
 On trouve deux tiers partout.
 
-10:42.834 --> 10:44.349
+13:29.867 --> 13:31.382
 Étape deux, les valeurs propres.
 
-10:44.609 --> 10:48.090
+13:31.642 --> 13:35.123
 On résout : déterminant de sigma moins lambda I, égale zéro.
 
-10:48.350 --> 10:52.964
+13:35.383 --> 13:39.997
 Pour une matrice deux fois deux, c’est le produit de la diagonale, moins le produit
 
-10:52.964 --> 10:54.131
+13:39.997 --> 13:41.164
 de l’autre diagonale.
 
-10:54.631 --> 10:58.886
+13:41.664 --> 13:45.920
 Cela donne deux tiers moins lambda, au carré, égale deux tiers au carré.
 
-10:59.146 --> 11:02.304
+13:46.180 --> 13:49.338
 Donc lambda 1 vaut quatre tiers, et lambda 2 vaut zéro.
 
-11:02.804 --> 11:07.578
+13:49.838 --> 13:54.611
 Vérification immédiate : la somme des valeurs propres doit redonner l’inertie
 
-11:07.578 --> 11:08.012
+13:54.611 --> 13:55.045
 totale.
 
-11:08.272 --> 11:10.576
+13:55.305 --> 13:57.610
 Quatre tiers plus zéro, égale quatre tiers.
 
-11:10.836 --> 11:11.259
+13:57.870 --> 13:58.292
 C’est bon.
 
-11:11.759 --> 11:17.087
+13:58.792 --> 14:04.121
 Et la variance expliquée par le premier axe : quatre tiers, divisé par quatre
 
-11:17.087 --> 11:18.333
+14:04.121 --> 14:05.366
 tiers, donc 100 %.
 
-11:18.593 --> 11:19.534
+14:05.626 --> 14:06.567
 Un seul axe suffit.
 
-11:19.794 --> 11:22.749
+14:06.827 --> 14:09.782
 C’est normal : nos trois points sont parfaitement alignés.
 
-11:24.083 --> 11:27.822
+14:11.117 --> 14:14.856
 Étape trois : pour chaque valeur propre, on cherche sa direction.
 
-11:28.082 --> 11:30.218
+14:15.116 --> 14:17.251
 Avec lambda 1, l’équation donne y égale x.
 
-11:30.478 --> 11:31.785
+14:17.511 --> 14:18.818
 Le vecteur 1, 1 convient.
 
-11:32.045 --> 11:36.656
+14:19.078 --> 14:23.689
 Avec lambda 2, elle donne x plus y égale zéro : le vecteur 1, moins 1.
 
-11:37.156 --> 11:38.504
+14:24.189 --> 14:25.538
 Étape quatre : on normalise.
 
-11:38.764 --> 11:43.999
+14:25.798 --> 14:31.032
 Le vecteur 1, 1 a pour longueur racine de 2, donc on le divise par racine de 2.
 
-11:44.259 --> 11:45.649
+14:31.292 --> 14:32.682
 Maintenant, il a une longueur de 1.
 
-11:46.149 --> 11:50.502
+14:33.182 --> 14:37.535
 Les deux axes sont perpendiculaires : leur produit scalaire est nul.
 
-11:50.762 --> 11:53.150
+14:37.795 --> 14:40.184
 C’est une bonne vérification à écrire sur la copie.
 
-11:53.650 --> 11:55.839
+14:40.684 --> 14:42.873
 Dernière étape : les nouvelles coordonnées.
 
-11:56.099 --> 11:57.965
+14:43.133 --> 14:44.998
 On calcule Y égale X c fois U.
 
-11:58.225 --> 12:01.097
+14:45.258 --> 14:48.130
 Première colonne : la position de chaque point sur l’axe 1.
 
-12:01.357 --> 12:05.875
+14:48.390 --> 14:52.909
 Deuxième colonne : que des zéros, puisque l’axe 2 ne porte aucune information.
 
-12:07.217 --> 12:09.945
+14:54.250 --> 14:56.979
 Dans la vraie vie, les variables n’ont pas la même unité.
 
-12:10.205 --> 12:13.244
+14:57.239 --> 15:00.277
 Imaginez un salaire, en dinars, et un âge, en années.
 
-12:13.504 --> 12:16.801
+15:00.537 --> 15:03.834
 Le salaire varie de plusieurs milliers, l’âge de quelques dizaines.
 
-12:17.301 --> 12:21.929
+15:04.334 --> 15:08.962
 Sans précaution, l’ACP ne verra que le salaire, simplement parce que ses nombres
 
-12:21.929 --> 12:22.912
+15:08.962 --> 15:09.946
 sont plus grands.
 
-12:23.412 --> 12:28.047
+15:10.446 --> 15:15.080
 La solution : après avoir centré, on divise chaque colonne par son écart-type.
 
-12:28.307 --> 12:29.079
+15:15.340 --> 15:16.113
 On dit qu’on réduit.
 
-12:29.339 --> 12:34.157
+15:16.373 --> 15:21.190
 Chaque variable a alors une moyenne de 0 et une variance de 1 : elles comptent
 
-12:34.157 --> 12:35.021
+15:21.190 --> 15:22.054
 toutes autant.
 
-12:35.521 --> 12:40.122
+15:22.554 --> 15:27.155
 La matrice de covariance devient alors la matrice des corrélations, notée R.
 
-12:40.382 --> 12:42.374
+15:27.415 --> 15:29.407
 C’est l’ACP normée, celle du chapitre trois.
 
-12:43.717 --> 12:45.874
+15:30.750 --> 15:32.907
 Faisons maintenant l’exercice complet du cours.
 
-12:46.134 --> 12:47.769
+15:33.167 --> 15:34.802
 Trois individus, trois variables.
 
-12:48.029 --> 12:49.774
+15:35.062 --> 15:36.807
 C’est exactement ce format qui peut tomber.
 
-12:50.274 --> 12:51.353
-Étape un : le tableau.
+15:37.307 --> 15:42.100
+Étape un : le tableau, avec les individus en lignes et les variables en colonnes.
 
-12:51.613 --> 12:56.747
-Attention, le support affiche un 6 en bas à droite, mais tout son calcul utilise 5.
-
-12:57.007 --> 12:57.690
-Gardez 5.
-
-12:58.190 --> 12:59.376
+15:42.600 --> 15:43.785
 Étape deux, on centre.
 
-12:59.636 --> 13:01.414
+15:44.045 --> 15:45.823
 Les moyennes sont 4, 4 et 3.
 
-13:01.674 --> 13:03.363
+15:46.083 --> 15:47.772
 On les soustrait, colonne par colonne.
 
-13:03.863 --> 13:09.673
+15:48.272 --> 15:54.082
 Puis la variance de la première colonne : 4 plus 0 plus 4, divisé par 3, soit huit
 
-13:09.673 --> 13:10.098
+15:54.082 --> 15:54.507
 tiers.
 
-13:10.358 --> 13:14.284
+15:54.767 --> 15:58.693
 L’écart-type est la racine : environ 1,633.
 
-13:14.544 --> 13:16.442
+15:58.953 --> 16:00.851
 Ici, il est le même pour les trois colonnes.
 
-13:16.942 --> 13:22.663
+16:01.351 --> 16:07.072
 On divise : 2 sur 1,633 donne 1,225.
 
-13:22.923 --> 13:24.752
+16:07.332 --> 16:09.162
 Voilà la matrice centrée réduite, Z.
 
-13:26.117 --> 13:30.612
+16:10.517 --> 16:15.012
 Étape trois : R égale Z transposée, fois Z, divisée par N.
 
-13:30.872 --> 13:31.969
+16:15.272 --> 16:16.369
 On obtient cette matrice.
 
-13:32.469 --> 13:33.695
+16:16.869 --> 16:18.095
 Avant de continuer, on la lit.
 
-13:33.955 --> 13:38.730
+16:18.355 --> 16:23.130
 La diagonale ne contient que des 1 : une variable est parfaitement corrélée avec
 
-13:38.730 --> 13:39.327
+16:23.130 --> 16:23.727
 elle-même.
 
-13:39.587 --> 13:42.010
+16:23.987 --> 16:26.410
 Si vous trouvez autre chose, il y a une erreur.
 
-13:42.510 --> 13:44.989
+16:26.910 --> 16:29.389
 La corrélation entre X1 et X3 vaut 1.
 
-13:45.249 --> 13:50.520
+16:29.649 --> 16:34.920
 Ces deux variables racontent exactement la même chose : en effet, X3, c’est X1
 
-13:50.520 --> 13:51.061
+16:34.920 --> 16:35.461
 moins 1.
 
-13:51.321 --> 13:52.498
+16:35.721 --> 16:36.898
 L’une des deux est inutile.
 
-13:52.998 --> 13:57.096
+16:37.398 --> 16:41.496
 Entre X1 et X2, 0,5 : un lien positif, mais moyen.
 
-13:57.596 --> 13:58.666
+16:41.996 --> 16:43.066
 Et si on trouvait zéro ?
 
-13:58.926 --> 14:00.163
+16:43.326 --> 16:44.563
 Aucune relation linéaire.
 
-14:00.423 --> 14:04.923
+16:44.823 --> 16:49.323
 Attention à la nuance : cela ne veut pas dire que les variables sont indépendantes.
 
-14:05.183 --> 14:08.658
+16:49.583 --> 16:53.058
 Elles peuvent être liées autrement, par une parabole par exemple.
 
-14:10.017 --> 14:13.518
+16:54.417 --> 16:57.918
 Étape quatre : le déterminant de R moins lambda I doit être nul.
 
-14:14.018 --> 14:18.277
+16:58.418 --> 17:02.677
 Avec une matrice trois fois trois, l’astuce est de faire apparaître des zéros.
 
-14:18.537 --> 14:22.113
+17:02.937 --> 17:06.513
 On remplace la colonne 1 par la colonne 1 moins la colonne 3.
 
-14:22.373 --> 14:25.146
+17:06.773 --> 17:09.546
 Puis la ligne 3 par la ligne 3 plus la ligne 1.
 
-14:25.646 --> 14:28.031
+17:10.046 --> 17:12.431
 On développe, et on factorise par moins lambda.
 
-14:28.291 --> 14:33.721
+17:12.691 --> 17:18.121
 Il reste un polynôme du second degré : lambda carré, moins 3 lambda, plus 1,5.
 
-14:34.221 --> 14:36.287
+17:18.621 --> 17:20.687
 La première solution est lambda égale zéro.
 
-14:36.547 --> 14:44.045
+17:20.947 --> 17:28.445
 Les deux autres viennent du discriminant : 2,366 et 0,634.
 
-14:44.545 --> 14:49.753
+17:28.945 --> 17:34.153
 La vérification qui sauve des points : leur somme doit faire 3, le nombre de
 
-14:49.753 --> 14:50.439
+17:34.153 --> 17:34.839
 variables.
 
-14:50.699 --> 14:56.403
+17:35.099 --> 17:40.803
 2,366 plus 0,634, égale 3.
 
-14:56.663 --> 14:57.133
+17:41.063 --> 17:41.533
 Parfait.
 
-14:57.633 --> 15:06.176
+17:42.033 --> 17:50.576
 La part de chaque axe : 2,366 divisé par 3, soit 78,9 %.
 
-15:06.436 --> 15:08.955
+17:50.836 --> 17:53.355
 Et 21,1 % pour le deuxième.
 
-15:09.215 --> 15:11.277
+17:53.615 --> 17:55.677
 Deux axes suffisent donc pour tout garder.
 
-15:12.617 --> 15:14.230
+17:57.017 --> 17:58.630
 Étape cinq, les vecteurs propres.
 
-15:14.490 --> 15:19.728
+17:58.890 --> 18:04.128
 Étape six, on les normalise, et on les range par valeur propre décroissante : c’est
 
-15:19.728 --> 15:20.548
+18:04.128 --> 18:04.948
 la matrice U.
 
-15:20.808 --> 15:24.010
+18:05.208 --> 18:08.410
 Étape sept, les coordonnées : Y égale Z fois U.
 
-15:24.510 --> 15:27.921
-Dans le support, le vecteur u3 contient un zéro au milieu.
+18:08.910 --> 18:10.406
+Comment vérifier un vecteur propre ?
 
-15:28.181 --> 15:29.960
-C’est une erreur de recopie : il faut un 1.
+18:10.666 --> 18:15.096
+On multiplie R par ce vecteur, et on doit retrouver lambda fois ce vecteur.
 
-15:30.220 --> 15:35.092
-Pour le détecter, on multiplie R par le vecteur, et on doit retrouver lambda fois
-
-15:35.092 --> 15:35.753
-ce vecteur.
-
-15:36.253 --> 15:39.249
+18:15.596 --> 18:18.591
 Plaçons les trois individus sur les deux premiers axes.
 
-15:39.509 --> 15:44.004
+18:18.851 --> 18:23.346
 Sur l’axe 1, tous les coefficients sont positifs : c’est un effet de taille.
 
-15:44.264 --> 15:46.797
+18:23.606 --> 18:26.140
 L’individu 3, grand partout, est loin à droite.
 
-15:47.057 --> 15:48.258
+18:26.400 --> 18:27.600
 L’individu 1 est à gauche.
 
-15:48.758 --> 15:55.957
+18:28.100 --> 18:35.300
 L’axe 2 oppose la variable X2, avec un coefficient de 0,888, aux deux autres, qui
 
-15:55.957 --> 15:57.291
+18:35.300 --> 18:36.633
 sont négatives.
 
-15:57.791 --> 16:01.737
+18:37.133 --> 18:41.080
 C’est ce genre de phrase qu’on attend quand l’énoncé demande : interpréter les
 
-16:01.737 --> 16:01.990
+18:41.080 --> 18:41.333
 axes.
 
-16:03.350 --> 16:04.509
+18:42.683 --> 18:45.922
+Il reste une figure à connaître : le cercle des corrélations.
+
+18:46.182 --> 18:49.646
+Cette fois, on ne place plus les individus, mais les variables.
+
+18:49.906 --> 18:51.286
+Chaque variable devient une flèche.
+
+18:51.786 --> 18:54.577
+Ses coordonnées sont ses corrélations avec les axes.
+
+18:54.837 --> 18:59.411
+En ACP normée, c’est la racine de lambda, fois la coordonnée du vecteur propre.
+
+18:59.911 --> 19:10.554
+Pour X1, sur l’axe 1 : racine de 2,366, fois 0,628, ce qui donne 0,966.
+
+19:10.814 --> 19:14.105
+Et sur l’axe 2, moins 0,259.
+
+19:14.365 --> 19:19.196
+X3 a exactement les mêmes coordonnées : les deux flèches sont confondues.
+
+19:19.456 --> 19:24.325
+X2, elle, arrive en 0,707 et 0,707.
+
+19:24.825 --> 19:25.536
+Comment le lire ?
+
+19:25.796 --> 19:29.616
+Une flèche qui touche presque le cercle : la variable est bien représentée.
+
+19:29.876 --> 19:33.930
+Deux flèches proches : les variables sont corrélées positivement.
+
+19:34.190 --> 19:36.610
+Perpendiculaires : elles ne sont pas corrélées.
+
+19:36.870 --> 19:39.000
+Opposées : la corrélation est négative.
+
+19:40.350 --> 19:41.509
 Une question très fréquente.
 
-16:04.769 --> 16:09.601
+19:41.769 --> 19:46.601
 On fait une ACP normée sur 5 variables, et la première valeur propre vaut 3.
 
-16:09.861 --> 16:12.079
+19:46.861 --> 19:49.079
 Quelle part de la variance est expliquée par l’axe 1 ?
 
-16:18.729 --> 16:20.272
+19:55.729 --> 19:57.272
 Réponse C, 60 %.
 
-16:20.532 --> 16:26.056
+19:57.532 --> 20:03.056
 En ACP normée, la somme des valeurs propres vaut toujours le nombre de variables :
 
-16:26.056 --> 16:26.190
+20:03.056 --> 20:03.190
 5.
 
-16:26.450 --> 16:29.193
+20:03.450 --> 20:06.193
 Et 3 divisé par 5, égale 60 %.
 
-16:30.800 --> 16:35.914
+20:07.800 --> 20:12.914
 Dernière partie : la même chose en R, et surtout, les endroits où R ne donne pas le
 
-16:35.914 --> 16:37.577
+20:12.914 --> 20:14.577
 même résultat que le cours.
 
-16:38.817 --> 16:41.986
+20:15.817 --> 20:18.986
 mean calcule la moyenne, et weighted mean la moyenne pondérée.
 
-16:42.246 --> 16:46.740
+20:19.246 --> 20:23.740
 Il n’existe pas de fonction pour la moyenne harmonique : on écrit l’inverse de la
 
-16:46.740 --> 16:47.905
+20:23.740 --> 20:24.905
 moyenne des inverses.
 
-16:48.405 --> 16:50.811
+20:25.405 --> 20:27.811
 median donne la médiane, et quantile les quartiles.
 
-16:51.071 --> 16:55.821
+20:28.071 --> 20:32.821
 Ajoutez type égale 1 pour appliquer exactement la règle du cours, parce que par
 
-16:55.821 --> 16:57.805
+20:32.821 --> 20:34.805
 défaut, R fait une interpolation.
 
-16:58.305 --> 16:59.911
+20:35.305 --> 20:36.911
 IQR donne l’écart interquartile.
 
-17:00.171 --> 17:04.314
+20:37.171 --> 20:41.314
 Pour l’étendue, attention : range renvoie le minimum et le maximum.
 
-17:04.574 --> 17:06.740
+20:41.574 --> 20:43.740
 Il faut encore faire la différence, avec diff.
 
-17:07.240 --> 17:11.582
+20:44.240 --> 20:48.582
 Et le piège préféré des enseignants : la fonction mode ne donne pas le mode !
 
-17:11.842 --> 17:13.888
+20:48.842 --> 20:50.888
 Elle renvoie le type de stockage : numeric.
 
-17:14.148 --> 17:16.807
+20:51.148 --> 20:53.807
 Pour le vrai mode, on compte les valeurs avec table.
 
-17:18.150 --> 17:22.241
+20:55.150 --> 20:59.241
 Toute l’ACP tient en une ligne : prcomp, avec scale égale TRUE.
 
-17:22.501 --> 17:23.954
+20:59.501 --> 21:00.954
 C’est ce scale qui la rend normée.
 
-17:24.214 --> 17:32.588
+21:01.214 --> 21:09.588
 summary affiche la proportion de variance : on retrouve 78,9 % et 21,1 %.
 
-17:33.088 --> 17:37.461
+21:10.088 --> 21:14.461
 Mais comparez avec votre calcul à la main, et vous verrez deux différences.
 
-17:37.721 --> 17:38.569
+21:14.721 --> 21:15.569
 Elles sont normales.
 
-17:39.069 --> 17:44.632
+21:16.069 --> 21:21.632
 La première : les fonctions var, sd et cov divisent par N moins 1, alors que le
 
-17:44.632 --> 17:45.969
+21:21.632 --> 21:22.969
 cours divise par N.
 
-17:46.229 --> 17:49.927
+21:23.229 --> 21:26.927
 Pour retrouver le cours, on multiplie par N moins 1, sur N.
 
-17:50.427 --> 17:54.990
+21:27.427 --> 21:31.990
 La seconde : R peut donner un vecteur propre avec tous les signes inversés.
 
-17:55.250 --> 17:56.148
+21:32.250 --> 21:33.148
 Ce n’est pas une erreur.
 
-17:56.408 --> 17:59.719
+21:33.408 --> 21:36.719
 Un axe n’a pas de sens : moins u et u décrivent la même droite.
 
-18:01.083 --> 18:01.899
+21:38.083 --> 21:38.899
 On récapitule.
 
-18:02.159 --> 18:04.564
+21:39.159 --> 21:41.564
 Le type d’une variable se lit sur ses modalités.
 
-18:04.824 --> 18:08.230
+21:41.824 --> 21:45.230
 Moyenne harmonique pour les vitesses, géométrique pour les taux.
 
-18:08.490 --> 18:10.629
+21:45.490 --> 21:47.629
 La médiane résiste aux valeurs extrêmes.
 
-18:10.889 --> 18:13.505
+21:47.889 --> 21:50.505
 Rang des quartiles : toujours arrondi au-dessus.
 
-18:14.005 --> 18:15.519
+21:51.005 --> 21:55.677
+Pour deux variables, le signe de la covariance donne le sens, et la corrélation
+
+21:55.677 --> 21:57.037
+donne la force du lien.
+
+21:57.537 --> 21:59.051
 G, c’est la moyenne de chaque colonne.
 
-18:15.779 --> 18:19.089
+21:59.311 --> 22:02.621
 L’inertie, c’est la somme des variances, et centrer ne la change pas.
 
-18:19.589 --> 18:24.797
+22:03.121 --> 22:08.329
 Pour l’ACP normée : centrer, réduire, corrélations, valeurs propres, vecteurs
 
-18:24.797 --> 18:27.030
+22:08.329 --> 22:10.562
 propres, normaliser, coordonnées.
 
-18:27.290 --> 18:28.602
+22:10.822 --> 22:12.134
 Vecteur propre : la direction.
 
-18:28.862 --> 18:30.433
+22:12.394 --> 22:13.965
 Valeur propre : l’inertie de l’axe.
 
-18:30.693 --> 18:31.609
+22:14.225 --> 22:15.141
 Et leur somme fait p.
 
-18:32.109 --> 18:37.461
+22:15.641 --> 22:20.993
 Enfin, trois vérifications à écrire sur la copie : la somme des colonnes centrées
 
-18:37.461 --> 18:42.484
+22:20.993 --> 22:26.015
 est nulle, la diagonale de R vaut 1, et la somme des valeurs propres vaut p.
 
-18:43.850 --> 18:48.163
+22:27.350 --> 22:31.663
 Dernier conseil : refaites l’exercice trois fois trois, seul, sans regarder.
 
-18:48.423 --> 18:56.269
+22:31.923 --> 22:39.769
 Si vous retrouvez 2,366 et 0,634, vous savez faire une ACP.
 
-18:56.769 --> 18:58.813
+22:40.269 --> 22:42.313
 Bonne révision, et bon courage pour l’examen.
