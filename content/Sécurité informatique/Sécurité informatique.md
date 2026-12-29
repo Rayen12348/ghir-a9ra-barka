@@ -13,6 +13,12 @@ ordre: 4
 
 Pour commencer : [[Vidéo - Sécurité informatique, tout le cours expliqué]] (19 min).
 
+## Le guide complet
+
+[[Sécurité informatique - Guide complet.pdf]] (54 pages) reprend tout le cours en mots simples, avec des croquis, des calculs refaits pas à pas et des astuces pour retenir : chapitre 1 (p. 5), cryptographie classique (p. 10), chiffrement symétrique et modes (p. 13), DES, 3DES et AES (p. 17), RSA, signature et certificats (p. 20). Puis une méthode pour chaque type de question (p. 27), **l'examen 2025-2026** (p. 30, correction p. 32), trois QCM de 20 questions (p. 35, corrigés p. 38), trois examens blancs (p. 41, corrigés p. 47) et une synthèse à relire la veille (p. 53).
+
+L'**examen blanc 3** (p. 45, corrigé p. 51) a la même forme que l'examen 2025-2026 ; rien ne garantit qu'elle sera reprise cette année. Les examens blancs sont des sujets d'entraînement, et les corrections sont les nôtres, pas des corrigés officiels. Le support sur le chiffrement asymétrique n'a pas été reçu : cette partie du guide s'appuie sur le TD 4 et sur l'examen. Les TP ne sont pas dans le guide.
+
 ## Plan du cours
 
 1. **Chapitre I — Notions de base de la sécurité informatique** : pourquoi la sécurité, prévention, détection et réaction, intrus, menace, vulnérabilité et attaque, les cinq services de X.800, attaques passives et actives, mécanismes, sécurité dans les couches, modèle de sécurité réseau, gestion du risque, politique de sécurité, exemples d'attaques (rançongiciels, phishing, DDoS, fuite de données)
