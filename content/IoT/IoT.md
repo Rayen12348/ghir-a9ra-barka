@@ -15,6 +15,12 @@ Pour commencer : [[Vidéo - IoT, tout le cours expliqué]] (32 min).
 
 Le cours complet est dans **Cours** ([[Cours - IoT, architecture, cloud et IA.pdf]]), sa fiche détaillée dans **Résumés** ([[Résumé - IoT]]). Les énoncés originaux des 12 TP sont dans [[Fascicule de TP - 12 laboratoires.pdf]], et chaque TP a sa version simplifiée, avec le code testé et les résultats attendus.
 
+## Le guide complet
+
+[[IoT - Guide complet.pdf]] (54 pages) reprend le cours en mots simples, avec des croquis et des astuces pour retenir, **du module 1 au module 6, partie AWS comprise** : fondamentaux (p. 5), réseaux (p. 9), MQTT (p. 13) et sa sécurité (p. 17), cloud et edge (p. 20), dispositif virtuel (p. 23), AWS (p. 27). Puis une méthode pour chaque type de question (p. 33), trois QCM de 20 questions (p. 35, corrigés p. 38), trois examens blancs (p. 41, corrigés p. 47) et une synthèse à relire la veille (p. 53).
+
+Les modules 7 à 13 et les TP ne sont pas dans le guide. Aucun ancien examen n'a été reçu : la forme de l'examen n'est donc pas connue. Les QCM, les examens blancs et leurs corrections sont les nôtres, pas des documents officiels.
+
 ## Plan du cours
 
 1. **Fondamentaux de l'IoT** : capteurs, actionneurs, dispositifs, de M2M à l'AIoT
