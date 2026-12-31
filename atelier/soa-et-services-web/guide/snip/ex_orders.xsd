@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema ⟪xmlns:xs:"|xmlns:xs="⟫http://www.w3.org/2001/XMLSchema">
+ <xs:⟦element⟧ name="Orders">
+  <xs:⟦complexType⟧>
+   <xs:⟦sequence⟧>
+    <xs:⟦element⟧ name="Order" type="OrderType" ⟦minOccurs⟧="0" ⟦maxOccurs⟧="unbounded"/>
+   </xs:⟦sequence⟧>
+  </xs:⟦complexType⟧>
+ </xs:⟦element⟧>
+ <xs:⟦complexType⟧ name="OrderType">
+  <xs:⟦sequence⟧>
+   <xs:⟦element⟧ name="OrderDate" type="xs:date"/>
+   <xs:⟦element⟧ name="Status" type="xs:string"/>
+   <xs:⟦element⟧ name="TotalAmount" type="xs:decimal"/>
+   <xs:⟦element⟧ name="Customer" type="CustomerType"/>
+   <xs:⟦element⟧ name="Items" type="ItemsType"/>
+  </xs:⟦sequence⟧>
+  <xs:attribute name="OrderID" type="xs:string"/>
+ </xs:⟦complexType⟧>
+ <xs:⟦complexType⟧ name="CustomerType">
+  <xs:⟦sequence⟧>
+   <xs:⟦element⟧ name="Name" type="xs:string"/>
+   <xs:⟦element⟧ name="Email" type="xs:string"/>
+   <xs:⟦element⟧ name="Phone" type="xs:string"/>
+  </xs:⟦sequence⟧>
+  <xs:attribute name="CustomerID" type="xs:string"/>
+ </xs:⟦complexType⟧>
+ <xs:⟦complexType⟧ name="ItemsType">
+  <xs:⟦sequence⟧>
+   <xs:⟦element⟧ name="Item" type="ItemType" ⟦minOccurs⟧="1" ⟦maxOccurs⟧="unbounded"/>
+  </xs:⟦sequence⟧>
+ </xs:⟦complexType⟧>
+ <xs:⟦complexType⟧ name="ItemType">
+  <xs:⟦sequence⟧>
+   <xs:⟦element⟧ name="ProductName" type="xs:string"/>
+   <xs:⟦element⟧ name="Quantity" type="xs:integer"/>
+   <xs:⟦element⟧ name="UnitPrice" type="xs:decimal"/>
+  </xs:⟦sequence⟧>
+ </xs:⟦complexType⟧>
+</xs:schema>

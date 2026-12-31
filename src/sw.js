@@ -27,9 +27,29 @@ self.addEventListener('install', (event) => {
         } catch { /* offline during install: it will be cached on first use */ }
       }));
     }
+    await keepAtelier(cache).catch(() => {});
     await self.skipWaiting();
   })());
 });
+
+// The atelier's subjects are kept once opened, and an update throws the previous copy
+// away: fetch again, for the new one, those this student already had.
+async function keepAtelier(cache) {
+  const v = PRECACHE.map((url) => /\?v=.+$/.exec(url)?.[0]).find(Boolean) ?? '';
+  const urls = new Set();
+  for (const name of await caches.keys()) {
+    if (!name.startsWith('cozy-shell-') || name === SHELL) continue;
+    for (const { url } of await (await caches.open(name)).keys()) {
+      const { origin, pathname, search } = new URL(url);
+      if (/\/(data|vendor)\/atelier\//.test(pathname)) urls.add(origin + pathname + (search && v));
+    }
+  }
+  for (const url of urls) {
+    if (await cache.match(url)) continue;
+    const res = await fetch(url, { cache: 'no-cache' });
+    if (res.ok) await cache.put(url, res);
+  }
+}
 
 self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {

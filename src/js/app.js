@@ -3,7 +3,7 @@ import { initTheme } from './themes.js';
 import { pomodoro } from './pomodoro.js';
 import { mountBar, setWorkspace, applyReading, closePopover, openSongs } from './bar.js';
 import { songs, mountDock } from './songs.js';
-import { mountSidebar, setActive } from './sidebar.js';
+import { mountSidebar, setActive, atelierLink } from './sidebar.js';
 import { initLauncher, openLauncher, toggleLauncher, launcherOpen } from './launcher.js';
 import { renderHome } from './views/home.js';
 import { renderMatiere } from './views/matiere.js';
@@ -15,8 +15,11 @@ import { renderContrib } from './views/contrib.js';
 import { collab, contribTitle } from './collab.js';
 import { closeQuickAdd } from './contribs.js';
 import { startNews } from './news.js';
+import { startAnnonce, atelierOpened } from './annonce.js';
 import { notFound } from './views/notfound.js';
 import { $, esc, go, store, isMobile } from './util.js';
+
+let atelier = null; // #/atelier/…, loaded the first time it is opened, kept while moving inside it
 
 const view = $('#view');
 const sidebar = $('#sidebar');
@@ -82,6 +85,9 @@ async function route() {
   }
   if (path === currentPath && !path.startsWith('/m/')) return;
 
+  if (path === '/atelier' || path.startsWith('/atelier/')) return openAtelier(path);
+  atelier = null;
+
   const moved = path.startsWith('/n/') && movedTo(decodeURIComponent(path.slice(3)));
   if (moved) return location.replace(`#/n/${moved}${qs ? `?${qs}` : ''}`);
 
@@ -120,6 +126,41 @@ async function route() {
   cleanup = typeof result === 'function' ? result : null;
   stagger(view);
   setTimeout(() => view.classList.remove('enter'), 1100);
+}
+
+// The atelier keeps its own pages: moving from one matière or one exercise to another
+// doesn't rebuild the site around it.
+async function openAtelier(path) {
+  const id = decodeURIComponent(path.split('/')[2] ?? '');
+  const matiere = matieres.has(id) ? id : null;
+  const crumb = (m, page) => {
+    pomodoro.setTitle(`${page}${m ? ` · ${matieres.get(m)?.name}` : ''} — ${vault.site.title}`);
+    setWorkspace(m, page);
+  };
+  currentPath = path;
+  pomodoro.context = () => matiere;
+  collab.here(matiere);
+  setActive(path);
+  if (atelier) return atelier.navigate(path);
+  cleanup?.();
+  cleanup = null;
+  delete view.scrollToHeading;
+  const mine = ++token;
+  view.className = 'view';
+  view.scrollTop = 0;
+  crumb(matiere, 'Atelier');
+  try {
+    const { mountAtelier } = await import('./atelier/main.js');
+    const a = await mountAtelier(view, { title: crumb, alive: () => mine === token });
+    if (!a) return;
+    atelierOpened();
+    atelier = a;
+    cleanup = () => { atelier = null; a.destroy(); };
+    await a.navigate(currentPath);
+  } catch (e) {
+    console.error(e);
+    if (mine === token) crashPage('L’atelier n’a pas pu s’ouvrir', navigator.onLine === false ? 'Il faut du réseau la première fois. Ensuite, il marche aussi hors ligne.' : e.message);
+  }
 }
 
 // Grid items come in one after the other (the delay is read by the CSS).
@@ -176,7 +217,7 @@ function shortcuts(e) {
     const m = vault.matieres[Number(digit[1]) - 1];
     if (m) {
       e.preventDefault();
-      go(`#/m/${m.id}`);
+      go(currentPath?.startsWith('/atelier') ? atelierLink(m.id) : `#/m/${m.id}`);
     }
     return;
   }
@@ -191,6 +232,7 @@ function shortcuts(e) {
     '/': () => openLauncher(),
     g: () => go('#/graph'),
     e: () => go('#/etude'),
+    a: () => go(atelierLink()),
     h: () => go('#/'),
     p: () => pomodoro.toggle(),
     m: () => (songs.current ? songs.toggle() : openSongs()),
@@ -242,6 +284,7 @@ async function boot() {
   route();
   collab.start();
   startNews();
+  startAnnonce();
   registerServiceWorker();
   window.__booted = true;
 }

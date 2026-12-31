@@ -1,0 +1,10 @@
+{
+  "titre": ⟪'La Vie d'ici'|"La Vie d'ici"⟫,
+  ⟪annee|"annee"⟫: 2024,
+  "note": ⟪4,5|4.5⟫,
+  "enSalle": ⟪True|true⟫,
+  "acteurs": [
+    {"nom": "Salma", "role": "Ines"}⟪|,⟫
+    {"nom": "Youssef", "role": "Ali"⟪,}|}⟫
+  ⟪}|]⟫
+}

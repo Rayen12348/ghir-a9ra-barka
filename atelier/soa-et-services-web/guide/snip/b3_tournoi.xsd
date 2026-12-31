@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:element name="tournoi">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="ville" type="xs:string"/>
+        <xs:element name="match" type="matchType" minOccurs="2" maxOccurs="unbounded"/>
+      </xs:sequence>
+      <xs:attribute name="annee" type="xs:gYear" use="required"/>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="matchType">
+    <xs:sequence>
+      <xs:element name="equipe" type="xs:string" minOccurs="2" maxOccurs="2"/>
+      <xs:choice>
+        <xs:element name="score" type="xs:string"/>
+        <xs:element name="reporte" type="xs:date"/>
+      </xs:choice>
+    </xs:sequence>
+  </xs:complexType>
+</xs:schema>

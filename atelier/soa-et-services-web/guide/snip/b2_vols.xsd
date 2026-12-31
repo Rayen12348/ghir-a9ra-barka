@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:⟦schema⟧ xmlns:⟦xs⟧="http://www.w3.org/2001/XMLSchema">
+ <xs:⟦element⟧ name="vols">
+  <xs:⟦complexType⟧>
+   <xs:⟦sequence⟧>
+    <xs:⟦element⟧ name="vol" type="volType" ⟦maxOccurs⟧="unbounded"/>
+   </xs:⟦sequence⟧>
+  </xs:⟦complexType⟧>
+ </xs:⟦element⟧>
+ <!-- Un état : seulement trois valeurs possibles -->
+ <xs:⟦simpleType⟧ name="etatType">
+  <xs:⟦restriction⟧ base="xs:string">
+   <xs:⟦enumeration⟧ value="prévu"/>
+   <xs:⟦enumeration⟧ value="retardé"/>
+   <xs:⟦enumeration⟧ value="annulé"/>
+  </xs:⟦restriction⟧>
+ </xs:⟦simpleType⟧>
+ <xs:⟦complexType⟧ name="volType">
+  <xs:⟦sequence⟧>
+   <xs:⟦element⟧ name="depart" type="escaleType"/>
+   <xs:⟦element⟧ name="arrivee" type="escaleType"/>
+   <xs:⟦element⟧ name="etat" type="⟦etatType⟧"/>
+   <xs:⟦element⟧ name="remarque" type="xs:string" ⟦minOccurs⟧="0"/>
+  </xs:⟦sequence⟧>
+  <xs:⟦attribute⟧ name="numero" type="xs:ID" ⟦use⟧="required"/>
+ </xs:⟦complexType⟧>
+ <!-- Un texte (la ville) avec un attribut (l'heure) -->
+ <xs:⟦complexType⟧ name="⟦escaleType⟧">
+  <xs:⟦simpleContent⟧>
+   <xs:⟦extension⟧ base="xs:string">
+    <xs:⟦attribute⟧ name="heure" type="xs:time" ⟦use⟧="required"/>
+   </xs:⟦extension⟧>
+  </xs:⟦simpleContent⟧>
+ </xs:⟦complexType⟧>
+</xs:⟦schema⟧>

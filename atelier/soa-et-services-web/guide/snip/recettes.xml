@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<recettes>
+  <recette id="R1" type="plat">
+    <nom>Couscous</nom>
+    <origine>Tunisie</origine>
+    <ingrédients>
+      <ingrédient quantité="500 g">semoule</ingrédient>
+      <ingrédient quantité="1 kg">légumes</ingrédient>
+    </ingrédients>
+    <instructions>
+      <étape numéro="1">Préparer la sauce</étape>
+      <étape numéro="2">Cuire la semoule à la vapeur</étape>
+    </instructions>
+    <temps_preparation>30 min</temps_preparation>
+    <temps_cuisson>1 h 30</temps_cuisson>
+  </recette>
+</recettes>

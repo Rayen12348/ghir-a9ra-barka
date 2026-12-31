@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:element name="classe">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="etudiant" type="etudiantType" maxOccurs="unbounded"/>
+      </xs:sequence>
+      <xs:attribute name="nom" type="xs:string" use="required"/>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:complexType name="etudiantType">
+    <xs:sequence>
+      <xs:element name="nom" type="xs:string"/>
+      <xs:element name="naissance" type="xs:date"/>
+      <xs:element name="tel" type="xs:string" minOccurs="0"/>
+      <xs:element name="note" type="noteType"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- un texte + un attribut -->
+  <xs:complexType name="noteType">
+    <xs:simpleContent>
+      <xs:extension base="xs:decimal">
+        <xs:attribute name="matiere" type="matiereType" use="required"/>
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+
+  <!-- une liste de valeurs permises -->
+  <xs:simpleType name="matiereType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="SOA"/>
+      <xs:enumeration value="DAR"/>
+    </xs:restriction>
+  </xs:simpleType>
+</xs:schema>

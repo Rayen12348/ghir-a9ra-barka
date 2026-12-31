@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<vols>
+  <vol numero="⟪512|TU512⟫">
+    <depart heure="⟪8h30|08:30:00⟫">Tunis</depart>
+    <arrivee heure="11:00:00">Paris</⟪Arrivee|arrivee⟫>
+    <etat>⟪en retard|retardé⟫</etat>
+    <remarque>arrivée ⟪< 1 h|&lt; 1 h⟫ après l'heure prévue</remarque>
+  </vol>
+  <vol numero="⟪TU512|TU720⟫">
+    <depart ⟪heure=09:15:00|heure="09:15:00"⟫>Monastir</depart>
+    ⟪<etat>prévu</etat>
+    <arrivee heure="11:40:00">Lyon</arrivee>|<arrivee heure="11:40:00">Lyon</arrivee>
+    <etat>prévu</etat>⟫
+  </vol>
+⟪</vols>
+<vols/>|</vols>⟫

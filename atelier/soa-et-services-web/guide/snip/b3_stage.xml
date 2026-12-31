@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<stages>
+  <stage ref="S1" niveau="licence">
+    <titre>Application web</titre>
+    <duree>4</duree>
+    <debut>2027-02-01</debut>
+    <competence>Java</competence>
+    <competence>SQL</competence>
+  </stage>
+  <stage ref="S2" niveau="master">
+    <titre>Analyse de données</titre>
+    <duree>6</duree>
+    <competence>Python</competence>
+  </stage>
+</stages>

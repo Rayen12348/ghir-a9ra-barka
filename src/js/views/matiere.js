@@ -48,6 +48,7 @@ export function renderMatiere(view, { params: [id], query }) {
         ${m.description ? `<p class="muted">${esc(m.description)}</p>` : ''}
       </div>
       <div class="m-head-side">
+        ${m.atelier ? `<a class="btn new-btn sm" href="#/atelier/${m.id}">${icon('target')} S’entraîner</a>` : ''}
         <div class="m-progress"><div class="progress"><span style="width:${list.length ? (done / list.length) * 100 : 0}%"></span></div><small>${done}/${list.length} vus${pomos ? ` · ${pomos} pomodoro${pomos > 1 ? 's' : ''}` : ''}</small></div>
         ${collab.enabled ? '<small class="m-live muted"></small>' : ''}
       </div>

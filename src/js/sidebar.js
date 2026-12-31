@@ -1,11 +1,29 @@
 import { vault, itemsOf, cssColor, matiereEmoji, progress } from './data.js';
 import { icon } from './icons.js';
 import { esc, store, relTime } from './util.js';
+import { newTag } from './annonce.js';
 
 let el;
 let activePath = '';
 const open = new Set(store.get('tree.open', []));
 const closedTypes = new Set(store.get('tree.closedTypes', []));
+
+const inAtelier = () => activePath === '/atelier' || activePath.startsWith('/atelier/');
+// Where "Atelier" leads: the same activity when already there, else the matière being read.
+export function atelierLink(id) {
+  const [, , here, tab] = activePath.split('/');
+  if (inAtelier()) return id ? `#/atelier/${id}${here && tab ? `/${tab}` : ''}` : '#/atelier';
+  const m = id ?? (/^\/m\//.test(activePath) ? here : vault.items.find((i) => `/n/${i.id}` === activePath)?.matiere);
+  return m && vault.matieres.some((x) => x.id === m && x.atelier) ? `#/atelier/${m}` : '#/atelier';
+}
+// The exercises of each matière, with how far the student is.
+function practice() {
+  const here = decodeURIComponent(activePath.split('/')[2] ?? '');
+  return vault.matieres.filter((m) => m.atelier).map((m) => {
+    const p = Math.round((store.get(`atelier.${m.id}`)?.maitrise ?? 0) * 100);
+    return `<a class="tree-at ${m.id === here ? 'on' : ''}" href="${atelierLink(m.id)}" style="--c:${cssColor(m.color)}"><span class="tree-emoji">${matiereEmoji(m)}</span><span class="tree-m-name">${esc(m.name)}</span><span class="tree-count" title="Maîtrise">${p} %</span></a>`;
+  }).join('');
+}
 
 function tree() {
   return vault.matieres.map((m) => {
@@ -38,12 +56,15 @@ function render() {
     <div class="side-scroll">
       <nav class="side-nav">
         <a class="side-link" href="#/" data-path="/">${icon('home')}<span>Tableau de bord</span><kbd>h</kbd></a>
+        <a class="side-link side-atelier" href="${atelierLink()}" data-atelier>${icon('target')}<span>Atelier</span>${newTag()}<kbd>a</kbd></a>
         <a class="side-link" href="#/etude" data-path="/etude">${icon('coffee')}<span>Salle d'étude</span><kbd>e</kbd></a>
         <a class="side-link" href="#/graph" data-path="/graph">${icon('graph')}<span>Graphe</span><kbd>g</kbd></a>
         <button class="side-link" data-launch>${icon('search')}<span>Rechercher</span><kbd>/</kbd></button>
       </nav>
       <div class="side-title"><span>Mes matières</span><span class="side-title-n">${vault.matieres.length}</span></div>
-      <div class="tree">${tree()}</div>
+      <div class="side-seg" role="group" aria-label="Ouvrir une matière dans"><a data-go="cours">Cours</a><a data-go="atelier">Atelier</a></div>
+      <div class="tree tree-cours">${tree()}</div>
+      <div class="tree tree-atelier" hidden></div>
       ${general.length ? `<div class="side-title"><span>Général</span></div><div class="tree">${general.map((it) => `<a class="tree-item flat" href="#/n/${it.id}" data-path="/n/${it.id}"><span>${esc(it.title)}</span></a>`).join('')}</div>` : ''}
     </div>
     <div class="side-foot">
@@ -60,6 +81,18 @@ function render() {
 export function setActive(path, reveal = true) {
   activePath = path;
   el.querySelectorAll('.active, .current').forEach((a) => a.classList.remove('active', 'current'));
+  const at = inAtelier();
+  const here = at ? decodeURIComponent(path.split('/')[2] ?? '') : null;
+  el.querySelector('[data-atelier]').href = atelierLink();
+  el.querySelector('[data-atelier]').classList.toggle('active', at);
+  el.querySelector('.tree-cours').hidden = at;
+  const box = el.querySelector('.tree-atelier');
+  box.hidden = !at;
+  if (at) box.innerHTML = practice();
+  for (const a of el.querySelectorAll('[data-go]')) {
+    a.classList.toggle('on', (a.dataset.go === 'atelier') === at);
+    a.href = a.dataset.go === 'atelier' ? (at ? `#${path}` : atelierLink()) : at ? (here ? `#/m/${here}` : '#/') : `#${path}`;
+  }
   const link = el.querySelector(`.side-scroll [data-path="${CSS.escape(path)}"]`);
   if (!link) return;
   link.classList.add('active');

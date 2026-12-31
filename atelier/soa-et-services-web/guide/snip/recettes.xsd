@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:⟦schema⟧ xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+ <!-- Élément racine -->
+ <xs:⟦element⟧ name="recettes">
+  <xs:⟦complexType⟧>
+   <xs:⟦sequence⟧>
+    <xs:⟦element⟧ name="recette" type="recetteType" ⟦maxOccurs⟧="unbounded"/>
+   </xs:⟦sequence⟧>
+  </xs:⟦complexType⟧>
+ </xs:⟦element⟧>
+ <!-- Type pour une recette -->
+ <xs:⟦complexType⟧ name="⟦recetteType⟧">
+  <xs:⟦sequence⟧>
+   <xs:⟦element⟧ name="nom" type="xs:string"/>
+   <xs:⟦element⟧ name="origine" type="xs:string"/>
+   <xs:⟦element⟧ name="ingrédients" type="ingrédientsType"/>
+   <xs:⟦element⟧ name="instructions" type="instructionsType"/>
+   <xs:⟦element⟧ name="temps_preparation" type="xs:string"/>
+   <xs:⟦element⟧ name="temps_cuisson" type="xs:string"/>
+  </xs:⟦sequence⟧>
+  <xs:⟦attribute⟧ name="id" type="xs:ID" ⟦use⟧="required"/>
+  <xs:⟦attribute⟧ name="type" type="xs:string" ⟦use⟧="required"/>
+ </xs:⟦complexType⟧>
+ <!-- Type pour les ingrédients -->
+ <xs:⟦complexType⟧ name="⟦ingrédientsType⟧">
+  <xs:⟦sequence⟧>
+   <xs:⟦element⟧ name="ingrédient" type="ingrédientType" ⟦maxOccurs⟧="unbounded"/>
+  </xs:⟦sequence⟧>
+ </xs:⟦complexType⟧>
+ <!-- Type pour un ingrédient -->
+ <xs:⟦complexType⟧ name="⟦ingrédientType⟧">
+  <xs:simpleContent>
+   <xs:extension base="xs:string">
+    <xs:⟦attribute⟧ name="quantité" type="xs:string" ⟦use⟧="⟪reqired|required⟫"/>
+   </xs:extension>
+  </xs:simpleContent>
+ </xs:⟦complexType⟧>
+ <!-- Type pour les instructions -->
+ <xs:⟦complexType⟧ name="⟦instructionsType⟧">
+  <xs:⟦sequence⟧>
+   <xs:⟦element⟧ name="étape" type="étapeType" ⟦maxOccurs⟧="unbounded"/>
+  </xs:⟦sequence⟧>
+ </xs:⟦complexType⟧>
+ <!-- Type pour une étape -->
+ <xs:⟦complexType⟧ name="⟦étapeType⟧">
+  <xs:simpleContent>
+   <xs:extension base="xs:string">
+    <xs:⟦attribute⟧ name="numéro" type="⟪xs:Integer|xs:integer⟫" ⟦use⟧="required"/>
+   </xs:extension>
+  </xs:simpleContent>
+ </xs:⟦complexType⟧>
+</xs:⟦schema⟧>

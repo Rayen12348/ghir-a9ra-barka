@@ -1,0 +1,36 @@
+const R = String.raw; const Q = (q, o, r, w) => ({ q, o, r, w });
+export default {
+b1: [
+Q("Le nombre de cafés vendus par jour est une variable :", ["qualitative ordinale", "quantitative discrète", "quantitative continue", "qualitative nominale"], "b", "Des nombres, avec des valeurs **isolées**."),
+Q("La satisfaction (faible, moyenne, bonne) est une variable :", ["quantitative discrète", "qualitative nominale", "quantitative continue", "qualitative ordinale"], "d", "Des mots qui se **rangent**."),
+Q("Pour la variable « boisson préférée », on peut donner :", ["le mode", "la médiane", "la moyenne", "l'écart-type"], "a", "Des mots qui ne se rangent pas."),
+Q("On ajoute une très grande valeur à une série. Ce qui bouge le plus :", ["la médiane", "le mode", "la moyenne", "Q1"], "c", "Elle utilise **toutes** les valeurs."),
+Q("Pour N = 30, le rang de Q1 est :", ["7", "7,5", "8", "15"], "c", "30/4 = 7,5, arrondi **au-dessus**."),
+Q("Un facteur multiplicatif moyen de 0,97 correspond à :", ["+97 %", "−3 %", "+3 %", "−97 %"], "b", "0,97 − 1 = −0,03."),
+Q("Moyenne 20, moyenne des carrés 404. L'écart-type vaut :", ["4", "384", "20,1", "2"], "d", R`$V = 404 - 400 = 4$, puis la **racine**.`),
+Q("r = −0,9 signifie :", ["une relation faible", "une relation linéaire forte, en sens opposés", "que X provoque la baisse de Y", "une erreur de calcul"], "b", "Le signe : le sens. La valeur : la force."),
+Q("Dans la droite de Y en fonction de X, on calcule a avec :", ["cov / V(X)", "cov / V(Y)", R`cov / $(\sigma_x \sigma_y)$`, "V(X) / cov"], "a", "La variance de la variable **explicative**."),
+Q("La médiane de 8, 3, 11, 5 vaut :", ["5", "6,5", "6,75", "7"], "b", "On ordonne : 3, **5, 8**, 11. La médiane est entre les deux du milieu.") ],
+b2: [
+Q("Deux séries ont la même moyenne. Alors elles ont :", ["la même médiane", "la même variance", "la même étendue", "rien d'autre en commun, a priori"], "d", "Même centre ne veut pas dire même **dispersion**."),
+Q("Une boîte à moustaches étroite indique :", ["une moitié centrale serrée", "peu de données", "une moyenne faible", "une erreur de mesure"], "a", "La largeur de la boîte, c'est **IQ**."),
+Q("Un tableau a 12 individus et 3 variables. Le centre de gravité a :", ["12 coordonnées", "36 coordonnées", "3 coordonnées", "1 coordonnée"], "c", "Une **par variable**."),
+Q(R`Pour ce tableau 12 × 3, $\frac{1}{N}X_c^T X_c$ est de taille :`, ["12 × 12", "3 × 3", "12 × 3", "3 × 12"], "b", "(3 × 12)(12 × 3) donne 3 × 3."),
+Q("L'inertie totale d'un nuage est nulle quand :", ["il est centré", "ses variables ne sont pas corrélées", "tous les points sont confondus", "il a deux variables"], "c", "Toutes les distances à G sont **nulles**."),
+Q("Les axes principaux sont donnés par :", ["les vecteurs propres de Σ", "les lignes de X", "les moyennes", "les valeurs propres de Σ"], "a", "Les **valeurs** propres donnent l'inertie portée."),
+Q("Σ a pour trace 10 et une valeur propre égale à 7 (deux variables). L'autre vaut :", ["10", "70", "17", "3"], "d", "Somme des λ = **trace**."),
+Q("Les deux axes principaux d'un nuage plan sont :", ["parallèles", "perpendiculaires", "confondus avec X et Y", "de même inertie"], "b", "Leur produit scalaire est **nul**."),
+Q("Une valeur propre nulle signifie :", ["que le calcul est faux", "que G est à l'origine", "aucune variance dans cette direction", "que les données sont réduites"], "c", "Le nuage est **plat** dans cette direction."),
+Q("Pour centrer le tableau X, on enlève à chaque case :", ["la moyenne de sa ligne", "la moyenne de sa colonne", "l'inertie totale", "l'écart-type de sa colonne"], "b", "Une moyenne **par variable**.") ],
+b3: [
+Q("Après centrage et réduction, chaque variable a :", ["une moyenne 1 et une variance 0", "une moyenne 0 et une variance 1", "une moyenne 0 et une variance N", "la même médiane"], "b", "C'est le contrôle à faire sur **Z**."),
+Q("On mélange un âge en années et un salaire en dinars. On choisit :", ["une ACP normée", "une ACP sur les covariances", "une régression sans calcul", "aucune ACP possible"], "a", "Les unités sont **différentes**."),
+Q("Dans la matrice des corrélations, une case hors diagonale vaut −0,2. Les deux variables sont :", ["très liées", "identiques", "faiblement liées, en sens opposés", "liées par $y = x^2$"], "c", "Proche de 0, signe **négatif**."),
+Q("ACP normée sur 4 variables, avec λ = 2,4 ; 1,2 ; 0,3 ; 0,1. Les deux premiers axes portent :", ["36 %", "60 %", "72 %", "90 %"], "d", "3,6 / **4**."),
+Q("Pour le même exemple, combien d'axes garder ?", ["un seul", "les deux premiers", "les quatre", "aucun"], "b", "90 %, puis la **chute**."),
+Q(R`Un vecteur propre normalisé vérifie :`, [R`$\lVert u \rVert = 1$`, R`$\lVert u \rVert = \lambda$`, R`la somme de ses coordonnées vaut 1`, R`$u = 0$`], "a", "C'est la somme des **carrés** qui vaut 1."),
+Q("Sur le cercle, une flèche très courte signifie :", ["une variable sans valeur", "une corrélation de −1", "une variable mal représentée par ces deux axes", "une moyenne faible"], "c", "On ne l'interprète **pas** dans ce plan."),
+Q("Deux flèches perpendiculaires, qui touchent le cercle :", ["corrélation proche de 1", "corrélation proche de −1", "variables identiques", "corrélation proche de 0"], "d", "Pas de lien **linéaire**."),
+Q("ACP normée sur 6 variables. L'inertie totale vaut :", ["6", "1", "36", "la somme des variances de départ"], "a", "Chaque variable réduite apporte **1**."),
+Q(R`ACP normée : $\lambda_1 = 2{,}56$ et $\hat{u}_{21} = 0{,}5$. La corrélation de $X_2$ avec l'axe 1 vaut :`, ["1,28", "0,8", "0,5", "0,2"], "b", R`$\sqrt{2{,}56} \times 0{,}5 = 1{,}6 \times 0{,}5$.`) ],
+};

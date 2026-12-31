@@ -1,0 +1,16 @@
+import * as React from 'react';
+import * as ReactDOMClient from 'react-dom/client';
+import { flushSync } from 'react-dom';
+import { act } from 'react';
+import * as RN from 'react-native-web';
+import * as Nav from '@react-navigation/native';
+import * as Stack from '@react-navigation/stack';
+import * as NativeStack from '@react-navigation/native-stack';
+import * as Tabs from '@react-navigation/bottom-tabs';
+import * as RTK from '@reduxjs/toolkit';
+import * as RR from 'react-redux';
+import * as Redux from 'redux';
+import * as Thunk from 'redux-thunk';
+import * as SafeArea from 'react-native-safe-area-context';
+import { transform } from 'sucrase';
+window.RNKit = { React, ReactDOMClient, flushSync, act, transform, modules: { react: React, 'react-native': RN, '@react-navigation/native': Nav, '@react-navigation/stack': Stack, '@react-navigation/native-stack': NativeStack, '@react-navigation/bottom-tabs': Tabs, '@reduxjs/toolkit': RTK, 'react-redux': RR, redux: Redux, 'redux-thunk': Thunk, 'react-native-safe-area-context': SafeArea } };

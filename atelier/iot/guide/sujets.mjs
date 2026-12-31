@@ -1,0 +1,36 @@
+const R = String.raw; const Q = (q, o, r, w) => ({ q, o, r, w });
+export default {
+b1: [
+Q("IoT signifie :", ["Input of Technology", "Internet of Things", "Internet of Transport", "Integration of Tools"], "b", "Internet **+** objets."),
+Q("Une vanne qui s'ouvre sur commande est :", ["un capteur", "une passerelle", "un broker", "un actionneur"], "d", "Elle **agit** sur le monde réel."),
+Q("Une carte ESP32 est un dispositif :", ["à usage général", "sur mesure", "sans processeur", "réservé à la production"], "a", "Pour **apprendre et tester**."),
+Q("La passerelle du cours parle au cloud en :", ["Zigbee", "Bluetooth", "HTTP sur TCP/IP", "RS232"], "c", "Elle contient un broker MQTT et un traducteur **CoAP**."),
+Q("Zigbee utilise souvent une topologie :", ["point à point", "maillée", "sans aucun lien", "satellite"], "b", "10 à 100 m, en **mesh**."),
+Q("Le Wi-Fi porte, en intérieur, à environ :", ["25 m", "250 m", "5 km", "10 km"], "a", "Haut débit, **courte** distance."),
+Q("Dans MQTT, c'est lui qui choisit à qui livrer un message :", ["le publisher", "le capteur", "le broker", "le câble"], "c", "Il compare le topic aux **abonnements**."),
+Q("`usine/+/etat` ne reçoit **pas** :", ["`usine/four/etat`", "`usine/pompe/etat`", "`usine/7/etat`", "`usine/four/porte/etat`"], "d", "Il y a **deux** niveaux entre `usine` et `etat`."),
+Q("Le niveau qui peut perdre un message :", ["QoS 2", "QoS 0", "QoS 1", "tous"], "b", "**Au plus une fois**, sans accusé."),
+Q("La règle d'or du QoS :", ["toujours QoS 2", "toujours QoS 0", "un QoS différent chaque jour", "le plus bas qui suffit"], "d", "Moins de charge, de latence, de **coût**.") ],
+b2: [
+Q("« Que pouvez-vous faire ? » correspond à :", ["l'authentification", "le chiffrement", "l'autorisation", "la sauvegarde"], "c", "Les **ACL**, topic par topic."),
+Q("La version minimale recommandée de TLS est :", ["1.2", "1.0", "2.0", "0.9"], "a", "**1.2 ou supérieur**."),
+Q("Lequel n'est **pas** une bonne pratique MQTT ?", ["la rotation des identifiants", "l'accès anonyme ouvert", "la journalisation", "le moindre privilège"], "b", "Chaque client doit être **authentifié**."),
+Q("ERP et CRM appartiennent au monde :", ["OT", "du capteur", "du fog", "IT"], "d", "Les outils du **bureau**."),
+Q("Le fog computing se situe :", ["dans le capteur", "dans la montre", "dans un centre régional", "dans le câble"], "c", "Entre l'edge et le **cloud**."),
+Q("« Traduire Modbus en MQTT » est une fonction :", ["de l'edge", "de Grafana", "du papier", "du subscriber"], "a", "**Traduction de protocole**."),
+Q("Une erreur citée par le cours :", ["utiliser une passerelle", "filtrer les données", "chiffrer les messages", "tout envoyer au cloud"], "d", "Coût, latence, **dépendance**."),
+Q("L'étape « Decide » du dispositif sert à :", ["lire les capteurs", "détecter normal, warning ou fault", "envoyer le JSON", "installer le broker"], "b", "Elle vient **avant** Communicate."),
+Q("Le topic du cours se termine par :", ["`/telemetry`", "`/qos1`", "`/json`", "`/python`"], "a", "`factory/ligne/machine/id/telemetry`."),
+Q("MongoDB est utilisé dans le cours pour :", ["dessiner les courbes", "chiffrer les données", "garder l'historique du dispositif", "remplacer MQTT"], "c", "La **mémoire** du dispositif.") ],
+b3: [
+Q("La première étape du cycle de vie de la donnée est :", ["la visualisation", "la collecte", "le stockage", "le traitement"], "b", "Puis transmission, stockage, traitement, **visualisation**."),
+Q("Enregistrer des milliers de dispositifs avec une hiérarchie :", ["Device Registry", "Device Shadow", "SQS", "EMR"], "a", "L'**annuaire** des objets."),
+Q("Un item DynamoDB ressemble, en SQL, à :", ["une base", "une colonne", "un serveur", "une ligne"], "d", "La collection ressemble à une **table**."),
+Q("Le stream processing vise surtout :", ["les archives", "le rapport annuel", "les alertes immédiates", "le coût minimal"], "c", "Résultat en **secondes à minutes**."),
+Q("Le gestionnaire de cluster utilisé avec Spark est :", ["SNS", "YARN", "MQTT", "Thing"], "b", "Il négocie les **ressources**."),
+Q("AWS SQS est :", ["une file de messages", "un capteur", "un tableau de bord", "un modèle IA"], "a", "Délai programmable jusqu'à **15 minutes**."),
+Q("Du code lancé à l'arrivée d'un message, sans serveur à gérer :", ["S3", "Redshift", "Lambda", "Zigbee"], "c", "Il s'exécute sur **événement**."),
+Q("Le data lake de la santé connectée est dans :", ["SNS", "IoT Core", "Lambda", "S3"], "d", "Alimenté par **Firehose**, lu par EMR."),
+Q("SageMaker sert à :", ["envoyer des SMS", "entraîner les modèles", "stocker les certificats", "filtrer les topics"], "b", "Le modèle descend ensuite vers **Greengrass**."),
+Q("L'usine perd Internet. Avec Greengrass, la prédiction :", ["continue sur place", "s'arrête", "passe par SNS", "attend SageMaker"], "a", "L'inférence est à l'**edge**.") ],
+};

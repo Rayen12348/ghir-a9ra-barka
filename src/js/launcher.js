@@ -48,6 +48,23 @@ function noteEntries() {
   return out;
 }
 
+// The atelier's programs, labs, diagrams and exams (its index is fetched on first use).
+let practice = [];
+let asked = false;
+async function loadPractice() {
+  if (asked) return;
+  asked = true;
+  try {
+    const list = await (await fetch('data/atelier/index.json')).json();
+    practice = list.filter((m) => matieres.has(m.id)).flatMap((m) => {
+      const v = matieres.get(m.id);
+      const e = (label, sub, h) => ({ kind: 'note', label, sub: `${v.name} · atelier${sub ? `, ${sub}` : ''}`, icon: icon('target'), color: cssColor(v.color), keys: `${label} ${v.name} atelier ${sub}`, run: () => go(`#/atelier/${m.id}${h ? `/${h}` : ''}`) });
+      return [e(`S’entraîner : ${v.name}`, 'exercices', ''), ...m.cherche.map((x) => e(x.t, x.k, x.h))];
+    });
+    if (!el.hidden && input.value.trim()) compute();
+  } catch { asked = false; }
+}
+
 function matiereEntries() {
   return vault.matieres.map((m, i) => ({
     kind: 'matiere', label: m.name, sub: `${m.items.length} documents${i < 9 ? ` · alt ${i + 1}` : ''}`,
@@ -61,6 +78,7 @@ function actionEntries() {
   const noteId = /^#\/n\/([^?]+)/.exec(location.hash)?.[1];
   const list = [
     a('Accueil', 'home', () => go('#/'), 'home', 'h'),
+    a('Atelier', 'target', () => go('#/atelier'), 'exercices entrainement qcm laboratoire examen blanc', 'a'),
     a('Vue graphe', 'graph', () => go('#/graph'), 'graph liens', 'g'),
     a("Salle d'étude", 'coffee', () => go('#/etude'), 'pomodoro musique focus etude', 'e'),
     a(pomodoro.running ? 'Pomodoro : pause' : 'Pomodoro : démarrer', 'timer', () => pomodoro.toggle(), 'timer focus', 'p'),
@@ -88,12 +106,13 @@ function actionEntries() {
 }
 
 function compute() {
+  loadPractice();
   const q = input.value.trim();
   const pools = {
     notes: noteEntries,
     matieres: matiereEntries,
     run: actionEntries,
-    drun: () => [...matiereEntries(), ...noteEntries(), ...actionEntries()],
+    drun: () => [...matiereEntries(), ...noteEntries(), ...practice, ...actionEntries()],
   };
   let pool = pools[mode]();
   if (!q) {

@@ -1,0 +1,53 @@
+// QCM placés à l'intérieur d'un sujet : ordre des réponses fixe. q, o = réponses dans l'ordre, r = bonnes lettres, w = pourquoi
+const R = String.raw;
+const Q = (q, o, r, w) => ({ q, o, r, w });
+export default {
+x25: [
+Q("Le chiffrement des données avec sa propre clé privée sert à assurer :", ["La non-répudiation", "L'intégrité", "La confidentialité"], "a", "Chiffrer avec sa clé **privée**, c'est **signer** : lui seul a pu le faire. Voir le piège plus bas."),
+Q("L'écoute du réseau et la collecte des informations :", ["Présentent une attaque active qui précède une attaque passive.", "Peuvent être faites par l'administrateur ou par un pirate.", "Présentent une attaque passive qui vise la confidentialité.", "Ne présentent pas une attaque"], "bc", "On lit sans modifier : **passive**. L'administrateur surveille son réseau avec la même technique (TD 1)."),
+Q("La non-répudiation est de :", ["Garder une information secrète entre émetteur et récepteur", "Garder une information inchangée lors de sa traversée du canal de transmission.", "Être sûr que l'information a été envoyée par une personne authentifiée."], "c", "(a) est la confidentialité, (b) l'intégrité."),
+Q("Quel inconvénient présent dans les systèmes de chiffrement symétriques existe aussi dans les systèmes asymétriques ?", ["Les correspondants doivent se connaître préalablement.", "On a besoin de stocker de façon sécurisée les clés privées pour chaque partie avec qui on communique.", "Il est nécessaire de générer des nombres aléatoires de façon sécurisée", "Les correspondants doivent partager un secret avant d'entrer en communication."], "c", "Les clés sont **tirées au hasard** dans les deux systèmes. Les autres défauts sont ceux du symétrique seul."),
+Q("Bob veut envoyer un message chiffré à Alice :", ["Alice a besoin de la clé publique de Bob", "Bob a besoin de la clé privée d'Alice", "Bob a besoin de la clé publique d'Alice"], "c", "On chiffre avec la clé publique **du destinataire**."),
+Q("En parlant de la cryptographie symétrique, laquelle des phrases suivantes est **fausse** ?", ["Elle n'assure pas la non-répudiation.", "La gestion des clés est plus simple.", "Ces algorithmes sont plus rapides que ceux de la cryptographie asymétrique.", "Les clés utilisées pour le chiffrement et le déchiffrement sont les mêmes."], "b", "Il faut n(n − 1)/2 clés, chacune transmise par un canal sûr : c'est plus **compliqué**."),
+Q("Un certificat X.509 crée un lien entre :", ["L'identité de l'utilisateur et sa clé publique", "L'identité de l'utilisateur et sa clé privée", "Les clés publique et privée de l'utilisateur", "La clé publique de l'utilisateur et celle de l'autorité de certification"], "a", "Un certificat est public : **jamais** de clé privée dedans."),
+Q("Un utilisateur de la messagerie sécurisée de son entreprise vient de perdre sa clé privée, mais dispose encore de sa clé publique correspondante :", ["Il peut envoyer et recevoir des courriers", "Il peut envoyer, mais il ne peut pas traiter les courriers reçus", "Il peut traiter les courriers reçus, mais il ne peut pas envoyer."], "b", "Envoyer : clé publique **du destinataire**. Lire : **sa** clé privée, qui est perdue."),
+Q(R`En blocs chaînés, $c_0 = E_k(m_0 \oplus IV)$ et $c_i = E_k(m_i \oplus c_{i-1})$. Alors les déchiffrés sont donnés par :`, [R`$m_0 = D_k(c_0 \oplus IV)$ et $m_i = D_k(c_i \oplus c_{i-1})$`, R`$m_0 = D_k(c_0) \oplus IV$ et $m_i = D_k(c_i \oplus c_{i-1})$`, R`$m_0 = D_k(c_0) \oplus IV$ et $m_i = D_k(c_i) \oplus c_{i-1}$`], "c", "On défait dans l'ordre inverse : d'abord D, **ensuite** le XOR, hors de la parenthèse."),
+Q("Un administrateur constate que deux certificats différents sont signés par la même clé :", ["Cela signifie que la fonction de hachage utilisée pour la signature a créé une collision", "Cela ne pose aucun problème", "Cela signifie que l'un des deux certificats est sûrement trafiqué"], "b", "Un CA signe **tous** ses certificats avec **sa** clé. La collision, ce serait la même **signature**."),
+],
+b1: [
+Q("Un intrus capte le Wi-Fi d'un café et lit les messages des clients :", ["C'est une attaque passive", "C'est une attaque active", "Elle vise la confidentialité", "Elle vise la disponibilité"], "ac", "Il lit sans rien modifier : **passive**. On perd le secret."),
+Q("Une vulnérabilité est :", ["Un pirate", "Une faille qu'une menace peut exploiter", "Une attaque réussie"], "b", "La faille existe **avant** l'attaque."),
+Q("La disponibilité :", ["Fait partie des cinq services de X.800", "Est visée par le déni de service", "Garantit l'accès à un service"], "bc", "X.800 ne la cite pas ; elle est dans les cinq **objectifs** du TD 1."),
+Q("Un message est chiffré avec AES. Un intrus qui l'observe peut encore connaître :", ["Son contenu", "Sa longueur", "L'heure d'envoi", "La clé"], "bc", "C'est l'**analyse de trafic**."),
+Q("Un client affirme qu'il n'a jamais envoyé son ordre d'achat. Quel service manquait ?", ["L'intégrité", "La non-répudiation", "La confidentialité"], "b", "On ne peut pas **prouver** qu'il l'a envoyé."),
+Q("La substitution quelconque a 26! clés :", ["Elle est donc sûre", "Elle se casse par analyse de fréquences", "Elle se casse par force brute"], "b", "Trop de clés à essayer, mais les **statistiques** restent visibles."),
+Q("Dans le chiffre de Vigenère :", ["Une même lettre peut donner plusieurs lettres chiffrées", "La clé est répétée sous le message", "Les lettres changent seulement de place"], "ab", "(c) décrit une **transposition**."),
+Q("Un ver informatique :", ["A besoin qu'on ouvre un fichier", "Se propage tout seul par le réseau", "Demande toujours une rançon"], "b", "(a) est le **virus**, (c) le **rançongiciel**."),
+Q("Dans une transposition, les lettres du message :", ["Sont remplacées par d'autres", "Changent de place", "Sont les mêmes dans le clair et le chiffré"], "bc", "Les fréquences du chiffré sont donc **celles du clair**."),
+Q("Pour envoyer un message chiffré à Alice, Bob utilise :", ["Sa propre clé privée", "La clé publique d'Alice", "La clé privée d'Alice"], "b", "Personne d'autre qu'Alice ne doit avoir (c)."),
+],
+b2: [
+Q("Le chiffrement par flux :", ["Attend un bloc complet", "Convient au temps réel", "Combine le message et un flux de clé par XOR"], "bc", "(a) décrit le chiffrement par **blocs**."),
+Q("En mode ECB, deux blocs clairs identiques donnent :", ["Deux blocs chiffrés identiques", "Deux blocs chiffrés différents", "Une erreur"], "a", "C'est son grand défaut : les répétitions se voient."),
+Q(R`En mode CBC, pour déchiffrer le bloc $c_5$, il faut :`, [R`Le bloc chiffré $c_4$`, R`Le bloc clair $m_4$`, "La clé"], "ac", R`$m_5 = D_K(c_5) \oplus c_4$ : le **chiffré** précédent, pas le clair.`),
+Q("Le vecteur d'initialisation :", ["Doit rester secret", "Change à chaque message", "Peut voyager en clair avec le message"], "bc", "Sans la clé, il ne sert à rien à l'intrus."),
+Q("Une sous-clé de DES mesure :", ["56 bits", "48 bits", "64 bits"], "b", "64 : la clé avec parité. 56 : la clé utile."),
+Q("Lesquels utilisent un réseau de Feistel ?", ["DES", "AES", "3DES"], "ac", "AES est un réseau de **substitution-permutation**."),
+Q("Pour déchiffrer avec DES :", ["On inverse la fonction f", "On utilise le même circuit, avec les sous-clés de K16 à K1", "On utilise une deuxième clé"], "b", "C'est l'**effet miroir** du réseau de Feistel."),
+Q("2DES a été écarté à cause :", ["De sa lenteur", "De l'attaque par le milieu", "De la taille de ses blocs"], "b", "Il n'apporte presque pas plus de sécurité que DES."),
+Q("AES avec une clé de 256 bits :", ["Fait 14 tours", "Traite des blocs de 256 bits", "Traite des blocs de 128 bits"], "ac", "Le bloc d'AES fait **toujours** 128 bits."),
+Q("Une fonction de hachage :", ["Utilise une clé secrète", "Est à sens unique", "Donne un résultat de taille fixe"], "bc", "Pas de clé, et pas de retour en arrière."),
+],
+b3: [
+Q("Pour signer un document, Alice transforme son haché avec :", ["Sa clé privée", "Sa clé publique", "La clé publique du destinataire"], "a", "**Preuve** ? ma privée."),
+Q("La signature numérique assure :", ["L'intégrité", "La confidentialité", "La non-répudiation"], "ac", "Le document signé reste **lisible** par tous."),
+Q("20 personnes veulent communiquer deux à deux en symétrique. Il faut :", ["20 clés", "190 clés", "400 clés"], "b", R`$20 \times 19 / 2 = 190$. En asymétrique : 20 couples.`),
+Q("La clé publique d'Alice sert à :", ["Vérifier les signatures d'Alice", "Lire les messages reçus par Alice", "Chiffrer un message pour Alice"], "ac", "Pour (b), il faut sa clé **privée**."),
+Q(R`En CBC, $c_i = E_k(m_i \oplus c_{i-1})$. Le déchiffrement est :`, [R`$m_i = D_k(c_i \oplus c_{i-1})$`, R`$m_i = D_k(c_i) \oplus c_{i-1}$`, R`$m_i = D_k(c_{i-1}) \oplus c_i$`], "b", "D d'abord, XOR **après**, avec le chiffré précédent."),
+Q("Un certificat X.509 contient :", ["La clé privée du détenteur", "La clé publique du détenteur", "La signature de l'autorité", "Des dates de validité"], "bcd", "Jamais la clé **privée**."),
+Q("Deux certificats différents portent la même **signature** :", ["C'est normal", "La fonction de hachage a une collision", "Ils ont le même détenteur"], "b", "Même **clé** de signature : normal. Même **signature** : anormal."),
+Q("L'attaque de l'homme du milieu réussit quand :", ["Les clés publiques sont échangées sans certificat", "Le message est trop long", "Les clés publiques sont connues de tous"], "a", "Le pirate donne **sa** clé à la place de l'autre."),
+Q("Laquelle de ces phrases est **fausse** ?", ["RSA est plus lent qu'AES", "On peut déchiffrer un haché avec la clé publique", "Le symétrique n'assure pas la non-répudiation"], "b", "Un haché ne se déchiffre pas. C'est la **signature** qu'on ouvre avec la clé publique."),
+Q("Dans un système hybride :", ["Les données sont chiffrées en symétrique", "La clé de session est chiffrée avec la clé publique du destinataire", "Aucune clé privée n'est utilisée"], "ab", "Le destinataire retrouve Ks avec **sa clé privée**."),
+],
+};

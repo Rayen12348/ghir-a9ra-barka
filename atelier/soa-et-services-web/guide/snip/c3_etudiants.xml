@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<classe nom="GLSI 3"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="classe.xsd">
+  <etudiant>
+    <nom>Salah</nom>
+    <naissance>2005-04-18</naissance>
+    <note matiere="SOA">15.5</note>
+  </etudiant>
+</classe>

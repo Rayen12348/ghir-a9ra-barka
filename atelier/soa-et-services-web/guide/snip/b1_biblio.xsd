@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+ <xs:⟦element⟧ name="Library">
+  <xs:⟦complexType⟧>
+   <xs:⟦sequence⟧>
+    <xs:⟦element⟧ name="Book" type="BookType" ⟦minOccurs⟧="1" ⟦maxOccurs⟧="unbounded"/>
+   </xs:⟦sequence⟧>
+  </xs:⟦complexType⟧>
+ </xs:⟦element⟧>
+ <xs:⟦complexType⟧ name="⟦BookType⟧">
+  <xs:⟦sequence⟧>
+   <xs:⟦element⟧ name="Title" type="⟦xs:string⟧"/>
+   <xs:⟦element⟧ name="PublishedDate" type="⟦xs:date⟧"/>
+   <xs:⟦element⟧ name="Price" type="xs:decimal"/>
+   <xs:⟦element⟧ name="Author" type="AuthorType"/>
+   <xs:⟦element⟧ name="Copies" type="CopiesType" ⟦minOccurs⟧="0"/>
+  </xs:⟦sequence⟧>
+  <xs:⟦attribute⟧ name="ISBN" type="xs:string" ⟦use⟧="required"/>
+ </xs:⟦complexType⟧>
+ <xs:⟦complexType⟧ name="⟦AuthorType⟧">
+  <xs:⟦sequence⟧>
+   <xs:⟦element⟧ name="Name" type="xs:string"/>
+   <xs:⟦element⟧ name="Country" type="xs:string"/>
+  </xs:⟦sequence⟧>
+ </xs:⟦complexType⟧>
+ <xs:⟦complexType⟧ name="⟦CopiesType⟧">
+  <xs:⟦sequence⟧>
+   <xs:⟦element⟧ name="Copy" type="CopyType" ⟦maxOccurs⟧="unbounded"/>
+  </xs:⟦sequence⟧>
+ </xs:⟦complexType⟧>
+ <xs:⟦complexType⟧ name="⟦CopyType⟧">
+  <xs:⟦sequence⟧>
+   <xs:⟦element⟧ name="Shelf" type="xs:string"/>
+   <xs:⟦element⟧ name="Available" type="xs:boolean"/>
+  </xs:⟦sequence⟧>
+  <xs:⟦attribute⟧ name="number" type="xs:integer"/>
+ </xs:⟦complexType⟧>
+</xs:schema>

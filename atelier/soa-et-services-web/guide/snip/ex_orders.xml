@@ -1,0 +1,43 @@
+<?xml ⟪"version"=1.0 "encoding"=utf-8|version="1.0" encoding="utf-8"⟫?>
+<Orders xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="⟪document.xsd|orders.xsd⟫">
+  <⟪order "OrderID"=ORD001|Order OrderID="ORD001"⟫>
+    <OrderDate>2025-03-15</OrderDate>
+    <Status>Completed</⟪status|Status⟫>
+    <TotalAmount>1500.50</TotalAmount>
+    <Customer ⟪"CustomerID"=CUST01|CustomerID="CUST01"⟫>
+      <Name>John Doe</Name>
+      <Email>johndoe@example.com</Email>⟪|
+      <Phone>(555) 123-4567</Phone>⟫
+    </Customer>
+    <Items>
+      <⟪item|Item⟫>
+        <ProductName>Laptop</ProductName>
+        <Quantity>2</Quantity>
+        <⟪Unitprice|UnitPrice⟫>750.25</⟪Unitprice|UnitPrice⟫>
+      </⟪item|Item⟫>
+    </Items>
+  </⟪order|Order⟫>
+  <Order ⟪"OrderID"=ORD002|OrderID="ORD002"⟫>
+    <OrderDate>⟪2025/04/10|2025-04-10⟫</OrderDate>
+    <Status>Pending</Status>
+    <TotalAmount>300.00</TotalAmount>
+    <Customer CustomerID="CUST02">
+      <Name>Jane Smith</Name>
+      <Email>janesmith@example.com</Email>
+      <Phone>(555) 987-6543</Phone>
+    </Customer>
+    <Items>
+      <Item>
+        <ProductName>Monitor</ProductName>
+        <Quantity>1</Quantity>
+        <UnitPrice>300.00</UnitPrice>
+      </Item>
+      <Item>
+        <ProductName>Keyboard</ProductName>⟪|
+        <Quantity>1</Quantity>⟫
+        <UnitPrice>50.00</UnitPrice>
+      </Item>
+    </Items>
+  </Order>
+</Orders>

@@ -8,6 +8,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { build, ROOT, CONTENT, SRC, DIST } from './build.mjs';
+import { ATELIER } from './atelier.mjs';
 
 const PORT = Number(process.env.PORT) || 5173;
 const HOST = process.argv.includes('--host') ? '0.0.0.0' : '127.0.0.1';
@@ -38,8 +39,23 @@ async function rebuild() {
   }
 }
 
+// Programs of the DAR atelier really run on this PC (~/Projects/dar_atelier, port 4600).
+// That server runs code, so only this computer's own browser may reach it, even with --host.
+const JAVA = Number(process.env.JAVA_PORT) || 4600;
+const LOCAL = new RegExp(`^(localhost|127\\.0\\.0\\.1|\\[::1\\]):${PORT}$`);
+function java(req, res, url) {
+  const from = req.socket.remoteAddress ?? '';
+  const origin = req.headers.origin;
+  if (!/^(::1|127\.|::ffff:127\.)/.test(from) || !LOCAL.test(req.headers.host ?? '') || (origin && !LOCAL.test(origin.replace('http://', ''))) || req.headers['x-dar'] !== '1') return res.writeHead(403).end();
+  const { origin: _, referer, ...headers } = req.headers;
+  const out = http.request({ host: '127.0.0.1', port: JAVA, path: url.pathname.slice(7) + url.search, method: req.method, headers: { ...headers, host: `localhost:${JAVA}` } }, (r) => { res.writeHead(r.statusCode, r.headers); r.pipe(res); });
+  out.on('error', () => { if (!res.headersSent) res.writeHead(502, { 'Content-Type': MIME.txt }); res.end('Java éteint'); });
+  req.pipe(out);
+}
+
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://localhost');
+  if (url.pathname.startsWith('/__java/')) return java(req, res, url);
   if (url.pathname === '/__reload') {
     res.writeHead(200, { 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-cache', Connection: 'keep-alive' });
     res.write('retry: 1000\n\n');
@@ -76,7 +92,7 @@ const onChange = (dir) => (event, name) => {
 };
 
 await rebuild();
-for (const dir of [CONTENT, SRC]) if (fs.existsSync(dir)) fs.watch(dir, { recursive: true }, onChange(dir));
+for (const dir of [CONTENT, SRC, ATELIER]) if (fs.existsSync(dir)) fs.watch(dir, { recursive: true }, onChange(dir));
 fs.watch(path.join(ROOT, 'site.config.json'), onChange(ROOT));
 
 server.listen(PORT, HOST, () => {

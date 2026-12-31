@@ -1,0 +1,29 @@
+<?xml ⟪encoding="UTF-8" version="1.0"|version="1.0" encoding="UTF-8"⟫?>
+<Library xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="library.xsd">
+  <Book ⟪ISBN=978-1|ISBN="978-1"⟫>
+    <Title>Java ⟪&|&amp;⟫ XML</Title>
+    <PublishedDate>⟪12-05-2021|2021-05-12⟫</PublishedDate>
+    <Price>⟪45,90|45.90⟫</Price>
+    <Author>
+      <Name>Leila Ben Ali⟪</Author>|</Name>⟫
+      <Country>Tunisie</Country>
+    ⟪</Name>|</Author>⟫
+    <Copies>
+      <Copy number="⟪un|1⟫">
+        <Shelf>A3</Shelf>
+        <Available>⟪oui|true⟫</Available>
+      </Copy>
+    </Copies>
+  </Book>
+  <⟪book|Book⟫ ISBN="978-2">
+    <Title>REST en pratique</Title>
+⟪    <Price>30.00</Price>
+    <PublishedDate>2023-01-20</PublishedDate>|    <PublishedDate>2023-01-20</PublishedDate>
+    <Price>30.00</Price>⟫
+    <Author>
+      <Name>Karim Salah</Name>
+      <Country>Tunisie</Country>
+    </Author>
+  </⟪book|Book⟫>
+</Library>

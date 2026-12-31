@@ -6,6 +6,7 @@ import { enhance } from '../enhance.js';
 import { collab, contribTitle } from '../collab.js';
 import { ago, nodeLabel } from '../contribs.js';
 import { mountTodos, mountStats } from './study.js';
+import { newTag } from '../annonce.js';
 
 function activityRows() {
   const list = collab.latest(8).filter((n) => matieres.has(n.matiere));
@@ -75,7 +76,13 @@ export function renderHome(view) {
   const date = new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
 
   const pct = total ? Math.round((done / total) * 100) : 0;
+  const practice = vault.matieres.filter((m) => m.atelier).length;
   view.innerHTML = `<div class="page dash">
+    ${practice ? `<a class="atelier-cta" href="#/atelier">
+      <span class="atelier-cta-icon">${icon('target')}</span>
+      <span class="atelier-cta-text"><strong>L’Atelier ${newTag()}</strong><span>Entraîne-toi sur ${practice} matières : QCM, exercices, labos et examens blancs, corrigés sur place.</span></span>
+      <span class="atelier-cta-go">S’entraîner</span>
+    </a>` : ''}
     <section class="hero spot">
       <div class="hero-main">
         <p class="eyebrow"><span class="eyebrow-dot"></span>${esc(date.charAt(0).toUpperCase() + date.slice(1))}</p>

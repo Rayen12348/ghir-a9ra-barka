@@ -15,6 +15,7 @@ import { createHash } from 'node:crypto';
 import { Marked } from 'marked';
 import { markedHighlight } from 'marked-highlight';
 import markedKatex from 'marked-katex-extension';
+import { construireAtelier, ateliers } from './atelier.mjs';
 import hljs from 'highlight.js';
 import YAML from 'yaml';
 
@@ -669,6 +670,7 @@ export async function build({ quiet = false, dev = false } = {}) {
   // ── Output ───────────────────────────────────────────────────────────
   const orderedMatieres = [...matieres.values()].sort((a, b) => (a.order - b.order) || natural(a.name, b.name));
   const build = await codeVersion();
+  const practice = ateliers();
   const vault = {
     build,
     pushedAt: head,
@@ -680,7 +682,7 @@ export async function build({ quiet = false, dev = false } = {}) {
     builtAt: new Date().toISOString(),
     types: TYPES.map(({ match, ...t }) => t),
     home: { html: homeHtml },
-    matieres: orderedMatieres.map(({ hubRel, folder, order, ...m }) => m),
+    matieres: orderedMatieres.map(({ hubRel, folder, order, ...m }) => (practice.has(m.id) ? { ...m, atelier: true } : m)),
     items: items.sort((a, b) => natural(a.matiere ?? '~', b.matiere ?? '~') || (TYPE_ORDER[a.type] - TYPE_ORDER[b.type]) || sortItems(a, b))
       .map(({ body, fmLinks, order, name, aliases, ...i }) => i),
     canvases,
@@ -708,6 +710,10 @@ export async function build({ quiet = false, dev = false } = {}) {
   for (const font of await fs.readdir(path.join(katexDist, 'fonts'))) {
     if (font.endsWith('.woff2')) await copyIfChanged(path.join(katexDist, 'fonts', font), path.join(DIST, 'vendor', 'katex', 'fonts', font));
   }
+
+  await copyIfChanged(path.join(katexDist, 'katex.mjs'), path.join(DIST, 'vendor', 'katex', 'katex.mjs'));
+  const atelier = await construireAtelier(DIST);
+  warnings.push(...atelier.alertes);
 
   await writeServiceWorker([...htmlById.keys()], build);
 
@@ -766,9 +772,10 @@ async function stampVersion(version) {
 // dist/sw.js: the offline copy (src/sw.js) with the list of files to keep and a version
 // that changes only when one of them does.
 async function writeServiceWorker(noteIds, version) {
-  const srcFiles = (await walk(SRC)).filter((f) => f !== 'sw.js');
-  const vendor = (await walk(path.join(DIST, 'vendor'))).map((f) => `vendor/${f}`);
-  const list = ['./', ...srcFiles, 'data/vault.json', 'data/search.json', ...noteIds.map((id) => `data/html/${id}.html`), ...vendor];
+  // The atelier's engines (2.7 MB) are kept offline once opened, not fetched up front.
+  const srcFiles = (await walk(SRC)).filter((f) => f !== 'sw.js' && !f.startsWith('vendor/'));
+  const vendor = (await walk(path.join(DIST, 'vendor'))).filter((f) => !f.startsWith('atelier/')).map((f) => `vendor/${f}`);
+  const list = ['./', ...srcFiles, 'data/vault.json', 'data/search.json', 'data/atelier/index.json', ...noteIds.map((id) => `data/html/${id}.html`), ...vendor];
   const hash = createHash('sha256');
   for (const f of list.slice(1)) hash.update(f).update(await fs.readFile(path.join(DIST, f)));
   // Scripts and styles under the same versioned address the page asks for.

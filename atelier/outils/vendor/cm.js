@@ -1,0 +1,11 @@
+export { EditorView, keymap, lineNumbers, highlightActiveLine, highlightActiveLineGutter, drawSelection, Decoration, placeholder } from '@codemirror/view';
+export { EditorState, StateField, StateEffect, Compartment } from '@codemirror/state';
+export { history, historyKeymap, defaultKeymap, indentWithTab } from '@codemirror/commands';
+export { bracketMatching, indentOnInput, syntaxHighlighting, HighlightStyle, indentUnit, StreamLanguage } from '@codemirror/language';
+export { closeBrackets, closeBracketsKeymap, autocompletion, completionKeymap, completeFromList } from '@codemirror/autocomplete';
+export { lintGutter, setDiagnostics } from '@codemirror/lint';
+export { tags } from '@lezer/highlight';
+export { javascript } from '@codemirror/lang-javascript';
+export { java } from '@codemirror/lang-java';
+export { xml } from '@codemirror/lang-xml';
+export { python } from '@codemirror/lang-python';

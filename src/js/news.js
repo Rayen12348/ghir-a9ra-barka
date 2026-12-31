@@ -95,7 +95,7 @@ function show(items, pushedAt, stale) {
 function working() {
   if ((songs.active && songs.playing) || pomodoro.running || document.fullscreenElement) return true;
   if ([...document.querySelectorAll('video, audio')].some((v) => !v.paused || (v.currentTime > 0 && !v.ended))) return true;
-  if (document.querySelector('.pop, .launcher:not([hidden])')) return true;
+  if (document.querySelector('.pop, .launcher:not([hidden]), [data-busy]')) return true;
   return [...document.querySelectorAll('textarea, input, [contenteditable="true"]')].some((f) => f === document.activeElement
     || (f.isContentEditable ? f.textContent.trim() : !['range', 'checkbox', 'radio', 'button'].includes(f.type) && f.value !== f.defaultValue));
 }

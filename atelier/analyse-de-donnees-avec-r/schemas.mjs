@@ -1,0 +1,23 @@
+import { n, a } from '../outils/ecrire.mjs';
+export const schemas = [
+{ id: 'types', chap: 'decrire', section: 'decrire-1', titre: 'Les types de variables',
+  q: 'Dessine l’arbre des types de variables, avec la question qui sépare chaque branche.', aide: 'D’abord mots ou nombres, puis une question de chaque côté.',
+  noeuds: [n('v', 'Variable', /variable/, 'neutre', 365, 20, 170), n('ql', 'Qualitative', /qualit/, 'client', 140, 130, 170), n('qn', 'Quantitative', /quantit/, 'serveur', 590, 130, 170), n('no', 'Nominale', /nomin/, 'client', 20, 270, 170), n('or', 'Ordinale', /ordin/, 'client', 250, 270, 170), n('di', 'Discrète', /discr/, 'serveur', 480, 270, 170), n('co', 'Continue', /contin/, 'serveur', 710, 270, 170)],
+  liens: [a('v', 'ql', 'des mots', /mot/, { lx: -46, ly: -6 }), a('v', 'qn', 'des nombres', /nombre|chiffre/, { lx: 50, ly: -6 }), a('ql', 'no', 'pas d’ordre', /pas|sans|non/, { lx: -50 }), a('ql', 'or', 'se range', /rang|ordre|oui/, { lx: 44 }), a('qn', 'di', 'isolés', /isol|compt|entier/, { lx: -40 }), a('qn', 'co', 'intervalle', /interv|mesur|entre/, { lx: 48 })],
+  note: 'Une classe 1re, 2e, 3e s’écrit avec des chiffres, mais elle est **ordinale**.' },
+{ id: 'acp-chaine', chap: 'acp', section: 'acp-2', titre: 'La chaîne de l’ACP normée',
+  q: 'Schématise les étapes de l’ACP normée, du tableau X à l’interprétation.', aide: 'Huit boîtes sur deux lignes, avec l’opération sur les flèches.',
+  noeuds: [n('x', 'X', /^x$|tableau|donnee/, 'neutre', 20, 60, 150), n('xc', 'Xc', /xc|centr/, 'client', 250, 60, 150), n('z', 'Z', /^z$|redui/, 'client', 480, 60, 150), n('r', 'R', /^r$|correl/, 'annuaire', 710, 60, 150), n('l', 'λ et vecteurs U', /λ|lambda|propre|u/, 'annuaire', 700, 240, 180), n('y', 'Y : individus', /y|individu|composante/, 'serveur', 430, 200, 190), n('c', 'Cercle : variables', /cercle|variable/, 'serveur', 430, 300, 190), n('i', 'Interpréter', /interp|conclu/, 'neutre', 130, 250, 170)],
+  liens: [a('x', 'xc', '− moyenne', /moyenne|centr/, { ly: -14 }), a('xc', 'z', '÷ écart-type', /ecart|redui/, { ly: -14 }), a('z', 'r', 'ZᵀZ / N', /z.*n|zz/, { ly: -14 }), a('r', 'l', 'det = 0', /det|diagonal/, { lx: 46 }), a('l', 'y', 'Z U', /z.*u|projet/, { ly: -12 }), a('l', 'c', '√λ × u', /√|racine|lambda|λ/, { ly: 14 }), a('y', 'i', ''), a('c', 'i', '')],
+  note: 'En ACP simple, on saute **Z** et on remplace R par **Σ**.' },
+{ id: 'droite', chap: 'relier', section: 'relier-5', titre: 'Du tableau à la droite',
+  q: 'Schématise l’ordre des calculs, des données X et Y jusqu’à la droite de régression.', aide: 'La covariance sert deux fois.',
+  noeuds: [n('d', 'Données X, Y', /donnee|x.*y|tableau/, 'neutre', 20, 170, 160), n('m', 'Moyennes', /moyenne/, 'client', 230, 170, 150), n('v', 'V(X), V(Y)', /v\(|variance/, 'annuaire', 440, 60, 160), n('c', 'cov(X, Y)', /cov/, 'annuaire', 440, 270, 160), n('r', 'r', /^r$|correl/, 'serveur', 710, 60, 150), n('a', 'pente a', /pente|^a$/, 'serveur', 710, 180, 150), n('b', 'b', /^b$|ordonnee|origine/, 'serveur', 710, 300, 150)],
+  liens: [a('d', 'm', ''), a('m', 'v', ''), a('m', 'c', ''), a('v', 'r', ''), a('c', 'r', ''), a('c', 'a', '÷ V(X)', /v\(?x/, { ly: 16, lx: 10 }), a('a', 'b', 'ȳ − a x̄', /y.*a.*x|moyenne/, { lx: 50 })],
+  note: 'On divise par **V(X)**, la variance de la variable explicative.' },
+{ id: 'decompo', chap: 'axes', section: 'axes-5', titre: 'Que devient l’inertie ?',
+  q: 'L’inertie totale 7 se partage entre deux axes, 6 et 1. Schématise le partage, puis le choix du nombre d’axes.', aide: 'Une boîte se sépare en deux, avec les parts en pourcentage.',
+  noeuds: [n('i', 'Inertie totale 7', /inertie|7/, 'neutre', 30, 160, 190), n('a1', 'Axe 1 : λ = 6', /axe 1|6/, 'client', 350, 60, 190), n('a2', 'Axe 2 : λ = 1', /axe 2|1/, 'serveur', 350, 260, 190), n('g', 'On garde', /gard/, 'annuaire', 680, 60, 170), n('p', 'On perd peu', /perd|laiss|oubli|neglig/, 'neutre', 680, 260, 170)],
+  liens: [a('i', 'a1', '85,7 %', /85|86/, { lx: -26, ly: -12 }), a('i', 'a2', '14,3 %', /14/, { lx: -26, ly: 14 }), a('a1', 'g', ''), a('a2', 'p', '')],
+  note: 'C’est l’exercice de la pépinière : $\\Sigma = \\begin{pmatrix} 5 & 2 \\\\ 2 & 2 \\end{pmatrix}$, de trace 7.' },
+];

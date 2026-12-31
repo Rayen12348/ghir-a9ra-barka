@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tournoi annee="2026">
+  <ville>Mahdia</ville>
+  <match>
+    <equipe>GLSI 3</equipe>
+    <equipe>GLSI 2</equipe>
+    <score>3-1</score>
+  </match>
+  <match>
+    <equipe>GLSI 1</equipe>
+    <equipe>Enseignants</equipe>
+    <reporte>2026-05-14</reporte>
+  </match>
+</tournoi>

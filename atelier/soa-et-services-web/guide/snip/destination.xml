@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<destination id="D01" continent="Europe">
+  <pays>Italie</pays>
+  <ville>Rome</ville>
+  <points_interet>
+    <point_interet type="monument">Colisée</point_interet>
+    <point_interet type="musée">Musées du Vatican</point_interet>
+  </points_interet>
+  <info_voyage meilleur_saison="printemps" coût_moyen="900">
+    <transports>
+      <transport>avion</transport>
+      <transport>bateau</transport>
+    </transports>
+  </info_voyage>
+</destination>
